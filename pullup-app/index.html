@@ -88,6 +88,15 @@ input[type=number]{-moz-appearance:textfield}input::-webkit-inner-spin-button{-w
 .kv div{background:light-dark(#f3f3f1,#ffffff0a);border-radius:12px;padding:10px 12px}
 .kv b{display:block;font-size:24px;font-weight:900;line-height:1.1}
 .kv span{font-size:13px;color:var(--mute)}
+.gl{list-style:none;margin:8px 0 0;padding:0}
+.gl li{padding:10px 0;border-bottom:1px solid var(--line)}.gl li:last-child{border:0}
+.gl .r1{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gl .nm{font-weight:800}.gl .wk{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gl .dt{font-size:13px;color:var(--mute)}
+.gl .tr{height:8px;border-radius:99px;background:light-dark(#0000000d,#ffffff12);margin-top:6px;overflow:hidden}
+.gl .tr i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.gl li.ok .wk{color:var(--ok)}.gl li.ok .tr i{background:var(--ok)}
+.gl li.sel{background:light-dark(#e5322d0c,#e5322d1a);border-radius:12px;padding-inline:10px}
 .ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
 .rung{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);font-weight:600}
 .rung .n{font-weight:900;width:40px;white-space:nowrap;text-align:center;flex:none}
@@ -188,6 +197,7 @@ details summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;di
   </div>
 
   <aside>
+    <section class="card" id="goals"></section>
     <section class="card exp" id="exp"></section>
     <section class="card">
       <h2>הסולם</h2>
@@ -356,16 +366,50 @@ function renderExp(){
   const f=factor(),freq=Math.min(1.35,Math.max(.75,3/Math.max(1,(profile.days||[]).length)));
   const lvB=L<N?LV(L).band:5,lift=Math.max(0,profile.weight-BANDS[lvB].kg);
   const wk=(a,b)=>Math.round(a*f*freq)+'–'+Math.round(b*f*freq)+' שבועות';
-  const first=L>=6?'כבר עשית ✓':L===5?wk(1,3):wk((5-L)*2+1,(5-L)*3+3);
-  const ten=L>=10?'כבר עשית ✓':wk(Math.max(0,5-L)*2+Math.min(4,10-Math.max(L,5))*3,Math.max(0,5-L)*3+3+Math.min(4,10-Math.max(L,5))*4);
+  
+
   const bmi=profile.weight/(profile.height/100)**2;
   let tip=f>=1.35?'בגלל המשקל המטרות שלך מותאמות: '+G()+' חזרות לסט במקום 8 כדי לעבור שלב. ירידה קטנה במשקל תקפיץ את המתח מהר.':
     profile.height>185?'גבוהים עושים טווח תנועה ארוך יותר, אז זה לוקח קצת יותר זמן. תתעקש על ידיים ישרות למטה.':
     'המבנה שלך טוב למתח. תתמיד 3 פעמים בשבוע ותראה התקדמות כל שבוע־שבועיים.';
   $('exp').innerHTML=`<h2>מה לצפות</h2>
   <div class="kv"><div><b>${Math.round(lift)} ק"ג</b><span>אתה מרים בכל חזרה${lvB<5?' (עם '+esc(BANDS[lvB].n)+')':''}</span></div><div><b>${Math.round(lift/profile.weight*100)}%</b><span>ממשקל הגוף שלך (${profile.weight} ק"ג)</span></div>
-  <div><b style="font-size:18px">${first}</b><span>עד המתח הראשון</span></div><div><b style="font-size:18px">${ten}</b><span>עד 10 מתחים</span></div></div>
-  <p class="note">${esc(tip)}</p><p class="note">BMI ${bmi.toFixed(1)}. ההערכות גסות ומניחות ${(profile.days||[]).length||3} אימונים בשבוע. העזרה של כל גומייה היא בערך ומשתנה לפי יצרן.</p>`}
+</div>
+  <p class="note">${esc(tip)}</p><p class="note">BMI ${bmi.toFixed(1)}. העזרה של כל גומייה היא בערך ומשתנה לפי יצרן.</p>`}
+/* ---------- time-to-goal ---------- */
+const SW=[2.5,2.5,2.5,2.5,2.5,2,3,3,4,3,3,4,6]; // model weeks to clear each stage
+const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const MILES=[{n:'מתח ראשון בלי גומייה',s:5},{n:'5 מתחים ברצף',s:7},{n:'10 מתחים ברצף',s:9},{n:'עליית כוח (muscle-up)',s:10,mu:true},{n:'15 מתחים ברצף',s:11},{n:'20 מתחים ברצף',s:12}];
+let goalSel=null;
+function pace(){
+  const f=factor(),freq=Math.min(1.35,Math.max(.75,3/Math.max(1,(profile&&profile.days||[]).length||3)));
+  let cal=1,calTxt='';
+  const st=profile&&profile.start;
+  if(st&&st.date){const s0=profile.startLevel!=null?profile.startLevel:levelFromTest(st.band,st.reps);
+    const days=(new Date(today())-new Date(st.date))/864e5;const L=profile.level;
+    if(days>=14&&L>s0){const model=sum(SW.slice(s0,L))*f*freq,real=days/7;cal=Math.min(1.6,Math.max(.6,real/model));calTxt=cal<.95?'אתה מתקדם מהר מהממוצע, ההערכה מכוילת לקצב שלך':cal>1.05?'ההערכה מכוילת לקצב האמיתי שלך עד עכשיו':'אתה בדיוק בקצב הצפוי'}}
+  return{k:f*freq*cal,calTxt}}
+function weeksTo(stage){const L=profile?profile.level:0;if(L>stage)return 0;
+  let w=0;for(let i=L;i<=stage&&i<N;i++)w+=SW[i]*(i===L?1-progress(L)*.8:1);return w*pace().k}
+function fmtWk(w){if(w<1)return'פחות משבוע';const a=Math.max(1,Math.round(w*.8)),b=Math.max(a+1,Math.round(w*1.25));
+  return b<=12?a+'–'+b+' שבועות':Math.round(a/4.3)+'–'+Math.max(Math.round(a/4.3)+1,Math.round(b/4.3))+' חודשים'}
+function whenD(w){const d=new Date();d.setDate(d.getDate()+Math.round(w*7));return'בערך ב'+MON[d.getMonth()]+' '+d.getFullYear()}
+function renderGoals(){
+  const L=profile?profile.level:0,p=pace();
+  const rows=MILES.map((m,i)=>{
+    const done=m.mu?!!(profile&&profile.mu):L>m.s;
+    const w=m.mu?weeksTo(m.s)+8*factor():weeksTo(m.s);
+    return{m,i,done,w}}).sort((a,b)=>(b.done-a.done)||a.w-b.w);
+  const max=Math.max(1,...rows.map(r=>r.w));
+  const sel=(goalSel!=null?rows.find(r=>r.i===goalSel):rows.find(r=>!r.done))||rows.at(-1);
+  $('goals').innerHTML=`<h2>כמה זמן ייקח לי?</h2>
+  ${sel&&!sel.done?`<div class="kv" style="grid-template-columns:minmax(0,1fr)"><div><span>היעד: ${esc(sel.m.n)}</span><b>${fmtWk(sel.w)}</b><span>${whenD(sel.w)}</span></div></div>`:''}
+  <ol class="gl">${rows.map(r=>`<li class="${r.done?'ok':''} ${r===sel?'sel':''}"><button class="chip" style="all:unset;cursor:pointer;display:block;width:100%" data-goal="${r.i}" aria-label="בחר יעד ${esc(r.m.n)}">
+   <div class="r1"><span class="nm">${esc(r.m.n)}</span><span class="wk">${r.done?'✓ הושג':fmtWk(r.w)}</span></div>
+   ${r.done?'':`<div class="dt">${whenD(r.w)}</div>`}
+   <div class="tr"><i style="width:${r.done?100:Math.max(4,100-r.w/max*100)}%"></i></div></button>
+   ${r.m.mu&&!r.done?`<div class="dt" style="margin-top:4px">צריך קודם 12 מתחים נקיים, ואז כ־8 שבועות של מתחים מתפוצצים עד החזה ומקבילים.${L>=10?' <button class="btn ghost" data-mu style="min-height:36px;padding:4px 12px;font-size:14px">עשיתי עליית כוח!</button>':''}</div>`:''}</li>`).join('')}</ol>
+  <p class="note">${p.calTxt?esc(p.calTxt)+'. ':''}לחץ על יעד כדי לראות אותו למעלה. ההערכה מבוססת על השלב שלך, ההתקדמות בשלב, ${profile&&profile.weight?'המשקל והגובה, ':''}ו־${(profile&&profile.days||[]).length||3} אימונים בשבוע. זה ממוצע, לא הבטחה: שינה, תזונה ועקביות משנים הרבה.</p>`}
 function render(){
   const L=profile?profile.level:0;
   const lv=L<N?LV(L):null;
@@ -377,7 +421,7 @@ function render(){
   $('xlv').textContent=x.k;$('xtitle').textContent=title(x.k);$('xbar').style.width=Math.round(x.cur/x.need*100)+'%';
   $('xtxt').textContent=X(x.cur+' / '+x.need)+' לרמה '+(x.k+1)+' · סה"כ '+X(totalXP());
   $('nextW').textContent=nextWorkout();
-  ensureToday();renderCheck();renderWeek();renderExp();
+  ensureToday();renderCheck();renderWeek();renderGoals();renderExp();
   $('ladder').innerHTML=Array.from({length:N},(_,i)=>{const l=LV(i);return `<li class="rung ${i<L?'done':i===L?'cur':''}"><span class="n">${i+1}</span><span class="dot" style="${dotS(l.band)}"></span><span class="t">${esc(l.name)}</span><span class="g">${l.tag}</span></li>`}).join('');
   bandChips($('bandPick'),pick.band,i=>{pick.band=i;render()});renderSets();
   const last=W.slice(-14),mx=Math.max(1,...last.map(w=>sum(w.sets)));
@@ -457,12 +501,15 @@ $('tSave').onclick=()=>{
     profile.days=fDays;profile.time=$('fT').value||''}
   let msg='נשמר';
   if(mode!=='body'){const r=Math.max(0,parseInt($('tReps').value)||0);const lvl=Math.min(levelFromTest(testBand,r),N);
-    profile.level=lvl;profile.start={band:testBand,reps:r,date:today()};
+    profile.level=lvl;profile.startLevel=lvl;profile.start={band:testBand,reps:r,date:today()};
     msg=lvl>=N?'וואו, 20+ מתחים! אתה בראש הסולם':'מתחילים משלב '+(lvl+1)+': '+LV(lvl).name}
   putProfile();$('setup').classList.remove('on');ensureToday(!(T&&T.items.some(i=>i.done)));resetPick();render();toast(msg)};
 $('tCancel').onclick=()=>$('setup').classList.remove('on');
 $('retest').onclick=()=>openSetup('test');
 $('openSet').onclick=()=>openSetup('body');
+$('goals').addEventListener('click',e=>{
+  if(e.target.closest('[data-mu]')){profile.mu=true;profile.bonus=(profile.bonus||0)+500;putProfile();render();toast('עליית כוח! '+X('+500'));return}
+  const g=e.target.closest('[data-goal]');if(g){goalSel=+g.dataset.goal;renderGoals()}});
 $('exp').addEventListener('click',e=>{if(e.target.id==='addBody')openSetup('body')});
 
 /* ---------- timer ---------- */
