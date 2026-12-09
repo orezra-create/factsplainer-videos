@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>סולם המתח</title>
-<meta name="claude:search" content="אפליקציה בעברית לשיפור במתח (pull-ups) עם גומיות התנגדות. עושים בדיקת רמה, מקבלים תוכנית אימון, רושמים סטים וחזרות ועולים ב-13 רמות מגומייה עבה ועד 20 מתחים בלי עזרה. כוללת יומן אימונים, גרף התקדמות וטיימר מנוחה.">
+<meta name="claude:search" content="אפליקציה בעברית לשיפור במתח (pull-ups) עם גומיות התנגדות. מזינים משקל, גובה וימי אימון, עושים בדיקת רמה ומקבלים צ'ק ליסט אימון יומי לסמן בו וי על כל סט. צוברים XP ורמות ומטפסים ב-13 שלבים מגומייה עבה ועד 20 מתחים בלי עזרה. כוללת לוח שבועי, הערכת זמנים לפי משקל וגובה, גרף התקדמות וטיימר מנוחה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: מאמן קשוח אבל חם, קצר וברור
-   IDEA: לוח גיר בחדר כושר + סולם רמות שמטפסים בו
-   PICTURE: כרטיס רמה נוכחית ענק עם פס התקדמות, ולצידו הסולם בצבעי הגומיות
+   IDEA: לוח גיר בחדר כושר + סולם שלבים + פס XP כמו במשחק
+   PICTURE: הירו עם השלב הנוכחי ענק וכרטיס XP, ומתחת צ'ק ליסט האימון של היום
    COLOUR and TYPE: ברזל כהה, גיר לבן, אדום חד; צבעי הגומיות עצמן. Heebo
-   LAYOUT: הירו כהה ברוחב מלא, מתחת אימון היום + יומן, הסולם בצד */
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0f1012);--card:light-dark(#fff,#191b1f);--ink:light-dark(#141518,#eeeee9);--mute:light-dark(#62656c,#9a9ea6);--line:light-dark(#e2e2de,#2a2d33);--iron:#16171b;--acc:#e5322d;--chalk:#f4f3ee}
+   LAYOUT: הירו כהה ברוחב מלא, מתחת צ'ק ליסט + לוח שבועי, בצד ציפיות וסולם */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0f1012);--card:light-dark(#fff,#191b1f);--ink:light-dark(#141518,#eeeee9);--mute:light-dark(#62656c,#9a9ea6);--line:light-dark(#e2e2de,#2a2d33);--iron:#16171b;--acc:#e5322d;--chalk:#f4f3ee;--ok:#2f9e44;--xp:#f2c200}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
@@ -21,86 +21,120 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 h2{font-size:22px;font-weight:800;margin-bottom:12px}
 .band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:auto}
-header.band{background:var(--iron);color:var(--chalk);padding-bottom:clamp(28px,5vw,60px)}
+header.band{background:var(--iron);color:var(--chalk);padding-bottom:clamp(28px,5vw,56px)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.brand{font-weight:900;font-size:20px;letter-spacing:-.01em}.brand b{color:var(--acc)}
+.brand{font-weight:900;font-size:20px}.brand b{color:var(--acc)}
+.tbtn{background:#ffffff12;border:1px solid #ffffff24;color:var(--chalk);border-radius:10px;min-height:40px;padding:6px 14px;font:600 14px Heebo;cursor:pointer}
 .sync{font-size:13px;color:#9a9ea6}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:end}
-.lvl{font-size:clamp(64px,13vw,150px);font-weight:900;line-height:.9;letter-spacing:-.03em}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:end}
+.kick{font-size:15px;color:#a8abb2;font-weight:600}
+.lvl{font-size:clamp(60px,12vw,140px);font-weight:900;line-height:.9;letter-spacing:-.03em}
 .lvl small{font-size:.3em;color:#9a9ea6;font-weight:600;letter-spacing:0}
-.lname{font-size:clamp(26px,4vw,42px);font-weight:800;margin:10px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lname{font-size:clamp(24px,4vw,40px);font-weight:800;margin:10px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .goal{color:#c9cbd0;font-size:17px}
-.dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff3}
-.prog{background:#ffffff1a;border-radius:99px;height:16px;overflow:hidden;margin-top:14px}
+.prog{background:#ffffff1a;border-radius:99px;height:14px;overflow:hidden;margin-top:12px}
 .prog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:#ffffff0d;border:1px solid #ffffff17;border-radius:14px;padding:14px}
-.stat b{display:block;font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1}
-.stat span{font-size:13px;color:#a8abb2}
+.xpc{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:18px;padding:18px}
+.xpc .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.xpc .big{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1}
+.xpc .big em{font-style:normal;color:var(--xp)}
+.xpc .prog i{background:var(--xp)}
+.xpc .sm{font-size:14px;color:#a8abb2;margin-top:6px;font-variant-numeric:tabular-nums}
+.next{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff17;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.next b{font-size:18px}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff3;display:inline-block}
 main.band{padding-top:clamp(20px,3vw,36px)}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px);margin-bottom:20px}
-.plan{list-style:none;margin:0;padding:0;counter-reset:p}
-.plan li{counter-increment:p;padding:10px 0 10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
-.plan li:last-child{border:0}
-.plan li::before{content:counter(p);font-weight:900;color:var(--acc);font-size:20px;width:22px;flex:none}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ch h2{margin:0}.ch span{color:var(--mute);font-size:14px}
+.check{list-style:none;margin:6px 0 0;padding:0}
+.check li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.check li:last-child{border:0}
+.tick{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;cursor:pointer;flex:none;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:900}
+.check li.on .tick{background:var(--ok);border-color:var(--ok)}
+.check li.on .lab{text-decoration:line-through;color:var(--mute)}
+.lab{flex:1;font-weight:600;display:flex;align-items:center;gap:8px;min-width:150px}
+.lab .dot{width:16px;height:16px;border-color:light-dark(#0002,#fff4)}
+.xpt{direction:ltr;unicode-bidi:isolate;font-size:12px;font-weight:800;color:light-dark(#8a6d00,var(--xp));white-space:nowrap}
+.done-msg{background:light-dark(#2f9e4414,#2f9e4426);border-radius:14px;padding:16px;font-weight:700;margin-top:10px}
 .note{font-size:14px;color:var(--mute);margin:10px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Heebo,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{border-color:var(--ink);background:light-dark(#14151810,#ffffff14)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:light-dark(#14151812,#ffffff18)}
 .chip .dot{width:18px;height:18px;border-color:light-dark(#0002,#fff4)}
-label.l{font-weight:700;font-size:15px;display:block;margin-top:6px}
+.chip.day{min-width:48px;justify-content:center;padding:6px}
+label.l{font-weight:700;font-size:15px;display:block;margin-top:8px}
 .sets{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
-.set{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.set{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;overflow:hidden;flex:none}
 .set span{font-size:12px;color:var(--mute);padding:0 8px}
-.set input{width:52px;height:44px;border:0;background:transparent;color:var(--ink);font:800 22px Heebo;text-align:center}
-.set button{width:36px;height:44px;border:0;background:light-dark(#0000000a,#ffffff0d);color:var(--ink);font-size:20px;cursor:pointer}
+.set input{width:50px;height:42px;border:0;background:transparent;color:var(--ink);font:800 20px Heebo;text-align:center}
+.set button{width:36px;height:42px;border:0;background:light-dark(#0000000a,#ffffff0d);color:var(--ink);font-size:20px;cursor:pointer}
+.fld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fld input{width:100%;height:46px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:700 18px Heebo;padding:0 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{min-height:46px;padding:10px 20px;border-radius:12px;border:0;font:800 16px Heebo,sans-serif;cursor:pointer;background:var(--acc);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.btn:focus-visible,.chip:focus-visible,.set button:focus-visible,input:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 input[type=number]{-moz-appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.wd{border:2px solid var(--line);border-radius:12px;padding:8px 2px;font-weight:800}
+.wd small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.wd.plan{border-color:var(--ink)}.wd.rest{opacity:.5;border-style:dashed}
+.wd.did{background:var(--ok);border-color:var(--ok);color:#fff}.wd.did small{color:#fff}
+.wd.today{box-shadow:0 0 0 3px var(--acc)}
+.exp p{margin:6px 0}.exp b{font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.kv div{background:light-dark(#f3f3f1,#ffffff0a);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:24px;font-weight:900;line-height:1.1}
+.kv span{font-size:13px;color:var(--mute)}
 .ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
 .rung{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);font-weight:600}
 .rung .n{font-weight:900;width:40px;white-space:nowrap;text-align:center;flex:none}
 .rung .t{flex:1}.rung .g{font-size:13px;color:var(--mute);white-space:nowrap}
-.rung.done{opacity:.55}.rung.done .n::after{content:" ✓";color:#2f9e44}
-.rung.cur{border-color:var(--acc);background:light-dark(#e5322d0f,#e5322d1f);transform:scale(1.02)}
+.rung .dot{width:16px;height:16px}
+.rung.done{opacity:.55}.rung.done .n::after{content:" ✓";color:var(--ok)}
+.rung.cur{border-color:var(--acc);background:light-dark(#e5322d0f,#e5322d1f)}
 .hist{list-style:none;margin:0;padding:0}
-.hist li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.hist .d{font-weight:700;white-space:nowrap;width:76px}
+.hist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hist .d{font-weight:700;white-space:nowrap;width:56px}
 .hist .s{flex:1;font-variant-numeric:tabular-nums}
+.hist .dot{width:16px;height:16px}
 .x{border:0;background:none;color:var(--mute);font-size:20px;width:44px;height:44px;cursor:pointer}
 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin:6px 0 4px;direction:ltr}
-.bars div{flex:1;max-width:44px;background:var(--acc);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.bars div{flex:1;max-width:44px;border-radius:6px 6px 0 0;position:relative;min-height:4px}
 .bars div b{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
-.timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .clock{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;min-width:120px}
+details summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
 .empty{color:var(--mute);padding:10px 0}
-.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,140%);background:var(--iron);color:var(--chalk);padding:14px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;transition:transform .3s;z-index:9;max-width:92vw;box-shadow:0 10px 30px #0005}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,160%);background:var(--iron);color:var(--chalk);padding:14px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;transition:transform .3s;z-index:9;max-width:92vw;box-shadow:0 10px 30px #0005;font-weight:600}
 .toast.on{transform:translate(-50%,0)}.toast button{background:none;border:0;color:#ff7a75;font:800 15px Heebo;cursor:pointer;min-height:40px}
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:8}
-.modal.on{display:flex}.modal .card{max-width:520px;width:100%;margin:0;max-height:92vh;overflow:auto}
-.big{font-size:30px;font-weight:900;margin-bottom:8px}
+.modal.on{display:flex}.modal .card{max-width:540px;width:100%;margin:0;max-height:92vh;overflow:auto}
+.mt{font-size:28px;font-weight:900;margin-bottom:6px}
+.sec{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
 @media(max-width:860px){.grid,.hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:10px}.hist .d{width:auto}}
+@media(max-width:600px){.wd{padding:6px 0;font-size:14px}.fld{grid-template-columns:repeat(2,minmax(0,1fr))}.fld .full{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="top"><div class="brand">סולם <b>המתח</b></div><div class="sync" id="sync">שומר במכשיר הזה</div></div>
+  <div class="top"><div class="brand">סולם <b>המתח</b></div><div class="row"><span class="sync" id="sync">שומר במכשיר הזה</span><button class="tbtn" id="openSet">פרופיל וימי אימון</button></div></div>
   <div class="hero">
     <div>
+      <div class="kick">השלב שלך בסולם</div>
       <div class="lvl" id="lvl">1<small> / 13</small></div>
       <div class="lname" id="lname"></div>
       <div class="goal" id="goal"></div>
-      <div class="prog" aria-label="התקדמות לרמה הבאה"><i id="bar" style="width:0"></i></div>
+      <div class="prog" aria-label="התקדמות לשלב הבא"><i id="bar" style="width:0"></i></div>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="sBest">0</b><span>שיא בלי גומייה</span></div>
-      <div class="stat"><b id="sCount">0</b><span>אימונים</span></div>
-      <div class="stat"><b id="sReps">0</b><span>חזרות בסה"כ</span></div>
+    <div class="xpc">
+      <div class="r"><div class="big">רמה <span id="xlv">1</span> · <em id="xtitle">מתחיל</em></div></div>
+      <div class="prog" aria-label="התקדמות ברמת XP"><i id="xbar" style="width:0"></i></div>
+      <div class="sm" id="xtxt">0 / 300 XP</div>
+      <div class="next"><span>האימון הבא</span><b id="nextW">—</b></div>
     </div>
   </div>
 </div></header>
@@ -108,23 +142,16 @@ input[type=number]{-moz-appearance:textfield}input::-webkit-inner-spin-button{-w
 <main class="band"><div class="wrap grid">
   <div>
     <section class="card">
-      <h2>האימון של היום</h2>
-      <ol class="plan" id="plan"></ol>
-      <p class="note">3 אימונים בשבוע, יום מנוחה ביניהם. כל חזרה מלאה: ידיים ישרות למטה, סנטר מעל המוט למעלה.</p>
+      <div class="ch"><h2>הצ'ק ליסט של היום</h2><span id="todayLbl"></span></div>
+      <ol class="check" id="check"></ol>
+      <div id="finWrap"></div>
+      <p class="note">תסמן וי על כל דבר שעשית. אם יצאו לך חזרות אחרות, תשנה את המספר לפני שאתה מסמן. כל חזרה מלאה: ידיים ישרות למטה, סנטר מעל המוט.</p>
     </section>
 
-    <section class="card" id="logCard">
-      <h2>רשום אימון</h2>
-      <label class="l">איזו גומייה?</label>
-      <div class="chips" id="bandPick" role="group" aria-label="בחירת גומייה"></div>
-      <label class="l">חזרות בכל סט</label>
-      <div class="sets" id="sets"></div>
-      <div class="row">
-        <button class="btn" id="save">שמור אימון</button>
-        <button class="btn ghost" id="addSet">+ סט</button>
-        <button class="btn ghost" id="delSet">− סט</button>
-      </div>
-      <p class="note">עשית סטים עם גומיות שונות? שמור כל גומייה כאימון נפרד.</p>
+    <section class="card">
+      <div class="ch"><h2>השבוע שלך</h2><span id="weekLbl"></span></div>
+      <div class="week" id="week"></div>
+      <p class="note">אין פה התראות, אז שים תזכורת בטלפון לימים ולשעה שבחרת.</p>
     </section>
 
     <section class="card">
@@ -143,53 +170,90 @@ input[type=number]{-moz-appearance:textfield}input::-webkit-inner-spin-button{-w
       <div id="chart"></div>
       <ul class="hist" id="hist"></ul>
     </section>
+
+    <section class="card">
+      <details>
+        <summary>רישום ידני (אימון מחוץ לצ'ק ליסט)</summary>
+        <label class="l">איזו גומייה?</label>
+        <div class="chips" id="bandPick" role="group" aria-label="בחירת גומייה"></div>
+        <label class="l">חזרות בכל סט</label>
+        <div class="sets" id="sets"></div>
+        <div class="row">
+          <button class="btn" id="save">שמור</button>
+          <button class="btn ghost" id="addSet">+ סט</button>
+          <button class="btn ghost" id="delSet">− סט</button>
+        </div>
+      </details>
+    </section>
   </div>
 
   <aside>
+    <section class="card exp" id="exp"></section>
     <section class="card">
       <h2>הסולם</h2>
       <ol class="ladder" id="ladder"></ol>
       <p class="note">עוצמת הגומיות משתנה בין יצרנים. הסדר כאן מהעבה (הכי הרבה עזרה) לדקה. אם אצלך הסדר אחר, בחר לפי העובי.</p>
       <div class="row" style="margin-top:12px"><button class="btn ghost" id="retest">בדיקת רמה מחדש</button></div>
     </section>
+    <section class="card">
+      <h2>איך צוברים XP</h2>
+      <p class="note" style="margin-top:0">כל חזרה עם גומייה: 10 XP · כל חזרה בלי גומייה: 20 XP · כל משימה נוספת בצ'ק ליסט: 15 XP · סיום אימון: 50 XP · אימון ביום שתכננת: עוד 30 XP · עלייה בשלב בסולם: 200 XP</p>
+    </section>
   </aside>
 </div></main>
 
 <div class="modal" id="setup" role="dialog" aria-modal="true" aria-labelledby="setupT"><div class="card">
-  <div class="big" id="setupT">בוא נבדוק איפה אתה</div>
-  <p style="margin-top:0">תלה על המוט ותעשה כמה שיותר מתחים ברצף, בטכניקה נקייה. עם איזו גומייה, וכמה יצאו?</p>
-  <label class="l">גומייה</label>
-  <div class="chips" id="tBand"></div>
-  <label class="l" for="tReps">כמה חזרות ברצף?</label>
-  <div class="sets"><div class="set"><button type="button" id="tMinus" aria-label="פחות">−</button><input id="tReps" type="number" inputmode="numeric" min="0" value="3"><button type="button" id="tPlus" aria-label="יותר">+</button></div></div>
-  <div class="row"><button class="btn" id="tSave">קבע לי רמה</button><button class="btn ghost" id="tCancel">ביטול</button></div>
+  <div class="mt" id="setupT">בוא נכיר</div>
+  <div id="secBody">
+    <p style="margin:0 0 4px">משקל וגובה עוזרים לי לכוון את המטרות ואת הציפיות.</p>
+    <div class="fld">
+      <div><label class="l" for="fW">משקל (ק"ג)</label><input id="fW" type="number" inputmode="decimal" min="30" max="250"></div>
+      <div><label class="l" for="fH">גובה (ס"מ)</label><input id="fH" type="number" inputmode="numeric" min="120" max="230"></div>
+      <div class="full"><label class="l" for="fT">שעת אימון</label><input id="fT" type="time" value="18:00"></div>
+    </div>
+    <label class="l">באילו ימים תתאמן? (מומלץ 3, עם יום מנוחה בין אימונים)</label>
+    <div class="chips" id="fDays" role="group" aria-label="ימי אימון"></div>
+  </div>
+  <div id="secTest" class="sec">
+    <p style="margin:0">בדיקת רמה: תלה על המוט ותעשה כמה שיותר מתחים ברצף, בטכניקה נקייה. עם איזו גומייה, וכמה יצאו?</p>
+    <label class="l">גומייה</label>
+    <div class="chips" id="tBand"></div>
+    <label class="l" for="tReps">כמה חזרות ברצף?</label>
+    <div class="sets"><div class="set"><button type="button" id="tMinus" aria-label="פחות">−</button><input id="tReps" type="number" inputmode="numeric" min="0" value="3"><button type="button" id="tPlus" aria-label="יותר">+</button></div></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="tSave">יאללה, מתחילים</button><button class="btn ghost" id="tCancel">ביטול</button></div>
 </div></div>
 
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>בטל</button></div>
 
 <script>
 {
-const BANDS=[{id:'green',n:'גומייה ירוקה',c:'#2f9e44'},{id:'purple',n:'גומייה סגולה',c:'#7b3fbf'},{id:'black',n:'גומייה שחורה',c:'#1a1a1a'},{id:'red',n:'גומייה אדומה',c:'#d9342b'},{id:'yellow',n:'גומייה צהובה',c:'#f2c200'},{id:'none',n:'בלי גומייה',c:'transparent'}];
+const BANDS=[{n:'גומייה ירוקה',c:'#2f9e44',kg:35},{n:'גומייה סגולה',c:'#7b3fbf',kg:25},{n:'גומייה שחורה',c:'#1a1a1a',kg:18},{n:'גומייה אדומה',c:'#d9342b',kg:11},{n:'גומייה צהובה',c:'#f2c200',kg:5},{n:'בלי גומייה',c:'transparent',kg:0}];
 const GOALS=[1,3,5,8,10,12,15,20];
-const LEVELS=[...BANDS.slice(0,5).map((b,i)=>({band:i,name:b.n,goal:'3 סטים של 8 עם '+b.n.replace('גומייה ','הגומייה ה')})),
-  ...GOALS.map(g=>({band:5,g,name:g===1?'המתח הראשון':g+' מתחים',goal:g===1?'מתח אחד בלי עזרה':g+' מתחים ברצף בלי גומייה'}))];
-const N=LEVELS.length;
+const DAYS=['א','ב','ג','ד','ה','ו','ש'],DAYN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const TITLES=['מתחיל','טירון','מתאמן','מתמיד','לוחם','חזק','גיבור המוט','מכונה','אלוף','אגדה'];
+const N=5+GOALS.length;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
 const fmtD=s=>{const [y,m,d]=s.split('-');return +d+'.'+ +m};
+const X=t=>'\u2066'+t+' XP\u2069';
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const dotS=b=>`background:${BANDS[b].c}${b===5?';border-style:dashed;border-color:var(--mute)':''}`;
 
-let profile=null, W=[], col=null;
-let pick={band:0,sets:[5,5,5,5]}, testBand=0;
+let profile=null,W=[],T=null,col=null;
+let pick={band:0,sets:[5,5,5,5]},testBand=2,fDays=[0,2,4],mode='first';
 
-/* ---------- storage: local + Claude db ---------- */
+/* ---------- storage ---------- */
 const LS='pullup-ladder-v1';
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({profile,W}))}catch(e){}}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){profile=d.profile||null;W=d.W||[]}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({profile,W,T}))}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){profile=d.profile||null;W=d.W||[];T=d.T||null}}catch(e){}}
 function remote(fn){if(!col)return;try{Promise.resolve(fn()).catch(()=>{})}catch(e){}}
 function putProfile(){saveLocal();remote(()=>col.doc('profile').set(profile))}
 function putW(w){saveLocal();remote(()=>col.doc(w.id).set(w))}
 function delW(id){saveLocal();remote(()=>col.doc(id).delete())}
+let tDeb;function putT(){saveLocal();clearTimeout(tDeb);tDeb=setTimeout(()=>remote(()=>col.doc('today').set(T)),800)}
 async function initDb(){
   if(!window.claude||!claude.use)return;
   try{
@@ -197,124 +261,211 @@ async function initDb(){
     const u=await claude.use('user');const uid=u&&await u.id();if(!uid)return;
     const c=db.collection('data/users/'+uid);
     const snap=await Promise.race([c.get(),new Promise((_,r)=>setTimeout(()=>r('t'),10000))]);
-    col=c;
+    col=c;const fresh=!snap.metadata||snap.metadata.fromCache===false;
     const docs=snap.docs.map(d=>({id:d.id,...d.data()}));
-    const rp=docs.find(d=>d.id==='profile');const rw=docs.filter(d=>d.id!=='profile'&&d.sets);
-    if(rp||rw.length){
-      const ids=new Set(rw.map(w=>w.id));
-      const localOnly=W.filter(w=>!ids.has(w.id));
-      if(!snap.metadata||snap.metadata.fromCache===false)localOnly.forEach(w=>remote(()=>col.doc(w.id).set(w)));
-      W=[...rw.map(w=>({...w,sets:[...w.sets]})),...localOnly];
-      if(rp){const {id,...p}=rp;profile={...p}}else if(profile)putProfile();
-    }else if(snap.metadata&&snap.metadata.fromCache===false&&(profile||W.length)){
-      if(profile)remote(()=>col.doc('profile').set(profile));W.forEach(w=>remote(()=>col.doc(w.id).set(w)));
-    }
+    const rp=docs.find(d=>d.id==='profile'),rt=docs.find(d=>d.id==='today');
+    const rw=docs.filter(d=>d.sets);
+    const ids=new Set(rw.map(w=>w.id));const localOnly=W.filter(w=>!ids.has(w.id));
+    if(fresh)localOnly.forEach(w=>remote(()=>col.doc(w.id).set(w)));
+    W=[...rw.map(w=>({...w,sets:[...w.sets]})),...localOnly];
+    if(rp){const {id,...p}=rp;profile=JSON.parse(JSON.stringify(p))}else if(profile&&fresh)remote(()=>col.doc('profile').set(profile));
+    if(rt&&rt.date===today()&&!(T&&T.date===today()&&T.items.filter(i=>i.done).length>rt.items.filter(i=>i.done).length)){const {id,...t}=rt;T=JSON.parse(JSON.stringify(t))}
     $('sync').textContent='נשמר בחשבון שלך';
-    saveLocal();render();
+    sortW();saveLocal();
   }catch(e){}
 }
 
+/* ---------- body & expectations ---------- */
+function factor(){if(!profile||!profile.weight||!profile.height)return 1;
+  const bmi=profile.weight/(profile.height/100)**2;return 1+Math.max(0,bmi-23)*.07+(profile.height>185?.15:0)}
+const G=()=>factor()>=1.35?6:8;
+const LV=i=>i<5?{band:i,name:BANDS[i].n,goal:'3 סטים של '+G()+' עם ה'+BANDS[i].n,tag:'3×'+G()}:{band:5,g:GOALS[i-5],name:GOALS[i-5]===1?'המתח הראשון':GOALS[i-5]+' מתחים',goal:GOALS[i-5]===1?'מתח אחד בלי עזרה':GOALS[i-5]+' מתחים ברצף בלי גומייה',tag:GOALS[i-5]+' ברצף'};
+
 /* ---------- logic ---------- */
-const sortW=()=>W.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts);
-function meets(L,w){const lv=LEVELS[L];if(!lv)return false;
-  if(lv.band<5)return w.band>=lv.band&&w.sets.filter(s=>s>=8).length>=3;
+const sortW=()=>W.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0));
+function meets(L,w){if(L>=N)return false;const lv=LV(L);
+  if(lv.band<5)return w.band>=lv.band&&w.sets.filter(s=>s>=G()).length>=3;
   return w.band===5&&Math.max(...w.sets)>=lv.g}
-function levelFromTest(b,r){
-  if(b<5)return r>=8?b+1:b;
-  let c=GOALS.filter(g=>r>=g).length;return 5+c}
-function progress(L){
-  const lv=LEVELS[L];if(!lv)return 1;
+function levelFromTest(b,r){if(b<5)return r>=G()?b+1:b;return 5+GOALS.filter(g=>r>=g).length}
+function progress(L){if(L>=N)return 1;const lv=LV(L),g=G();
   const ws=W.filter(w=>lv.band<5?w.band===lv.band:w.band===5);if(!ws.length)return 0;
-  if(lv.band<5)return Math.max(...ws.map(w=>[...w.sets].sort((a,b)=>b-a).slice(0,3).reduce((t,s)=>t+Math.min(s,8),0)/24));
+  if(lv.band<5)return Math.max(...ws.map(w=>sum([...w.sets].sort((a,b)=>b-a).slice(0,3).map(s=>Math.min(s,g)))/(3*g)));
   return Math.min(1,Math.max(...ws.map(w=>Math.max(...w.sets)))/lv.g)}
-function plan(L){
-  if(L>=N)return{items:['סט 1: מקסימום חזרות בלי גומייה','3 סטים × 10 בלי גומייה','3 סטים × 5 עם משקל קטן (תיק עם בקבוקי מים)','3 × 30 שניות תלייה על המוט'],band:5,sets:[20,10,10,10]};
-  const lv=LEVELS[L];
+function wXP(w){return w.xp!=null?w.xp:sum(w.sets)*(w.band===5?20:10)+25}
+function totalXP(){return sum(W.map(wXP))+((profile&&profile.bonus)||0)}
+function xpLevel(x){let k=1,need=300;while(x>=need){x-=need;k++;need=200+k*100}return{k,cur:x,need}}
+const title=k=>k<=TITLES.length?TITLES[k-1]:'אגדה +'+(k-TITLES.length);
+
+function buildPlan(L){
+  const S=(band,reps,label)=>({k:'set',band,reps,label}),X=label=>({k:'x',label});
+  const negs=X('3 ירידות איטיות: קופצים למעלה ויורדים לאט, 5 שניות'),hang=X('תלייה על המוט 3 × 20–30 שניות');
+  if(L>=N)return[X('חימום: סיבובי כתפיים + 5 מתחים קלים'),S(5,20,'סט מקסימום'),S(5,10,'סט 2'),S(5,10,'סט 3'),S(5,10,'סט 4'),X('3 × 5 מתחים עם משקל קטן (תיק עם בקבוקים)'),hang];
+  const lv=LV(L),g=G();
   if(lv.band<5){
     const last=[...W].reverse().find(w=>w.band===lv.band);
-    const t=last?Math.min(8,Math.max(3,Math.min(...last.sets)+1)):5;
-    const b=BANDS[lv.band].n;
-    return{band:lv.band,sets:[t,t,t,t],items:[
-      'חימום: סט קל של 5 עם '+(lv.band>0?BANDS[lv.band-1].n:b),
-      '4 סטים × '+t+' עם '+b+', דקה וחצי מנוחה בין סטים',
-      '3 ירידות איטיות: קופצים למעלה ויורדים לאט במשך 5 שניות',
-      'תלייה על המוט 3 × 20–30 שניות (לחיזוק האחיזה)']}}
+    const t=last?Math.min(g,Math.max(3,Math.min(...last.sets)+1)):Math.max(3,g-3);
+    return[X('חימום: סיבובי כתפיים + סט קל של 5 עם '+(lv.band>0?BANDS[lv.band-1].n:BANDS[0].n)),
+      ...[1,2,3,4].map(i=>S(lv.band,t,'סט '+i)),negs,hang]}
   const bw=W.filter(w=>w.band===5);const mx=bw.length?Math.max(...bw.slice(-3).flatMap(w=>w.sets)):0;
   const sub=Math.max(1,Math.floor(mx*.6));
-  const items=['סט 1: מקסימום חזרות בלי גומייה (המטרה: '+lv.g+')'];
-  let sets=[Math.max(1,mx)];
-  if(mx>=2){items.push('3 סטים × '+sub+' בלי גומייה, 2 דקות מנוחה');sets.push(sub,sub,sub)}
-  else items.push('אחר כך: 3 סטים × 6 עם הגומייה הצהובה (שמור כאימון נפרד)');
-  items.push('3 ירידות איטיות של 5 שניות','תלייה על המוט 3 × 30 שניות');
-  return{band:5,sets,items}}
+  const it=[X('חימום: סיבובי כתפיים + סט קל של 5 עם הגומייה הצהובה'),S(5,Math.max(1,mx),'סט מקסימום (המטרה: '+lv.g+')')];
+  if(mx>=2)[2,3,4].forEach(i=>it.push(S(5,sub,'סט '+i)));else[2,3,4].forEach(i=>it.push(S(4,6,'סט '+i)));
+  it.push(negs,hang);return it}
+function ensureToday(force){
+  const L=profile?profile.level:0;
+  if(force||!T||T.date!==today()||(!T.finished&&!T.items.some(i=>i.done)&&T.L!==L))
+    {T={date:today(),L,finished:false,items:buildPlan(L).map((x,i)=>({...x,id:i,done:false}))};putT()}}
+
+/* ---------- schedule ---------- */
+function nextWorkout(){
+  const days=profile&&profile.days||[];if(!days.length)return'לא נקבע';
+  const tm=profile.time||'';const doneToday=W.some(w=>w.date===today());
+  for(let i=0;i<8;i++){const d=new Date();d.setDate(d.getDate()+i);
+    if(!days.includes(d.getDay()))continue;if(i===0&&doneToday)continue;
+    return(i===0?'היום':i===1?'מחר':'יום '+DAYN[d.getDay()])+(tm?' ב־'+tm:'')}
+  return'לא נקבע'}
 
 /* ---------- render ---------- */
 function bandChips(el,sel,onPick){
-  el.innerHTML=BANDS.map((b,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===sel}"><span class="dot" style="background:${b.c}${i===5?';border-style:dashed':''}"></span>${b.n}</button>`).join('');
-  el.onclick=e=>{const c=e.target.closest('.chip');if(c)onPick(+c.dataset.i)};
-}
+  el.innerHTML=BANDS.map((b,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===sel}"><span class="dot" style="${dotS(i)}"></span>${b.n}</button>`).join('');
+  el.onclick=e=>{const c=e.target.closest('.chip');if(c)onPick(+c.dataset.i)}}
 function renderSets(){
-  $('sets').innerHTML=pick.sets.map((s,i)=>`<div class="set"><span>סט ${i+1}</span><button type="button" data-a="-" data-i="${i}" aria-label="פחות">−</button><input type="number" inputmode="numeric" min="0" data-i="${i}" value="${s}" aria-label="חזרות סט ${i+1}"><button type="button" data-a="+" data-i="${i}" aria-label="יותר">+</button></div>`).join('');
-}
+  $('sets').innerHTML=pick.sets.map((s,i)=>`<div class="set"><span>סט ${i+1}</span><button type="button" data-a="-" data-i="${i}" aria-label="פחות">−</button><input type="number" inputmode="numeric" min="0" data-i="${i}" value="${s}" aria-label="חזרות סט ${i+1}"><button type="button" data-a="+" data-i="${i}" aria-label="יותר">+</button></div>`).join('')}
+function renderCheck(){
+  $('todayLbl').textContent='יום '+DAYN[new Date().getDay()]+', '+fmtD(today());
+  const isPlan=profile&&profile.days&&profile.days.includes(new Date().getDay());
+  $('check').innerHTML=T.items.map(it=>{
+    const xp=it.k==='set'?it.reps*(it.band===5?20:10):15;
+    return `<li class="${it.done?'on':''}"><button class="tick" data-tick="${it.id}" aria-pressed="${it.done}" aria-label="סמן ${esc(it.label)}" ${T.finished?'disabled':''}>${it.done?'✓':''}</button>
+    <span class="lab">${it.k==='set'?`<span class="dot" style="${dotS(it.band)}"></span>`:''}${esc(it.label)}${it.k==='set'?' · '+esc(BANDS[it.band].n):''}</span>
+    ${it.k==='set'?`<div class="set"><button type="button" data-r="-" data-id="${it.id}" aria-label="פחות" ${T.finished?'disabled':''}>−</button><input type="number" inputmode="numeric" min="0" data-rid="${it.id}" value="${it.reps}" aria-label="חזרות" ${T.finished?'disabled':''}><button type="button" data-r="+" data-id="${it.id}" aria-label="יותר" ${T.finished?'disabled':''}>+</button></div>`:''}
+    <span class="xpt">+${xp} XP</span></li>`}).join('');
+  const nd=T.items.filter(i=>i.done).length;
+  $('finWrap').innerHTML=T.finished?`<div class="done-msg">האימון של היום הושלם ✓ קיבלת ${X(T.xp||0)}. ${isPlan?'':'(היום לא היה יום אימון מתוכנן, כל הכבוד על התוספת)'}<div class="row" style="margin-top:10px"><button class="btn ghost" id="again">אימון נוסף היום</button></div></div>`
+    :`<div class="row" style="margin-top:14px"><button class="btn" id="finish">סיימתי אימון (${nd}/${T.items.length})</button>${isPlan?'<span class="note" style="margin:0">היום יום אימון: +30 XP בונוס</span>':'<span class="note" style="margin:0">היום יום מנוחה לפי התוכנית, אבל אפשר להתאמן</span>'}</div>`}
+function renderWeek(){
+  const now=new Date(),start=new Date(now);start.setDate(now.getDate()-now.getDay());
+  const days=profile&&profile.days||[];let did=0;
+  $('week').innerHTML=DAYS.map((n,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);const s=ds(d);
+    const w=W.some(x=>x.date===s);if(w)did++;
+    return `<div class="wd ${w?'did':days.includes(i)?'plan':'rest'} ${s===today()?'today':''}">${n}<small>${w?'✓':days.includes(i)?(profile.time||'אימון'):'מנוחה'}</small></div>`}).join('');
+  $('weekLbl').textContent='השבוע: '+did+'/'+days.length+' אימונים'}
+function renderExp(){
+  const L=profile?profile.level:0;
+  if(!profile||!profile.weight||!profile.height){$('exp').innerHTML=`<h2>מה לצפות</h2><p>תוסיף משקל וגובה ואני אגיד לך כמה אתה מרים בכל מתח ובערך כמה זמן ייקח לך.</p><button class="btn" id="addBody">הוסף משקל וגובה</button>`;return}
+  const f=factor(),freq=Math.min(1.35,Math.max(.75,3/Math.max(1,(profile.days||[]).length)));
+  const lvB=L<N?LV(L).band:5,lift=Math.max(0,profile.weight-BANDS[lvB].kg);
+  const wk=(a,b)=>Math.round(a*f*freq)+'–'+Math.round(b*f*freq)+' שבועות';
+  const first=L>=6?'כבר עשית ✓':L===5?wk(1,3):wk((5-L)*2+1,(5-L)*3+3);
+  const ten=L>=10?'כבר עשית ✓':wk(Math.max(0,5-L)*2+Math.min(4,10-Math.max(L,5))*3,Math.max(0,5-L)*3+3+Math.min(4,10-Math.max(L,5))*4);
+  const bmi=profile.weight/(profile.height/100)**2;
+  let tip=f>=1.35?'בגלל המשקל המטרות שלך מותאמות: '+G()+' חזרות לסט במקום 8 כדי לעבור שלב. ירידה קטנה במשקל תקפיץ את המתח מהר.':
+    profile.height>185?'גבוהים עושים טווח תנועה ארוך יותר, אז זה לוקח קצת יותר זמן. תתעקש על ידיים ישרות למטה.':
+    'המבנה שלך טוב למתח. תתמיד 3 פעמים בשבוע ותראה התקדמות כל שבוע־שבועיים.';
+  $('exp').innerHTML=`<h2>מה לצפות</h2>
+  <div class="kv"><div><b>${Math.round(lift)} ק"ג</b><span>אתה מרים בכל חזרה${lvB<5?' (עם '+esc(BANDS[lvB].n)+')':''}</span></div><div><b>${Math.round(lift/profile.weight*100)}%</b><span>ממשקל הגוף שלך (${profile.weight} ק"ג)</span></div>
+  <div><b style="font-size:18px">${first}</b><span>עד המתח הראשון</span></div><div><b style="font-size:18px">${ten}</b><span>עד 10 מתחים</span></div></div>
+  <p class="note">${esc(tip)}</p><p class="note">BMI ${bmi.toFixed(1)}. ההערכות גסות ומניחות ${(profile.days||[]).length||3} אימונים בשבוע. העזרה של כל גומייה היא בערך ומשתנה לפי יצרן.</p>`}
 function render(){
   const L=profile?profile.level:0;
-  const lv=LEVELS[Math.min(L,N-1)];
+  const lv=L<N?LV(L):null;
   $('lvl').innerHTML=(L>=N?N:L+1)+'<small> / '+N+'</small>';
-  const bc=L>=N?'#e5322d':BANDS[lv.band].c;
-  $('lname').innerHTML=`<span class="dot" style="background:${bc}${lv.band===5&&L<N?';border-style:dashed':''}"></span>${L>=N?'מלך המתח':esc(lv.name)}`;
-  $('goal').textContent=L>=N?'סיימת את הסולם! עכשיו מתח עם משקל.':'המטרה לעלות רמה: '+lv.goal;
+  $('lname').innerHTML=L>=N?'<span class="dot" style="background:var(--acc)"></span>מלך המתח':`<span class="dot" style="${dotS(lv.band)}"></span>${esc(lv.name)}`;
+  $('goal').textContent=L>=N?'סיימת את הסולם! עכשיו מתח עם משקל.':'כדי לעבור שלב: '+lv.goal;
   $('bar').style.width=Math.round(progress(L)*100)+'%';
-  const bw=W.filter(w=>w.band===5);
-  $('sBest').textContent=bw.length?Math.max(...bw.flatMap(w=>w.sets)):0;
-  $('sCount').textContent=W.length;
-  $('sReps').textContent=W.reduce((t,w)=>t+w.sets.reduce((a,b)=>a+b,0),0);
-  const p=plan(L);
-  $('plan').innerHTML=p.items.map(t=>`<li>${esc(t)}</li>`).join('');
-  $('ladder').innerHTML=LEVELS.map((l,i)=>`<li class="rung ${i<L?'done':i===L?'cur':''}"><span class="n">${i+1}</span><span class="dot" style="width:16px;height:16px;background:${BANDS[l.band].c}${l.band===5?';border-style:dashed;border-color:var(--mute)':''}"></span><span class="t">${esc(l.name)}</span><span class="g">${l.band<5?'3×8':l.g+' ברצף'}</span></li>`).join('');
-  bandChips($('bandPick'),pick.band,i=>{pick.band=i;render()});
-  renderSets();
-  const last=W.slice(-14);
-  const mx=Math.max(1,...last.map(w=>w.sets.reduce((a,b)=>a+b,0)));
-  $('chart').innerHTML=last.length?`<div class="note" style="margin:0 0 22px">סה"כ חזרות בכל אימון (14 האחרונים)</div><div class="bars">${last.map(w=>{const t=w.sets.reduce((a,b)=>a+b,0);return `<div style="height:${t/mx*100}%;background:${w.band===5?'var(--acc)':BANDS[w.band].c}" title="${fmtD(w.date)}"><b>${t}</b></div>`}).join('')}</div>`:'';
-  $('hist').innerHTML=W.length?[...W].reverse().slice(0,30).map(w=>`<li><span class="d">${fmtD(w.date)}</span><span class="dot" style="width:16px;height:16px;background:${BANDS[w.band].c}${w.band===5?';border-style:dashed;border-color:var(--mute)':''}"></span><span class="s">${esc(BANDS[w.band].n)}: ${w.sets.map(Number).join(' · ')}</span><button class="x" data-del="${esc(w.id)}" aria-label="מחק אימון">×</button></li>`).join(''):'<li class="empty">עוד אין אימונים. עשה את האימון של היום ורשום אותו כאן.</li>';
-}
-function resetPick(){const p=plan(profile?profile.level:0);pick={band:p.band,sets:[...p.sets]}}
+  const x=xpLevel(totalXP());
+  $('xlv').textContent=x.k;$('xtitle').textContent=title(x.k);$('xbar').style.width=Math.round(x.cur/x.need*100)+'%';
+  $('xtxt').textContent=X(x.cur+' / '+x.need)+' לרמה '+(x.k+1)+' · סה"כ '+X(totalXP());
+  $('nextW').textContent=nextWorkout();
+  ensureToday();renderCheck();renderWeek();renderExp();
+  $('ladder').innerHTML=Array.from({length:N},(_,i)=>{const l=LV(i);return `<li class="rung ${i<L?'done':i===L?'cur':''}"><span class="n">${i+1}</span><span class="dot" style="${dotS(l.band)}"></span><span class="t">${esc(l.name)}</span><span class="g">${l.tag}</span></li>`}).join('');
+  bandChips($('bandPick'),pick.band,i=>{pick.band=i;render()});renderSets();
+  const last=W.slice(-14),mx=Math.max(1,...last.map(w=>sum(w.sets)));
+  $('chart').innerHTML=last.length?`<div class="note" style="margin:0 0 22px">סה"כ חזרות בכל אימון (14 האחרונים)</div><div class="bars">${last.map(w=>`<div style="height:${sum(w.sets)/mx*100}%;background:${w.band===5?'var(--acc)':BANDS[w.band].c}" title="${fmtD(w.date)}"><b>${sum(w.sets)}</b></div>`).join('')}</div>`:'';
+  $('hist').innerHTML=W.length?[...W].reverse().slice(0,30).map(w=>`<li><span class="d">${fmtD(w.date)}</span><span class="dot" style="${dotS(w.band)}"></span><span class="s">${esc(BANDS[w.band].n)}: ${w.sets.map(Number).join(' · ')}</span><span class="xpt">+${wXP(w)} XP</span><button class="x" data-del="${esc(w.id)}" aria-label="מחק אימון">×</button></li>`).join(''):'<li class="empty">עוד אין אימונים. תעשה את הצ\'ק ליסט של היום ותסמן וי.</li>'}
+function resetPick(){const p=buildPlan(profile?profile.level:0).filter(i=>i.k==='set');pick={band:p[0].band,sets:p.map(i=>i.reps)}}
 
 /* ---------- toast ---------- */
 let tt,undoFn=null;
-function toast(m,undo){$('tMsg').textContent=m;undoFn=undo||null;$('tUndo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:4500)}
+function toast(m,undo){$('tMsg').textContent=m;undoFn=undo||null;$('tUndo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:5000)}
 $('tUndo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')};
 
-/* ---------- events ---------- */
+/* ---------- saving workouts ---------- */
+function commit(recs,extraXP){
+  if(!profile)profile={level:0,start:null,bonus:0};
+  const xpBefore=xpLevel(totalXP()).k,before=profile.level;
+  recs.forEach(w=>{W.push(w);putW(w)});sortW();
+  recs.forEach(w=>{while(profile.level<N&&meets(profile.level,w))profile.level++});
+  const ups=profile.level-before;
+  profile.bonus=(profile.bonus||0)+ups*200+(extraXP||0);putProfile();
+  const gained=sum(recs.map(wXP))+ups*200+(extraXP||0);
+  const xa=xpLevel(totalXP()).k;
+  const msgs=[X('+'+gained)];
+  if(ups)msgs.push(profile.level>=N?'סיימת את כל הסולם! 🏆':'עברת לשלב '+(profile.level+1)+': '+LV(profile.level).name+'!');
+  if(xa>xpBefore)msgs.push('עלית לרמה '+xa+' · '+title(xa)+'!');
+  return{gained,msg:msgs.join(' · '),ups}}
+
+$('check').addEventListener('click',e=>{
+  const t=e.target.closest('[data-tick]');
+  if(t){const it=T.items[+t.dataset.tick];it.done=!it.done;putT();renderCheck();return}
+  const r=e.target.closest('[data-r]');
+  if(r){const it=T.items[+r.dataset.id];it.reps=Math.max(0,it.reps+(r.dataset.r==='+'?1:-1));putT();renderCheck()}});
+$('check').addEventListener('change',e=>{const id=e.target.dataset.rid;if(id==null)return;T.items[+id].reps=Math.max(0,parseInt(e.target.value)||0);putT();renderCheck()});
+$('finWrap').addEventListener('click',e=>{
+  if(e.target.id==='again'){ensureToday(true);render();return}
+  if(e.target.id!=='finish')return;
+  const done=T.items.filter(i=>i.done);if(!done.length){toast('תסמן וי על מה שעשית קודם');return}
+  const sets=done.filter(i=>i.k==='set'&&i.reps>0),ex=done.filter(i=>i.k==='x').length;
+  const isPlan=profile&&profile.days&&profile.days.includes(new Date().getDay());
+  const byBand={};sets.forEach(i=>(byBand[i.band]=byBand[i.band]||[]).push(i.reps));
+  const ts=Date.now();
+  const recs=Object.keys(byBand).map((b,k)=>({id:'w'+ts+'-'+b,ts:ts+k,date:today(),band:+b,sets:byBand[b],xp:sum(byBand[b])*(+b===5?20:10)}));
+  const extra=ex*15+50+(isPlan?30:0);
+  const res=commit(recs,extra);
+  T.finished=true;T.xp=res.gained;putT();resetPick();render();toast(res.msg)});
+
 $('sets').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i;pick.sets[i]=Math.max(0,pick.sets[i]+(b.dataset.a==='+'?1:-1));renderSets()});
 $('sets').addEventListener('input',e=>{if(e.target.dataset.i!=null)pick.sets[+e.target.dataset.i]=Math.max(0,parseInt(e.target.value)||0)});
 $('addSet').onclick=()=>{if(pick.sets.length<10){pick.sets.push(pick.sets.at(-1)||1);renderSets()}};
 $('delSet').onclick=()=>{if(pick.sets.length>1){pick.sets.pop();renderSets()}};
 $('save').onclick=()=>{
   const sets=pick.sets.filter(s=>s>0);if(!sets.length){toast('הכנס לפחות סט אחד');return}
-  if(!profile){profile={level:0,start:null};}
-  const w={id:'w'+Date.now(),ts:Date.now(),date:today(),band:pick.band,sets};
-  const before=profile.level;W.push(w);sortW();putW(w);
-  while(profile.level<N&&meets(profile.level,w))profile.level++;
-  if(profile.level!==before){putProfile();resetPick();render();toast(profile.level>=N?'סיימת את כל הסולם! 🏆':'עלית לרמה '+(profile.level+1)+': '+LEVELS[profile.level].name+'!')}
-  else{resetPick();render();toast('נשמר: '+sets.reduce((a,b)=>a+b,0)+' חזרות. כל הכבוד!',()=>{W=W.filter(x=>x.id!==w.id);delW(w.id);render()})}
-};
+  const w={id:'w'+Date.now(),ts:Date.now(),date:today(),band:pick.band,sets,xp:sum(sets)*(pick.band===5?20:10)+25};
+  const res=commit([w],0);resetPick();render();
+  toast(res.msg,res.ups?null:()=>{W=W.filter(x=>x.id!==w.id);delW(w.id);render()})};
 $('hist').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const w=W.find(x=>x.id===b.dataset.del);if(!w)return;
   W=W.filter(x=>x!==w);delW(w.id);render();toast('האימון נמחק',()=>{W.push(w);sortW();putW(w);render()})};
 
-/* setup / test */
-function openSetup(){testBand=profile&&profile.start?profile.start.band:2;$('tReps').value=profile&&profile.start?profile.start.reps:3;bandChips($('tBand'),testBand,i=>{testBand=i;openChips()});$('tCancel').hidden=!profile;$('setup').classList.add('on')}
-function openChips(){bandChips($('tBand'),testBand,i=>{testBand=i;openChips()})}
+/* ---------- setup modal ---------- */
+function dayChips(){$('fDays').innerHTML=DAYS.map((d,i)=>`<button type="button" class="chip day" data-d="${i}" aria-pressed="${fDays.includes(i)}" aria-label="יום ${DAYN[i]}">${d}</button>`).join('')}
+$('fDays').onclick=e=>{const c=e.target.closest('[data-d]');if(!c)return;const d=+c.dataset.d;fDays=fDays.includes(d)?fDays.filter(x=>x!==d):[...fDays,d].sort();dayChips()};
+function tChips(){bandChips($('tBand'),testBand,i=>{testBand=i;tChips()})}
+function openSetup(m){mode=m;
+  $('setupT').textContent=m==='first'?'בוא נכיר':m==='test'?'בדיקת רמה':'פרופיל וימי אימון';
+  $('secBody').hidden=m==='test';$('secTest').hidden=m==='body';
+  $('tSave').textContent=m==='first'?'יאללה, מתחילים':m==='test'?'קבע לי שלב':'שמור';
+  $('fW').value=profile&&profile.weight||'';$('fH').value=profile&&profile.height||'';$('fT').value=profile&&profile.time||'18:00';
+  fDays=profile&&profile.days?[...profile.days]:[0,2,4];dayChips();
+  testBand=profile&&profile.start?profile.start.band:2;$('tReps').value=profile&&profile.start?profile.start.reps:3;tChips();
+  $('tCancel').hidden=m==='first';$('setup').classList.add('on')}
 $('tMinus').onclick=()=>{$('tReps').value=Math.max(0,(+$('tReps').value||0)-1)};
 $('tPlus').onclick=()=>{$('tReps').value=(+$('tReps').value||0)+1};
-$('tSave').onclick=()=>{const r=Math.max(0,parseInt($('tReps').value)||0);
-  const lvl=levelFromTest(testBand,r);profile={level:Math.min(lvl,N),start:{band:testBand,reps:r,date:today()}};putProfile();
-  $('setup').classList.remove('on');resetPick();render();
-  toast(lvl>=N?'וואו, 20+ מתחים! אתה בראש הסולם':'מתחילים מרמה '+(lvl+1)+': '+LEVELS[lvl].name)};
+$('tSave').onclick=()=>{
+  if(!profile)profile={level:0,start:null,bonus:0};
+  if(mode!=='test'){const w=parseFloat($('fW').value),h=parseFloat($('fH').value);
+    if(w>=30&&w<=250)profile.weight=w;if(h>=120&&h<=230)profile.height=h;
+    profile.days=fDays;profile.time=$('fT').value||''}
+  let msg='נשמר';
+  if(mode!=='body'){const r=Math.max(0,parseInt($('tReps').value)||0);const lvl=Math.min(levelFromTest(testBand,r),N);
+    profile.level=lvl;profile.start={band:testBand,reps:r,date:today()};
+    msg=lvl>=N?'וואו, 20+ מתחים! אתה בראש הסולם':'מתחילים משלב '+(lvl+1)+': '+LV(lvl).name}
+  putProfile();$('setup').classList.remove('on');ensureToday(!(T&&T.items.some(i=>i.done)));resetPick();render();toast(msg)};
 $('tCancel').onclick=()=>$('setup').classList.remove('on');
-$('retest').onclick=openSetup;
+$('retest').onclick=()=>openSetup('test');
+$('openSet').onclick=()=>openSetup('body');
+$('exp').addEventListener('click',e=>{if(e.target.id==='addBody')openSetup('body')});
 
-/* timer */
+/* ---------- timer ---------- */
 let tLen=90,tLeft=90,tInt=null,ac=null;
 const showT=()=>{$('clock').textContent=Math.floor(tLeft/60)+':'+String(tLeft%60).padStart(2,'0')};
 function beep(){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.8);o.start();o.stop(ac.currentTime+.8)}catch(e){}}
@@ -326,10 +477,10 @@ $('tGo').onclick=()=>{
   if(tLeft<=0)tLeft=tLen;$('tGo').textContent='עצור';
   tInt=setInterval(()=>{tLeft--;showT();if(tLeft<=0){stopT();beep();setTimeout(beep,350);toast('המנוחה נגמרה, לסט הבא!');tLeft=tLen;setTimeout(showT,1500)}},1000)};
 
-/* start */
+/* ---------- start ---------- */
 loadLocal();sortW();resetPick();render();
-if(!profile)openSetup();
-initDb().then(()=>{if(profile)$('setup').classList.remove('on');resetPick();render()});
+if(!profile)openSetup('first');
+initDb().then(()=>{if(profile&&mode==='first')$('setup').classList.remove('on');resetPick();render()});
 }
 </script>
 </body>
