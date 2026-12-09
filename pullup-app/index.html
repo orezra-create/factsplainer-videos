@@ -393,6 +393,7 @@ function weeksTo(stage){const L=profile?profile.level:0;if(L>stage)return 0;
   let w=0;for(let i=L;i<=stage&&i<N;i++)w+=SW[i]*(i===L?1-progress(L)*.8:1);return w*pace().k}
 function fmtWk(w){if(w<1)return'פחות משבוע';const a=Math.max(1,Math.round(w*.8)),b=Math.max(a+1,Math.round(w*1.25));
   return b<=12?a+'–'+b+' שבועות':Math.round(a/4.3)+'–'+Math.max(Math.round(a/4.3)+1,Math.round(b/4.3))+' חודשים'}
+function fmtN(w){const dpw=(profile&&profile.days||[]).length||3,n=w*dpw;if(n<1.5)return'אימון אחד';const a=Math.max(1,Math.round(n*.8)),b=Math.max(a+1,Math.round(n*1.25));return a+'–'+b+' אימונים'}
 function whenD(w){const d=new Date();d.setDate(d.getDate()+Math.round(w*7));return'בערך ב'+MON[d.getMonth()]+' '+d.getFullYear()}
 function renderGoals(){
   const L=profile?profile.level:0,p=pace();
@@ -403,10 +404,10 @@ function renderGoals(){
   const max=Math.max(1,...rows.map(r=>r.w));
   const sel=(goalSel!=null?rows.find(r=>r.i===goalSel):rows.find(r=>!r.done))||rows.at(-1);
   $('goals').innerHTML=`<h2>כמה זמן ייקח לי?</h2>
-  ${sel&&!sel.done?`<div class="kv" style="grid-template-columns:minmax(0,1fr)"><div><span>היעד: ${esc(sel.m.n)}</span><b>${fmtWk(sel.w)}</b><span>${whenD(sel.w)}</span></div></div>`:''}
+  ${sel&&!sel.done?`<div class="kv" style="grid-template-columns:minmax(0,1fr)"><div><span>היעד: ${esc(sel.m.n)}</span><b>${fmtWk(sel.w)}</b><span>${fmtN(sel.w)} · ${whenD(sel.w)}</span></div></div>`:''}
   <ol class="gl">${rows.map(r=>`<li class="${r.done?'ok':''} ${r===sel?'sel':''}"><button class="chip" style="all:unset;cursor:pointer;display:block;width:100%" data-goal="${r.i}" aria-label="בחר יעד ${esc(r.m.n)}">
    <div class="r1"><span class="nm">${esc(r.m.n)}</span><span class="wk">${r.done?'✓ הושג':fmtWk(r.w)}</span></div>
-   ${r.done?'':`<div class="dt">${whenD(r.w)}</div>`}
+   ${r.done?'':`<div class="dt">${fmtN(r.w)} · ${whenD(r.w)}</div>`}
    <div class="tr"><i style="width:${r.done?100:Math.max(4,100-r.w/max*100)}%"></i></div></button>
    ${r.m.mu&&!r.done?`<div class="dt" style="margin-top:4px">צריך קודם 12 מתחים נקיים, ואז כ־8 שבועות של מתחים מתפוצצים עד החזה ומקבילים.${L>=10?' <button class="btn ghost" data-mu style="min-height:36px;padding:4px 12px;font-size:14px">עשיתי עליית כוח!</button>':''}</div>`:''}</li>`).join('')}</ol>
   <p class="note">${p.calTxt?esc(p.calTxt)+'. ':''}לחץ על יעד כדי לראות אותו למעלה. ההערכה מבוססת על השלב שלך, ההתקדמות בשלב, ${profile&&profile.weight?'המשקל והגובה, ':''}ו־${(profile&&profile.days||[]).length||3} אימונים בשבוע. זה ממוצע, לא הבטחה: שינה, תזונה ועקביות משנים הרבה.</p>`}
