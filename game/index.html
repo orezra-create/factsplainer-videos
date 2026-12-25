@@ -2,94 +2,120 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>רציף 9</title>
-<meta name="claude:search" content="משחק פיקסל־ארט בעברית על בודק מסמכים בנמל של מדינה בדיונית. השחקן משווה דרכונים, אישורים ופנים, מוצא סתירות, מחתים מאושר או נדחה ומפרנס משפחה במשך שבעה ימים עם כמה סופים. A Hebrew pixel-art document inspection game, border checkpoint simulator in the spirit of Papers, Please.">
+<title>שער 9</title>
+<meta name="claude:search" content="משחק פיקסל־ארט בעברית על ביקורת דרכונים בנמל תעופה של מדינה בדיונית. מרימים מסמכים מהדלפק, מתשאלים נוסעים, מחתימים ביד, קוראים לאבטחה, יוצאים להפסקה, מקבלים או דוחים שוחד ומגלים מה קרה לטיסה 909. A Hebrew pixel-art airport document inspection and story game, passport control simulator in the spirit of Papers, Please.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--night:#0f1a20;--wood:#22333a;--wood2:#16242a;--steel:#4d666b;--bone:#e9dfc6;--ink:#2b2a33;--rust:#c8492f;--moss:#4f8a57;--brass:#d9a441}
+:root{color-scheme:dark;--night:#0f1a20;--wood:#22333a;--wood2:#16242a;--steel:#4d666b;--bone:#e9dfc6;--ink:#2b2a33;--rust:#c8492f;--brass:#d9a441}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--night);color:var(--bone);font:500 20px/1.25 Handjet,"DejaVu Sans Mono",monospace;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:var(--night);color:var(--bone);font:500 20px/1.25 Handjet,"DejaVu Sans Mono",monospace;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+button:focus-visible,.item:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
 canvas{display:block;image-rendering:pixelated}
 bdi{direction:ltr;unicode-bidi:isolate}
 #game{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--wood2);overflow:hidden}
-#scene{position:relative;flex:none;overflow:hidden}
+#scene{position:relative;flex:none}
 #cv{width:100%}
 .hot{position:absolute}
 .lcd{color:#f0c46a;font-size:19px;line-height:1;text-align:center;white-space:nowrap;display:grid;place-content:center}
-#say{position:absolute;right:10px;max-width:58%;background:var(--bone);color:var(--ink);padding:5px 10px;font-size:20px;line-height:1.15;z-index:3;box-shadow:3px 3px 0 #0008}
+#say{position:absolute;left:8px;max-width:min(330px,72%);background:var(--bone);color:var(--ink);padding:6px 11px;font-size:20px;line-height:1.15;z-index:5;box-shadow:3px 3px 0 #0008}
+#say::after{content:"";position:absolute;top:100%;left:70%;border:6px solid #0000;border-top:9px solid var(--bone)}
 #top{position:absolute;top:6px;left:6px;display:flex;gap:6px;z-index:4}
 #top button{width:44px;height:44px;background:#0f1a20cc;display:grid;place-items:center}
 #top svg{width:22px;height:22px;fill:var(--bone)}
 #info{position:absolute;top:6px;right:6px;background:#0f1a20cc;padding:4px 9px;font-size:19px;z-index:2}
-#desk{flex:1;position:relative;overflow:hidden;background:var(--wood) repeating-linear-gradient(0deg,#0000 0 22px,#1a2a30 22px 24px)}
-#docs{height:100%;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px;scrollbar-width:none}
-#docs::-webkit-scrollbar{display:none}
-.doc{flex:none;width:calc(100% - 20px);max-width:400px;max-height:100%;overflow-y:auto;align-self:center;scroll-snap-align:center;background:var(--bone);color:var(--ink);padding:10px 12px;position:relative;box-shadow:5px 5px 0 #0007;margin-inline:auto;scrollbar-width:thin}
-.doc h3{margin:0 0 6px;font-size:23px;line-height:1.1;font-weight:700;border-bottom:3px solid;padding-bottom:4px}
-.doc p{margin:6px 0}
+#table{flex:1;position:relative;z-index:6;touch-action:none;background:linear-gradient(#5b777b,#4d666b) 0 0/100% 72px no-repeat,var(--wood) repeating-linear-gradient(0deg,#0000 0 24px,#1a2a30 24px 26px)}
+#table::before{content:"";position:absolute;inset:0 0 auto;height:72px;border-bottom:5px solid #2b3f44;background:linear-gradient(#0e1518,#0e1518) 50% 0/46% 7px no-repeat;pointer-events:none}
+.item{position:absolute;left:0;top:0;touch-action:none;cursor:grab;transition:transform .32s cubic-bezier(.2,.9,.3,1.1);will-change:transform;outline-offset:2px}
+.item.drag{transition:none;cursor:grabbing}
+.item.drag .doc{box-shadow:14px 16px 0 #0005}
+.item.slide{transition:transform .5s steps(9)}
+.doc{position:relative;overflow:hidden;background:var(--bone);color:var(--ink);padding:7px 9px 8px;box-shadow:4px 4px 0 #0007;width:var(--w,250px)}
+.doc h3{margin:0 0 4px;font-size:21px;line-height:1.1;font-weight:700;border-bottom:3px solid;padding-bottom:3px;white-space:nowrap}
+.doc p{margin:4px 0;font-size:19px;line-height:1.15}
+.mini .doc>*{pointer-events:none}
 .pass{border-top:9px solid var(--c)}.pass h3{color:var(--c)}
-.id{background:#d5e0d8}.permit{background:#f0e6b8}.work{background:#e3d3e0}.note{background:#f4efe4}.book{background:#cfd3bb}.talk{background:#d8e6ea}.want{background:#e8c9b6}
-.row{display:flex;gap:12px;align-items:flex-start}
-.fs{flex:1;display:grid;gap:1px}
-.f{display:flex;gap:7px;width:100%;text-align:right;padding:2px 4px;align-items:baseline;line-height:1.2;min-height:27px}
-.f i{font-style:normal;font-size:17px;color:#5d5a5c;flex:none;min-width:52px}
-.f b{font-weight:700;font-size:21px}
-.ph{flex:none;padding:3px;background:#0002}.ph canvas{width:88px;height:98px}
-.seal{padding:3px;width:62px;flex:none}.seal svg{width:100%;display:block;fill:#a23b2a}
-.rule{display:block;width:100%;text-align:right;padding:7px 6px;border-bottom:2px dotted #0004}
+.id{background:#d5e0d8}.permit{background:#f0e6b8}.work{background:#e3d3e0}.note{background:#f4efe4}.book{background:#cfd3bb;border-right:9px solid #6d7a55}.talk{background:#d8e6ea}.want{background:#e8c9b6}
+.cash{background:#a9c49a;border:4px double #38573a;color:#24402a;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;text-align:center;--w:190px;padding:10px}
+.cash b{font-size:40px;line-height:1;font-weight:900}
+.cash span{border:3px solid;height:52px;display:grid;place-items:center;font-size:17px;line-height:1}
+.row{display:flex;gap:8px;align-items:flex-start}
+.fs{flex:1;display:grid}
+.f{display:flex;gap:5px;width:100%;text-align:right;padding:1px 3px;align-items:baseline;line-height:1.15;min-height:25px}
+.f i{font-style:normal;font-size:16px;color:#5d5a5c;flex:none;min-width:38px}
+.f b{font-weight:700;font-size:19px;white-space:nowrap}
+.ph{flex:none;padding:3px;background:#0002}.ph canvas{width:72px;height:80px}
+.seal{padding:2px;width:52px;flex:none}.seal svg{width:100%;display:block;fill:#a23b2a}
+.rule{display:block;width:100%;text-align:right;padding:5px 4px;border-bottom:2px dotted #0004;font-size:19px;line-height:1.12}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:18px}
+.pg button{width:60px;height:34px;background:#6d7a55;color:#fff3d8;font-weight:700}
 .insp .k{outline:2px dashed #2f7f8f;outline-offset:-1px;cursor:crosshair}
 .insp .hot.k{outline-color:#8fe0e6}
-.k.sel,.insp .k.sel{outline:3px solid var(--rust);background:#c8492f33}
-#ink{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);border:5px solid;padding:2px 16px;font:900 42px/1.1 Handjet,monospace;white-space:nowrap;animation:thump .16s steps(3)}
-@keyframes thump{from{transform:translate(-50%,-90%) scale(1.9) rotate(-9deg)}}
-.ok{color:#2f7a3c}.no{color:#b5301d}
-#tray{flex:none;display:flex;gap:5px;padding:5px 8px;background:var(--steel);border-top:4px solid #66858a;overflow-x:auto;scrollbar-width:none;min-height:57px}
-#tray button{flex:1 0 auto;min-width:54px;height:44px;padding:0 8px;background:var(--c,#e9dfc6);color:var(--t,#2b2a33);font-size:19px;font-weight:700;box-shadow:inset 0 -5px 0 #0003;white-space:nowrap}
-#tray button.on{transform:translateY(-4px);box-shadow:0 4px 0 var(--brass),inset 0 -5px 0 #0003}
-#act{flex:none;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:8px;background:#101a1f;min-height:92px;align-items:end}
-.stamp{height:74px;position:relative;font:900 30px/1 Handjet,monospace;color:#fff3d8;padding-top:24px;background:linear-gradient(var(--a),var(--a)) 0 100%/100% 52px no-repeat;border-bottom:7px solid var(--b)}
-.stamp::before{content:"";position:absolute;top:0;left:50%;width:46px;height:26px;margin-left:-23px;background:linear-gradient(90deg,#c1b69c 0 25%,#8d8472 25% 75%,#5b554b 75%);border-bottom:5px solid #45403a}
-.stamp:active{transform:translateY(5px)}
-.stamp:disabled{filter:saturate(.25) brightness(.6);cursor:default}
-#deny{--a:#a93622;--b:#6d2014}#allow{--a:#437a4a;--b:#284c2d}
-#mid{display:grid;gap:6px;width:104px}
-#mid button{height:44px;background:#2b4249;font-size:20px;font-weight:700;box-shadow:inset 0 -5px 0 #0004}
-#mid button[aria-pressed=true]{background:#2f8392}
-#mid #jail{background:var(--brass);color:#231a0c}
-#next{position:absolute;inset:auto 0 0;margin:auto;height:56px;width:min(290px,80%);bottom:50%;transform:translateY(50%);background:var(--brass);color:#231a0c;font-size:27px;font-weight:700;box-shadow:inset 0 -7px 0 #0003,5px 5px 0 #0006;z-index:3}
-#msg{position:absolute;inset:8px 12px auto;background:#f3d9d0;color:#4d1710;padding:9px 12px;z-index:6;box-shadow:5px 5px 0 #0008;border-bottom:4px dashed #a93622;font-size:20px}
+.insp .k.sel{outline:3px solid var(--rust);background:#c8492f33}
+.ink{position:absolute;border:4px solid;padding:1px 10px;font-size:31px;line-height:1.05;font-weight:900;white-space:nowrap;opacity:.86;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--r))}
+.ok{color:#23703a}.no{color:#b5301d}
+#drawer{position:absolute;left:8px;bottom:8px;height:46px;min-width:98px;padding:0 10px;background:#6b4a35;border:3px solid #2a1c17;box-shadow:inset 0 5px 0 #8a6247;display:grid;place-content:center;font-weight:700;font-size:19px;white-space:nowrap}
+#drawer.hit{background:var(--brass);color:#231a0c}
+#float{position:absolute;right:8px;bottom:8px;display:flex;gap:8px;z-index:900}
+#float button,.pop button{height:48px;padding:0 14px;background:var(--brass);color:#231a0c;font-weight:700;font-size:21px;box-shadow:inset 0 -5px 0 #0003,3px 3px 0 #0006}
+#float #jail{background:var(--rust);color:#fff3d8}
+#next{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);height:58px;width:min(290px,76%);background:var(--brass);color:#231a0c;font-size:27px;font-weight:700;box-shadow:inset 0 -7px 0 #0003,5px 5px 0 #0006;z-index:950}
+#msg{position:absolute;inset:78px 10px auto;background:#f3d9d0;color:#4d1710;padding:8px 12px;z-index:1000;box-shadow:5px 5px 0 #0008;border-bottom:4px dashed #a93622;font-size:20px;line-height:1.15}
 #msg.good{background:#d3e7d0;color:#173d1d;border-color:#437a4a}
-#over{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--night);display:grid;justify-items:center}
+#msg.tip{background:#f6e3a4;color:#3a2a08;border-color:#a67716;pointer-events:none;inset:auto 10px 64px}
+.pop{position:absolute;inset:auto 8px 8px;z-index:990;background:#101a1f;border:3px solid var(--steel);padding:8px;display:grid;gap:6px;max-height:calc(100% - 84px);overflow-y:auto;touch-action:pan-y}
+.pop p{margin:2px 4px;font-size:20px;line-height:1.15}
+.pop .q{height:auto;min-height:44px;padding:6px 12px;text-align:right;background:#2b4249;color:var(--bone);box-shadow:none;font-weight:500;line-height:1.1}
+.pop .q.hotq{background:var(--brass);color:#231a0c;font-weight:700}
+.pop .q:disabled{opacity:.45}
+.pop .x{background:#35525a;color:var(--bone);height:44px;box-shadow:none}
+#act{flex:none;position:relative;z-index:7;display:grid;grid-template-columns:1fr 156px 1fr;gap:8px;padding:8px;background:linear-gradient(#0a1114 0 6px,#101a1f 6px);height:106px;align-items:end}
+#mid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#mid button{height:42px;background:#2b4249;font-size:20px;font-weight:700;box-shadow:inset 0 -5px 0 #0004}
+#mid button[aria-pressed=true]{background:#2f8392}
+#mid button:disabled{opacity:.4}
+#mid .call{background:var(--brass);color:#231a0c;animation:call 1s steps(2) infinite}
+@keyframes call{50%{filter:brightness(1.25)}}
+.stamp{height:88px;width:100%;max-width:170px;justify-self:center;position:relative;font-size:29px;font-weight:900;line-height:1;color:#fff3d8;touch-action:none;cursor:grab;padding-top:36px;background:linear-gradient(#0003,#0003) 100% 100%/30% 54px no-repeat,linear-gradient(var(--a),var(--a)) 0 100%/100% 54px no-repeat;border-bottom:8px solid var(--b)}
+.stamp::before{content:"";position:absolute;top:0;left:50%;width:44px;height:36px;margin-left:-22px;background:linear-gradient(90deg,#d8ccb0 0 22%,#8d8472 22% 74%,#5b554b 74%);border-bottom:7px solid #45403a}
+.stamp:disabled{filter:saturate(.25) brightness(.6);cursor:default}
+.stamp.up{visibility:hidden}
+.stamp.fly{position:fixed;z-index:2000;pointer-events:none;margin:0;filter:drop-shadow(10px 18px 0 #0006);transition:none}
+.stamp.fly.press{transform:translateY(16px) scale(.96);filter:none;transition:transform .07s}
+.stamp.fly.back{transition:left .22s,top .22s}
+.sd{--a:#a93622;--b:#6d2014}.sa{--a:#437a4a;--b:#284c2d}
+#over{position:fixed;inset:0;z-index:3000;overflow-y:auto;background:var(--night);display:grid;justify-items:center}
 #over>canvas{position:absolute;inset:0;width:100%;height:100%}
+.brk canvas{width:calc(100% + 36px);margin:-18px -18px 10px}.brk h1{font-size:36px;text-align:right}.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid2 button{min-height:48px;background:var(--b,#35525a);color:#fff3d8;font-weight:700;box-shadow:inset 0 -5px 0 #0003}.grid2 button:disabled{opacity:.45}
 .sheet{align-self:center;width:min(480px,calc(100% - 32px));margin:20px 0;background:var(--bone);color:var(--ink);padding:18px;box-shadow:8px 8px 0 #0006;position:relative}
-.sheet h1{font:900 44px/1.05 Handjet,monospace;margin:0 0 4px;text-align:center}
+.sheet h1{font-weight:900;font-size:44px;line-height:1.05;margin:0 0 4px;text-align:center}
 .sheet h2{font-size:31px;line-height:1.08;margin:12px 0 6px;font-weight:700}
 .sheet p{margin:6px 0}
 .mast{border-block:4px double;text-align:center;padding:2px;font-size:19px}
 .big{display:block;width:100%;min-height:54px;margin-top:12px;background:var(--rust);color:#fff3d8;font-size:26px;font-weight:700;box-shadow:inset 0 -6px 0 #0003}
-.big.alt{background:#35525a}
+.big.alt{background:#35525a}.big:disabled{opacity:.45}
 .news{border-top:2px solid;padding-top:6px;margin-top:10px}
 .new{background:#d5cba9;padding:8px 12px;margin-top:12px}.new ul{margin:4px 0;padding-inline-start:20px}
 .bill{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;border-bottom:2px dotted #0005;text-align:right;gap:8px}
-.bill b{font-size:23px}
+.bill b{font-size:23px;white-space:nowrap}
 .bill .box{display:inline-block;width:20px;height:20px;border:3px solid;margin-inline-end:9px;vertical-align:-3px}
 .bill[aria-checked=true] .box{background:var(--rust);box-shadow:inset 0 0 0 3px var(--bone)}
-#title{align-self:stretch;width:min(480px,100%);padding:clamp(22px,6vh,60px) 20px 20px;position:relative;display:flex;flex-direction:column;text-align:center}
-#title h1{font:900 clamp(84px,27vw,124px)/1 Handjet,monospace;margin:0;color:#fff0cf;text-shadow:5px 5px 0 #7c2c1c}
-#title p{margin:10px auto;max-width:330px;font-size:23px;line-height:1.15;color:#fff0cf;text-shadow:2px 2px 0 #16242a}
+.bill small{display:block;font-size:17px;line-height:1.1}
+#title{align-self:stretch;width:min(480px,100%);padding:clamp(18px,5vh,50px) 20px 20px;position:relative;display:flex;flex-direction:column;text-align:center}
+#title h1{font-weight:900;font-size:clamp(84px,27vw,124px);line-height:1;margin:0;color:#fff0cf;text-shadow:5px 5px 0 #7c2c1c}
+#title p{margin:8px auto;max-width:330px;font-size:23px;line-height:1.15;color:#fff0cf;text-shadow:2px 2px 0 #16242a}
 #title .btm{margin-top:auto}
 #calm{min-height:44px;margin-top:8px;font-size:21px;background:#0f1a20d9;padding:4px 14px}
 @media(min-width:900px){
-#game{max-width:1120px;display:grid;grid-template:auto 1fr auto auto/480px 1fr}
-#scene{grid-area:1/1}#act{grid-area:4/1}#desk{grid-area:1/2/4/3}.doc{zoom:1.3;max-width:380px}#tray{grid-area:4/2;align-items:center}
-#game::before{content:"";grid-area:2/1/4/2;background:repeating-linear-gradient(90deg,#1b2c33 0 34px,#16242a 34px 38px)}}
-@media(max-height:640px){#act{min-height:76px}.stamp{height:60px;padding-top:18px;background-size:100% 42px}.stamp::before{height:18px}#mid button{height:44px}.f{min-height:24px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+#game{max-width:1160px;display:grid;grid-template:auto 1fr auto/460px 1fr}
+#scene{grid-area:1/1}#act{grid-area:3/1}#table{grid-area:1/2/4/3}
+#game::before{content:"";grid-area:2/1;background:repeating-linear-gradient(90deg,#1b2c33 0 34px,#16242a 34px 38px)}
+#msg{inset:84px 16% auto}.pop{inset:auto 20% 12px}}
+@media(max-height:640px){#act{height:92px}.stamp{height:76px;padding-top:26px;background-size:30% 50px,100% 50px}.stamp::before{height:26px}#mid button{height:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -107,20 +133,27 @@ bdi{direction:ltr;unicode-bidi:isolate}
    <button id="mute" aria-label="צליל"></button>
   </div>
  </div>
- <div id="desk"><div id="docs"></div><button id="next">הבא בתור!</button><div id="msg" role="status" hidden></div></div>
- <div id="tray"></div>
+ <div id="table">
+  <div id="drawer"></div>
+  <div id="items"></div>
+  <button id="next">הבא בתור!</button>
+  <div id="float"><button id="jail" hidden>מעצר</button><button id="back" hidden>להחזיר מסמכים</button></div>
+  <div id="msg" role="status" hidden></div>
+  <div class="pop" id="ask" hidden></div>
+ </div>
  <div id="act">
-  <button class="stamp" id="allow">מאושר</button>
-  <div id="mid"><button id="jail" hidden>מעצר</button><button id="insp" aria-pressed="false">בדיקה</button></div>
-  <button class="stamp" id="deny">נדחה</button>
+  <button class="stamp sa" id="allow" data-s="allow" aria-label="חותמת מאושר">מאושר</button>
+  <div id="mid"><button id="talk">לשאול</button><button id="insp" aria-pressed="false">בדיקה</button><button id="guard">אבטחה</button><button id="shut" aria-pressed="false">תריס</button></div>
+  <button class="stamp sd" id="deny" data-s="deny" aria-label="חותמת נדחה">נדחה</button>
  </div>
 </main>
 <div id="over"></div>
 <script>
 {
 /* ---------- helpers ---------- */
-const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p,shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const calmMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const g=(s,sex)=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,m,f)=>sex?f:m);   // {זכר|נקבה}
 const DAY=864e5,BASE=Date.UTC(1961,2,11);              // day 1 = 12.03.1961
 const fmt=t=>new Date(t).toISOString().slice(0,10).split('-').reverse().join('.');
 const today=()=>BASE+S.day*DAY;
@@ -134,34 +167,67 @@ const NATIONS={
  'לוסארה':{c:'#8a6414',cities:['סן־ברו','מירטה','קאלו']},
  'טאלמק':{c:'#5d3a6b',cities:['אורבה','קיריט','סאלון']}};
 const FOREIGN=Object.keys(NATIONS).slice(1);
-const FIRST=[['אנטון','ויקטור','מילאן','סטפן','לוקה','יוזף','דריו','קארל','נילס','בוריס','פליקס','תיאו'],['אירנה','מרתה','ורה','סופיה','לנה','קלרה','נדיה','אלזה','תיאה','רוזה','הלגה','מירנה']];
+const FIRST=[['אנטון','מילאן','סטפן','לוקה','יוזף','דריו','קארל','נילס','בוריס','פליקס','תיאו','רומן'],['אירנה','מרתה','ורה','סופיה','לנה','קלרה','נדיה','אלזה','תיאה','רוזה','הלגה','מירנה']];
 const LAST=['קובאץ','מרלן','דרוז','הולם','וסקי','ברנט','לינד','פרקו','אוסטר','רומאן','זלניק','מורו','קרוק','טולין','וארדה','נובק'];
-const PURPOSE=['ביקור','עבודה','מעבר'],DUR=['יומיים','שבוע','חודש','שלושה חודשים'],JOBS=['סבלות','דיג','בנייה','טבחות','ריתוך'];
-const SAYP={'ביקור':['באתי לבקר משפחה.','באתי לבקר משפחה.'],'עבודה':['באתי לעבוד.','באתי לעבוד.'],'מעבר':['אני רק עובר דרככם.','אני רק עוברת דרככם.']};
+const PURPOSE=['ביקור','עבודה','מעבר'],DUR=['יומיים','שבוע','חודש','שלושה חודשים'],JOBS=['סבלות','מכונאות','בנייה','טבחות','ריתוך'];
+const SAYP={
+ 'ביקור':['ביקור. הדודה שלי בת תשעים ועדיין מנצחת בקלפים.','ביקור משפחתי. שלוש אחיות, וכולן לא מדברות.','ביקור. הבטחתי לסבא לראות את הים.','ביקור אצל חבר ילדות. הוא עוד לא יודע שאני {בא|באה}.','ביקור. אומרים שהמרק כאן טוב.'],
+ 'עבודה':['עבודה. הידיים שלי כבר לא זוכרות חופש.','באתי לעבוד. הבטיחו לי מיטה וארוחה חמה.','עבודה. שלושה ילדים בבית מחכים למכתב עם כסף.','לעבוד. במפעל שלנו כיבו את האור.'],
+ 'מעבר':['מעבר בלבד. יש לי טיסת המשך.','אני רק במעבר. אפילו את המעיל לא אוריד.','מעבר. החיים שלי הם אולם המתנה אחד ארוך.','במעבר. הפקידה הקודמת אמרה שזה ייקח דקה.']};
 
+/* ---------- personalities ---------- */
+const WHO=[
+ {hi:['נו, סוף סוף. כבר חשבתי שהשער ציור על הקיר.','שעתיים בתור. שעתיים!'],fly:'המושב היה קשה, הקפה קר, והתינוק דווקא היה בסדר.',bag:'תלונות. בשלושה עותקים.',fine:'לא. שום דבר לא בסדר מאז 1948.',ok:['אה. זה עבד. מוזר.','עכשיו בטח גם המזוודה אבדה.'],no:['ידעתי! אמרתי לאשה מאחוריי שככה זה ייגמר.','אני אכתוב מכתב. ארוך.']},
+ {hi:['שלום שלום! איזה יום! זו עמדה חדשה? ריח של צבע!','היי! ישבתי ליד בחור מקסים, רוצים לשמוע?'],fly:'נהדר! הכרתי שבעה אנשים, אחד מהם התארס בזמן הנחיתה.',bag:'גרביים, ריבה, תמונות של השכנים, ועוד ריבה.',fine:'מצוין! רק הלסת כואבת קצת, מרוב דיבורים.',ok:['איזה יופי! אשלח גלויה לעמדה 9!','תודה תודה תודה! ביי! ביי!'],no:['אוי. טוב. אפשר לפחות להישאר לדבר?','אז... אחזור בתור מההתחלה? יש שם אנשים נחמדים!']},
+ {hi:['ש... שלום. הכול שם. נראה לי. אני מקווה.','סליחה. סליחה. הנה.'],fly:'סגרתי את העיניים בהמראה ופתחתי עכשיו.',bag:'שום דבר! כלומר, בגדים. בגדים זה מותר, נכון?',fine:'הידיים שלי תמיד רועדות. גם בימי הולדת.',ok:['באמת? אני {יכול|יכולה} ללכת? עכשיו?','תודה. סליחה. תודה.'],no:['ידעתי שהייתי {צריך|צריכה} להישאר בבית.','כן. ברור. סליחה שהפרעתי.']},
+ {hi:['יש להם מושג מי אני? כנראה שלא.','בדרך כלל יש לי שער פרטי.'],fly:'ישבתי במחלקה השנייה. בפעם האחרונה.',bag:'משי. נא לא לגעת.',fine:'אצלי תמיד הכול בסדר. זו העמדה שנראית עייפה.',ok:['כמובן שמאושר.','אזכיר את השירות לשר. לטובה, אולי.'],no:['זו טעות שתעלה לך ביוקר.','אני {מכיר|מכירה} אנשים. גבוהים.']},
+ {hi:['שלום לעמדה. ושלום לחותמת.','הדלת הזאת חורקת בדיוק כמו בשיר.'],fly:'העננים נראו כמו עיר שאף אחד לא חותם בה דרכונים.',bag:'מחברת, עט, ותפוח אחד שהתחיל להתיישן בכבוד.',fine:'עצב קל, בלי משקעים.',ok:['דיו ירוק. הצבע היפה ביותר בעולם.','אכתוב על זה שיר. קצר.'],no:['אדום. גם זה צבע.','אז אהיה {ענן|עננה}. להם אין גבולות.']},
+ {hi:['לדבר בשקט. המאוורר מקליט.','שמתי לב ששעון הקיר מאחר בדיוק בתשע דקות. מעניין.'],fly:'עברנו מעל האנגר 4. הווילונות נסגרו לבד. צירוף מקרים?',bag:'נייר כסף. לא לשאול לְמה.',fine:'בסדר? זה בדיוק מה שהם רוצים שאגיד.',ok:['קל מדי. חשוד שזה קל מדי.','לא נפגשנו מעולם.'],no:['אז גם העמדה הזאת איתם.','רשמתי הכול. בראש. שם זה בטוח.']},
+ {hi:['שלום. יש לי בדיחה על דרכונים, אבל היא פגה.','באתי להכריז על משהו: אני {רעב|רעבה}.'],fly:'הטייס אמר ״אופס״ פעמיים. הפעם השנייה הייתה מצחיקה פחות.',bag:'עוד מזוודה. ובתוכה עוד אחת. מתנה מחמותי.',fine:'הכול טוב, חוץ מהפנים. אבל אלה באו ככה.',ok:['ירוק! מתאים לי לעיניים. ולבחילה.','אם אמצא עוד בדיחה, אחזור.'],no:['אז... זה לא היה הקהל שלי.','קשוח. גם בתיאטרון זרקו אותי יותר יפה.']},
+ {hi:['ערב טוב. או בוקר. כבר איבדתי את החשבון.','שלום. סליחה, לא ישנתי מאז הלוויה.'],fly:'שקטה. המושב לידי היה ריק. קניתי אותו מזמן, לשניים.',bag:'המעיל שלו. הוא עוד מריח כמו הבית.',fine:'יהיה. אומרים שיהיה.',ok:['תודה. באמת.','טוב לשמוע ״מאושר״ פעם אחת השנה.'],no:['כן. חשבתי שככה יהיה.','זה בסדר. התרגלתי.']},
+ {hi:['אפשר מהר? יש לי ארבע דקות!','רצתי מהמסלול. ברגל. לפני המטוס.'],fly:'איטית! כמה זמן כבר לוקח לעוף?',bag:'שעונים. שישה. כולם מתקתקים.',fine:'בסדר, בסדר, בסדר, אפשר כבר?',ok:['מעולה להתראות!','שלוש דקות! זה עוד אפשרי!'],no:['אין לי זמן להידחות!','ארבע דקות מהחיים שלי. נעלמו.']},
+ {hi:['יום טוב, {חייל|חיילת} לשעבר מתייצב{|ת}.','מסמכים, לפי הסדר, כמו שלימדו אותנו.'],fly:'המראנו בזמן. נחתנו בזמן. ככה צריך.',bag:'מגף אחד. הסיפור ארוך.',fine:'כן. שום תלונה, מאז ומתמיד.',ok:['עבודה מסודרת. כל הכבוד לעמדה.','מצדיע.'],no:['פקודה זו פקודה.','הבנתי. נסיגה מסודרת.']}];
+const SHADY=['למה? מישהו אמר משהו?','הכול חוקי. לגמרי. כמעט לגמרי.','חם כאן, לא? לי חם.','המסמכים בסדר גמור. לא צריך להסתכל מקרוב.','אפשר לעבור לשאלה הבאה?'];
+
+/* ---------- small requests ---------- */
+const later=(t,m=0)=>S.mail.push({t,m});
+const ASKS=[
+ {id:'phone',line:'אפשר 3 כתרים לטלפון? אמא שלי לא יודעת שנחתי.',o:[{t:'לתת 3 כתרים',c:3,a:'היא תבכה מאושר. תודה!',fx:()=>later('מעטפה קטנה: ״אמא אומרת תודה על הטלפון, ושולחת החזר עם ריבית.״',9)},{t:'לסרב',a:'טוב. היא רגילה לחכות.'}]},
+ {id:'watch',line:'שעון זהב, 12 כתרים. כמעט לא גנוב.',o:[{t:'לקנות ב־12',c:12,a:'עסקה של החיים. שלי או שלך, עוד נראה.',fx:()=>chance(.6)?later('השען ברחוב קנה את השעון. הוא באמת היה זהב.',26):later('השעון נעצר בלילה. בפנים היה כתוב ״צעצוע״.')},{t:'לא, תודה',a:'טעות. גדולה. עגולה. מוזהבת.'}]},
+ {id:'parcel',line:'אפשר להשאיר כאן חבילה לאח שלי? הוא יבוא מחר. לא לפתוח.',o:[{t:'לשמור את החבילה',a:'לא לנער. זה הכול.',fx:()=>chance(.6)?later('האח בא לקחת את החבילה והשאיר דמי שמירה.',15):later('בחבילה היו סיגריות מוברחות. המשטרה גבתה ממך קנס.',-12)},{t:'אסור לי',a:'חוקים. תמיד חוקים.'}]},
+ {id:'baby',line:'הבת שלי יולדת ברגע זה! אפשר בלי יותר מדי שאלות?',o:[{t:'מזל טוב! נזדרז',a:'אם זה בן, אקרא לו על שם העמדה!',fx:()=>later('גלויה מבית החולים: ״בן! שלושה קילו. קוראים לו תשיעי.״')},{t:'הנהלים חלים על כולם',a:'גם על תינוקות? טוב, טוב.'}]},
+ {id:'cookie',line:'עוגיות של סבתא. לא שוחד, פשוט יש יותר מדי.',o:[{t:'לקחת עוגיות',a:'הקשות הן עם אגוזים. הקשות מאוד, בלי.',fx:()=>later('סבא אדו אכל את כל העוגיות ושר עד חצות.')},{t:'אני בתפקיד',a:'הן יחכו. הן נצחיות.'}]},
+ {id:'tie',line:'יש לי ריאיון בעוד שעה. איך אני {נראה|נראית}? האמת.',o:[{t:'מצוין. לזקוף ראש',a:'זה הדבר הכי יפה שאמרו לי בשדה תעופה.',fx:()=>later('פתק: ״קיבלתי את העבודה! קופסת שוקולד ממני.״',4)},{t:'הצווארון עקום',a:'אוי. תודה. גם זה משהו.'}]},
+ {id:'lost',line:'המזוודה שלי אבדה. יש בה רק דובי אחד, אבל הוא של הילדה שלי. אפשר לבדוק?',o:[{t:'לבדוק אחרי המשמרת',a:'חום. עין אחת. עונה לשם גנרל.',fx:()=>later('הגנרל נמצא מאחורי המסוע. הילדה שלחה ציור של עמדה 9.')},{t:'זה לא התפקיד שלי',a:'ברור. של מי כן?'}]}];
+
+/* ---------- days ---------- */
+const QUOTA=[4,5,6,6,7,7,6];
 const DAYS=[
- {head:'רציף 9 נפתח מחדש',sub:'אחרי שש שנות סגר, מעבורות זרות שוב עוגנות בפורט־ולד. הממשלה: ״כל דרכון ייבדק״.',rules:['הדרכון חייב להיות בתוקף.','התמונה בדרכון חייבת להתאים לפנים.']},
- {head:'זויפו דרכונים בנמל',sub:'משרד הנמלים מזהיר: זייפנים מתבלבלים בשמות הערים. קרבוניה סגרה את שגרירותה.',rules:['עיר ההנפקה חייבת להשתייך למדינת הדרכון. הרשימה בספר הנהלים.','אין כניסה לאזרחי קרבוניה.']},
- {head:'זרים? רק עם אישור',sub:'מהבוקר כל נוסע זר נדרש להציג אישור כניסה. הגבול עם קרבוניה נפתח.',rules:['זרים חייבים אישור כניסה בתוקף.','השם ומספר הדרכון באישור חייבים להתאים לדרכון.','מה שנאמר בתמליל חייב להתאים לאישור.','ההגבלה על קרבוניה בוטלה.']},
- {head:'גם אזרחים ייבדקו',sub:'תעודת תושב תידרש מכל אזרח ולדורה ששב הביתה. מד גובה חדש הותקן בעמדה.',rules:['אזרחי ולדורה חייבים תעודת תושב.','השם, תאריך הלידה והגובה בתעודה חייבים להתאים.']},
- {head:'המפעלים מחפשים ידיים',sub:'עובדים זרים יידרשו להיתר עבודה. במקביל נתפסה חותמת מזויפת במחסן נטוש.',rules:['זר שמגיע לעבודה חייב היתר עבודה בתוקף.','על אישור הכניסה חייבת להופיע חותמת העוגן.']},
- {head:'שלושה מבוקשים',sub:'המשטרה פרסמה תמונות של שלושה נמלטים. ״הם ינסו לעבור בים״, אומר המפקד.',rules:['לוח מבוקשים על השולחן. מבוקש חייב להיעצר.','אפשר לעצור גם על זיוף, אחרי שהסתירה נמצאה במצב בדיקה.']},
- {head:'המשרד שולח מבקר',sub:'היום האחרון לתקופת הניסיון של רציף 9. טאלמק בהסגר עקב מגפה.',rules:['אין כניסה לאזרחי טאלמק.','כל הכללים הקודמים בתוקף.']}];
+ {head:'שדה התעופה נפתח מחדש',sub:'שש שנים אחרי שטיסה 909 נעלמה והשמיים נסגרו, מטוסים שוב נוחתים בפורט־ולד. הממשלה: ״כל דרכון ייבדק״.',rules:['הדרכון חייב להיות בתוקף.','התמונה בדרכון חייבת להתאים לפנים.']},
+ {head:'דרכונים מזויפים במסוע',sub:'זייפנים מתבלבלים בשמות הערים, אומרים במשרד התעופה. קרבוניה סגרה את שגרירותה.',rules:['עיר ההנפקה חייבת להיות במדינת הדרכון. הרשימה בסוף ספר הנהלים.','אין כניסה לאזרחי קרבוניה.','מי שמתחמק מהשאלה על המזוודה: לקרוא לאבטחה לחיפוש. חיפוש שווא שני ביום עולה 4 כתרים.']},
+ {head:'זרים? רק עם אישור',sub:'מהבוקר כל נוסע זר נדרש להציג אישור כניסה. האיסור על קרבוניה הוסר.',rules:['זרים חייבים אישור כניסה בתוקף.','השם ומספר הדרכון באישור חייבים להתאים לדרכון.','יש לשאול זרים מה המטרה ולכמה זמן. התשובות חייבות להתאים לאישור.']},
+ {head:'גם אזרחים ייבדקו',sub:'תעודת תושב תידרש מכל אזרח ששב הביתה. מד גובה חדש הותקן בעמדה.',rules:['אזרחי ולדורה חייבים תעודת תושב.','תאריך הלידה והגובה בתעודה חייבים להתאים.']},
+ {head:'המפעלים מחפשים ידיים',sub:'עובדים זרים יידרשו להיתר עבודה. חותמת מזויפת נתפסה בתא מטען.',rules:['זר שמגיע לעבודה חייב היתר עבודה בתוקף.','על אישור הכניסה חייבת להופיע חותמת הכנפיים.']},
+ {head:'שלושה מבוקשים',sub:'המשטרה פרסמה תמונות של שלושה נמלטים. ״הם ינסו לנחות אצלנו״, אומר המפקד.',rules:['לוח מבוקשים על הדלפק. מבוקש חייב להיעצר.','כדי לעצור: למצוא את הסתירה בבדיקה, ואז לקרוא לאבטחה.']},
+ {head:'שש שנים לטיסה 909',sub:'טקס זיכרון ייערך הערב. המשרד שולח מבקרת לעמדה 9. טאלמק בהסגר עקב מגפה.',rules:['אין כניסה לאזרחי טאלמק.']}];
 const closed=()=>S.day==2?'קרבוניה':S.day==7?'טאלמק':null;
 
 /* ---------- state ---------- */
-const KEY='pier9-save';
-const fresh=()=>({day:1,money:30,fam:[{n:'נועם',h:3},{n:'מיקה',h:3},{n:'סבא אדו',h:3}],fl:{},calm:false,total:0,wrong:0});
+const KEY='gate9-save';
+const fresh=()=>({day:1,money:30,fam:[{n:'נועם',h:3},{n:'מיקה',h:3},{n:'סבא אדו',h:3}],fl:{},clues:[],mail:[],box:[],used:[],shop:{},bribe:0,cans:0,calm:false,total:0,wrong:0});
 let S=fresh(),saved=null,muted=false;
 let D=null,T=null,mode='menu',insp=false,sel=[],busy=false,last=0;
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const save=()=>{saved=JSON.parse(JSON.stringify(S));try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const wipe=()=>{saved=null;try{localStorage.removeItem(KEY)}catch{}};
+const wallet=()=>S.money+D.pay;
+const clue=(id,t)=>{if(!S.clues.some(c=>c.id==id))S.clues.push({id,t})};
 
 /* ---------- sound ---------- */
 let ac;
 const tone=(f,d,type='square',v=.05,to=f)=>{if(muted)return;try{ac??=new AudioContext();if(ac.state=='suspended')ac.resume().catch(()=>{});const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch{}};
 const snd={tap:()=>tone(420,.05,'square',.025),stamp:()=>{tone(130,.18,'square',.13,38);tone(60,.22,'triangle',.3,30)},bad:()=>{tone(190,.18,'sawtooth',.06);setTimeout(()=>tone(140,.3,'sawtooth',.06),170)},good:()=>{tone(520,.09);setTimeout(()=>tone(780,.14),90)},horn:()=>tone(110,.7,'sawtooth',.07,98),talk:()=>[0,70,140].forEach(d=>setTimeout(()=>tone(150+rnd(90),.05,'square',.03),d))};
+snd.slide=()=>tone(900,.09,'sawtooth',.018,300);snd.lift=()=>tone(260,.05,'triangle',.06,420);snd.cash=()=>{tone(880,.07);setTimeout(()=>tone(1320,.16),80)};snd.ding=()=>{tone(660,.35,'sine',.12);setTimeout(()=>tone(520,.5,'sine',.12),260)};
 
 /* ---------- pixel faces ---------- */
 const SKIN=[['#f0c79a','#c98f68','#925a4b','#3d2430'],['#c9d3a8','#8fa07c','#5b7160','#22323a'],['#dcb3c0','#a87c97','#6f5174','#2c2140'],['#d99a68','#9c6246','#673c38','#29181f'],['#b9d0d4','#7e9ea8','#52707f','#1f2e3d']];
@@ -207,241 +273,447 @@ function face(c,ox,oy,f,photo){ // 72 x 80, light from the left
 }
 const photo=(f)=>{const c=document.createElement('canvas');c.width=72;c.height=80;const x=c.getContext('2d');x.fillStyle='#e0d6bd';x.fillRect(0,0,72,80);x.fillStyle='#cfc4aa';x.fillRect(46,0,26,80);face(x,0,0,f,true);return c};
 
-/* ---------- harbour ---------- */
+
+/* ---------- airport ---------- */
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
 const SKY=[[8,['#5f97a0','#9fc0b4','#e8d9ae']],[12,['#5b9aa8','#8fbdbb','#cfd9c0']],[15.5,['#577f92','#b99f8c','#edbd7a']],[17,['#363f63','#a24e4b','#ee9250']],[18,['#17213a','#4a3654','#b5533f']]];
 const sky=h=>{let i=0;while(i<SKY.length-2&&h>SKY[i+1][0])i++;const t=Math.min(1,Math.max(0,(h-SKY[i][0])/(SKY[i+1][0]-SKY[i][0])));return SKY[i][1].map((c,j)=>mix(c,SKY[i+1][1][j],t))};
+
+function plane(R,x,y,s,tone,lit){ // nose to the left, s = body length
+ const L=s,h=Math.max(3,Math.round(s/9));
+ for(let i=0;i<h;i++){const cut=[2,1,0,0,1,3,4,5][Math.round(i*7/Math.max(1,h-1))]*s/70;R(x+cut*1.6,y+i,L-cut*1.6-(i>h/2?(i-h/2)*s/22:0),1,tone(i<h*.3?'#fff6df':i<h*.66?'#e6d9bb':'#a99d86'))}
+ R(x+s*.06,y+h*.3,s*.05,Math.max(1,h*.25),tone('#22333a'));
+ R(x+s*.14,y+h*.66,s*.84,1,tone('#c8492f'));
+ if(s>40)for(let i=0;i<13;i++)R(x+s*.18+i*s*.052,y+h*.36,2,2,lit?'#ffd36b':tone('#35525a'));
+ for(let i=0;i<s*.2;i++)R(x+L-s*.17+i*.62,y-i,s*.15-i*.22,1,tone(i>s*.12?'#e9dfc6':'#c8492f'));
+ R(x+L-s*.12,y+1,s*.16,Math.max(1,h*.25),tone('#8a2c20'));
+ for(let i=0;i<s*.09;i++)R(x+s*.38+i*1.9,y+h*.72+i,s*.2,1,tone(i<2?'#cfc3a8':'#8d8472'));
+ if(s>40){R(x+s*.36,y+h+1,s*.13,4,tone('#6f6a62'));R(x+s*.36,y+h+1,2,4,tone('#22333a'))}}
 function dock(c,w,h,t,hr,q){
- const R=(x,y,a,b,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))};
- const [a,b,d]=sky(hr),hz=h-28,dark=Math.max(0,Math.min(1,(hr-15)/3)),tone=k=>mix(k,'#101a28',dark*.6);
+ const R=(x,y,a,b,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(a)),Math.max(1,Math.round(b)))};
+ const [a,b,d]=sky(hr),hz=h-26,dark=Math.max(0,Math.min(1,(hr-15)/3)),tone=k=>mix(k,'#101a28',dark*.55);
  const N=9;for(let i=0;i<N;i++){const u=i/(N-1),k=u<.5?mix(a,b,u*2):mix(b,d,u*2-1),y=hz*i/N;R(0,y,w,hz/N+1,k);if(i)for(let x=i%2;x<w;x+=2)R(x,y-1,1,1,k)}
- const sy=Math.min(hz-2,Math.max(hz*.3,14)+Math.abs(hr-12)*hz*.1);for(let y=-7;y<=7;y++){const r=Math.sqrt(49-y*y);if(sy+y<hz)R(58-r,sy+y,r*2,1,'#fff0c4')}
+ const sy=Math.min(hz-2,Math.max(hz*.3,14)+Math.abs(hr-12)*hz*.1);for(let y=-7;y<=7;y++){const r=Math.sqrt(49-y*y);if(sy+y<hz)R(38-r,sy+y,r*2,1,'#fff0c4')}
  for(let i=0;i<4;i++){const x=(i*67+t*(1.2+i*.3))%(w+50)-40,y=hz*(.15+i*.14);R(x,y,30,2,mix(b,'#ffffff',.25));R(x+6,y-2,15,2,mix(b,'#ffffff',.35))}
+ // a plane coming in to land
+ const u=(t*.045+.25)%1,px=w+30-u*(w+90),pyy=hz*(.12+u*.5);plane(R,px,pyy,30,tone,0);if((t*2|0)%2)R(px+14,pyy+4,1,1,'#ff5a3c');
  for(let x=0;x<w;x++){const y=5+Math.sin(x*.05)*3+Math.sin(x*.13+2)*2;R(x,hz-y,1,y,mix(d,'#3a5a68',.55))}
- // sea
- R(0,hz,w,28,tone('#2d6470'));R(0,hz+7,w,21,tone('#245360'));
- for(let i=0;i<34;i++){const x=(i*37+Math.sin(t*.7+i)*4)%w,y=hz+1+(i*7)%16;R(x,y,3+i%4,1,Math.abs(x-58)<14?'#ffe2a2':tone('#5f9aa0'))}
- // lighthouse
- const lx=w-26,ly=hz-26;for(let i=0;i<9;i++)R(lx-7-i,hz-5+i,24+i*2,1,tone(i<3?'#6a6258':'#4a4640'));
- for(let i=0;i<22;i++){const g=i/22*2;R(lx+1-g,ly+i,8+g*2,1,tone((i/6|0)%2?'#c8492f':'#efe3c8'));R(lx+6+g*.5,ly+i,3+g*.5,1,tone((i/6|0)%2?'#8a2c20':'#b7ab94'))}
- R(lx-1,ly-1,12,1,tone('#2b2a33'));R(lx+2,ly-6,6,5,'#ffe08a');R(lx+1,ly-8,8,2,tone('#7a2a24'));R(lx+3,ly-10,4,2,tone('#7a2a24'));
- if(dark>.25){const s=Math.sin(t*.6);c.fillStyle='rgba(255,224,138,.22)';for(let i=0;i<90;i+=2){const hh=2+i*.14;c.fillRect(lx+4-(s>0?i:-i),Math.round(ly-4-hh/2+i*.1*Math.cos(t*.6)),2,Math.round(hh))}}
- // ferry
- const fx=72,fy=hz-3+Math.round(Math.sin(t*.8));R(fx+9,fy-11,38,6,tone('#efe3c8'));R(fx+3,fy-5,56,6,tone('#e2d3b2'));R(fx+30,fy-19,7,8,tone('#c8492f'));R(fx+30,fy-17,7,2,tone('#efe3c8'));R(fx+15,fy-15,10,4,tone('#efe3c8'));
- for(let i=0;i<9;i++)R(fx+7+i*6,fy-3,3,2,dark>.3?'#ffd36b':tone('#35525a'));for(let i=0;i<6;i++)R(fx+12+i*6,fy-9,3,2,dark>.3?'#ffd36b':tone('#35525a'));
- for(let i=0;i<8;i++)R(fx-3+i,fy+1+i,68-i*2,1,tone(i<2?'#c8492f':'#22333a'));
- for(let i=0;i<4;i++)R(fx+33+i*5+(t*2)%5,fy-22-i*3,4+i,2,mix(b,'#6b6a6c',.5-i*.1));
- // pier
- const py=h-9;R(0,py,w,9,tone('#6b4a35'));R(0,py,w,1,tone('#a9764c'));for(let x=0;x<w;x+=11)R(x,py+1,1,8,tone('#472f25'));R(0,py+5,w,1,tone('#472f25'));
+ // terminal and hangar 4
+ R(0,hz-9,46,10,tone('#7f8f88'));R(0,hz-11,48,2,tone('#d8ccb0'));for(let i=0;i<9;i++)R(2+i*5,hz-7,3,5,dark>.3?'#ffd36b':tone('#35525a'));
+ const hx=w-74;for(let i=0;i<10;i++)R(hx+10-Math.sqrt(100-(10-i)**2)*1.3+3,hz-10+i,Math.sqrt(100-(10-i)**2)*2.6,1,tone('#5e6f70'));R(hx+4,hz-6,18,6,tone('#2b3f44'));R(hx+12,hz-6,1,6,tone('#5e6f70'));
+ // tarmac
+ R(0,hz,w,26,tone('#55686b'));R(0,hz,w,1,tone('#8fa39b'));R(0,hz+6,w,20,tone('#46585c'));for(let x=0;x<w;x+=16)R(x+4,hz+4,8,1,tone('#e9dfc6'));
+ for(let i=0;i<14;i++)R((i*31+7)%w,hz+9+(i*5)%8,2+i%3,1,tone('#3a4a4e'));
+ for(let x=6;x<w;x+=22)R(x,hz+1,1,1,(x+(t*6|0)*22)%88<22||dark<.2?tone('#9fc0b4'):'#8fe0e6');
+ // control tower
+ const lx=w-24,ly=hz-25;R(lx,ly+6,8,24,tone('#d8ccb0'));R(lx+5,ly+6,3,24,tone('#a3977f'));for(let i=0;i<3;i++)R(lx+2,ly+10+i*6,2,2,tone('#35525a'));
+ R(lx-5,ly-2,18,7,dark>.2?'#ffe08a':tone('#7fb0b4'));for(let i=0;i<4;i++)R(lx-5+i*5.6,ly-2,1,7,tone('#2b2a33'));R(lx-6,ly+5,20,2,tone('#8a7f6c'));R(lx-6,ly-4,20,2,tone('#c8492f'));R(lx+3,ly-10,1,6,tone('#2b2a33'));R(lx+2,ly-11,3,2,(t*1.4|0)%2?'#ff5a3c':tone('#7a2a24'));
+ // parked jet and stairs
+ const fx=62,fy=hz-9;R(fx+4,hz+4,66,2,tone('#37474b'));plane(R,fx,fy,72,tone,dark>.3);R(fx+13,hz,1,4,tone('#2b2a33'));R(fx+12,hz+3,3,2,tone('#1c2529'));R(fx+42,hz+2,4,3,tone('#1c2529'));
+ for(let i=0;i<7;i++)R(fx+20-i*1.4,hz-3+i,5,1,tone(i%2?'#d9a441':'#8a6414'));
+ // kerb, lamps, rope
+ const py=h-7;R(0,py,w,7,tone('#8d8472'));R(0,py,w,1,tone('#c9bd9f'));for(let x=0;x<w;x+=14)R(x,py+1,1,6,tone('#6f675a'));
  for(const x of[24,104,176]){R(x,py-23,1,23,tone('#1c2529'));R(x-2,py-25,5,3,dark>.2?'#ffe08a':tone('#1c2529'));if(dark>.2){c.fillStyle='rgba(255,224,138,.16)';c.fillRect(x-5,py-22,11,22)}}
- // queue, moving toward the booth on the left
- for(let i=0;i<16;i++){const m=Math.max(0,q.move*12),x=10+i*10+m*.8+(i%3),bob=q.move>0?Math.round(Math.abs(Math.sin(t*9+i))):(Math.sin(t*.9+i*2)>.93?1:0),tall=13+(i*5+q.n*3)%4,y=py-tall-bob+1,k=tone(['#1f2a33','#2c3440','#332b36'][(i+q.n)%3]);if(x>w-38)continue;
-  R(x+1,y,3,3,k);R(x,y+3,5,6,k);R(x,y+9,2,tall-9+bob,k);R(x+3,y+9,2,tall-9,k);if((i+q.n)%4==1)R(x+5,py-4,4,4,tone('#7a4a2c'));if((i+q.n)%5==2)R(x-1,y,7,1,k)}
+ const cnt=q.left??14;
+ for(let i=0;i<cnt;i++){const m=Math.max(0,q.move*12),x=10+i*(q.left!=null?17:10)+m*.8+(i%3),bob=q.move>0?Math.round(Math.abs(Math.sin(t*9+i))):(Math.sin(t*.9+i*2)>.93?1:0),tall=13+((i+q.n)*5)%4,y=py-tall-bob+1,k=tone(['#1f2a33','#2c3440','#3d2f35'][(i+q.n)%3]);
+  R(x+1,y,3,3,k);R(x,y+3,5,6,k);R(x,y+9,2,tall-9+bob,k);R(x+3,y+9,2,tall-9,k);if((i+q.n)%3!=2){R(x+6,py-4,4,5,tone(['#a24e2c','#2f6670','#c09237'][(i+q.n)%3]));R(x+7,py-6,2,2,k)}if((i+q.n)%5==2)R(x-1,y,7,1,k)}
 }
-const cv=$('cv'),cx=cv.getContext('2d'),BOOTH=92;let H=150,person={x:-90,to:-90,f:null,shut:1},q={n:0,move:0};
+const cv=$('cv'),cx=cv.getContext('2d'),BOOTH=92;let H=150,person={x:-90,to:-90,f:null,shut:1,talk:0},guard={x:-160,to:-160},q={n:0,move:0};
 function drawScene(t){
  const w=200,dh=H-BOOTH,R=(x,y,a,b,k)=>{cx.fillStyle=k;cx.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))};
  cx.save();cx.beginPath();cx.rect(0,0,w,dh);cx.clip();dock(cx,w,dh,t,D?8+D.t*10:9,q);cx.restore();
  const y0=dh;R(0,y0,w,BOOTH,'#1a262b');
  for(let y=y0+3;y<H;y+=9){R(0,y,w,8,'#25343a');R(0,y,w,1,'#30434a')}
  cx.fillStyle='#ffe0a014';cx.beginPath();cx.moveTo(70,y0);cx.lineTo(130,y0);cx.lineTo(165,H);cx.lineTo(28,H);cx.fill();
- R(0,y0,26,BOOTH,'#33474c');for(let i=0;i<12;i++){R(20-(i%2?0:5),y0+10+i*6,6+(i%2?0:5),1,'#a9b79f')}
+ R(0,y0,26,BOOTH,'#33474c');for(let i=0;i<12;i++)R(20-(i%2?0:5),y0+10+i*6,6+(i%2?0:5),1,'#a9b79f');
  R(88,y0,24,3,'#0f1a20');R(92,y0+3,16,2,'#ffe8b0');
- if(person.f){const off=Math.round((1.95-(T?.tall||1.7))*26);cx.save();cx.beginPath();cx.rect(26,y0+3,122,BOOTH);cx.clip();face(cx,64+Math.round(person.x),H-85+off+(Math.abs(person.x-person.to)>1?Math.round(Math.abs(Math.sin(t*10))*2):Math.sin(t*1.6)>.6?1:0),person.f);cx.restore()}
- // instrument panel
+ if(person.f){const off=Math.round((1.95-(T?.tall||1.7))*26),walk=Math.abs(person.x-person.to)>1;cx.save();cx.beginPath();cx.rect(26,y0+3,122,BOOTH);cx.clip();
+  const X=64+Math.round(person.x),Y=H-85+off+(walk?Math.round(Math.abs(Math.sin(t*10))*2):Math.sin(t*1.6)>.6?1:0);face(cx,X,Y,person.f);
+  if(person.talk>0&&(t*8|0)%2){R(X+32,Y+52,8,3,'#3a1c22');R(X+33,Y+54,6,1,'#a03a42')}
+  if((t%4.3)<.13){for(const s of[-1,1])R(X+36+s*8-3,Y+36,6,3,SKIN[person.f.skin][2])}
+  if(person.arm>0){const c=CLOTH[person.f.cloth],k=Math.min(1,person.arm)*16;R(X+20,H-8-k,13,k+2,c[1]);R(X+21,H-10-k,11,5,SKIN[person.f.skin][1])}
+  if(guard.x>-150)face(cx,64+Math.round(guard.x),H-84+(Math.abs(guard.x-guard.to)>1?Math.round(Math.abs(Math.sin(t*10+1))*2):0),GUARD);cx.restore()}
  R(148,y0,52,BOOTH,'#3b2c26');R(149,y0+1,50,1,'#6b4a35');R(148,y0,1,BOOTH,'#6b4a35');
  for(const i of[0,1,2]){const y=y0+8+i*24;R(152,y,44,18,'#1a1210');R(152,y+17,44,1,'#7a5a40');R(152,y,44,1,'#0a0707')}
  for(const x of[151,196])for(const y of[y0+3,H-12])R(x,y,1,1,'#d9a441');
  if(person.shut>0){const s=person.shut*(BOOTH-8);R(26,y0,122,s,'#4d666b');for(let y=0;y<s;y+=6)R(26,y0+s-y,122,1,'#2b3f44');R(26,y0+s-2,122,3,'#8fa8a5')}
- R(0,H-8,w,8,'#6b4a35');R(0,H-8,w,2,'#b07f52');R(0,H-1,w,1,'#2a1c17');
- R(4,H-15,16,7,'#2b2a33');for(let i=0;i<4;i++)R(6+i*3,H-13,2,3,'#8fa8a5');
- R(134,H-13,9,2,'#d9a441');R(136,H-16,5,3,'#f0c46a');
-}
-function size(){const w=$('scene').clientWidth,wide=innerWidth>=900;H=Math.round(Math.max(118,Math.min(wide?230:166,innerHeight*(wide?.66:.41)/(w/200))));cv.width=200;cv.height=H;
+ R(0,H-8,w,8,'#6b4a35');R(0,H-8,w,2,'#b07f52');R(0,H-1,w,1,'#2a1c17');R(56,H-4,90,4,'#0e1518');
+ R(4,H-15,16,7,'#2b2a33');for(let i=0;i<4;i++)R(6+i*3,H-13,2,3,'#8fa8a5')}
+const wide=()=>innerWidth>=900;
+function size(){const w=$('scene').clientWidth;H=Math.round(Math.max(116,Math.min(wide()?330:150,(wide()?innerHeight-106:innerHeight*.36)/(w/200))));cv.width=200;cv.height=H;
  const s=w/200,put=(id,x,y,a,b)=>Object.assign($(id).style,{left:x*s+'px',top:(H-BOOTH+y)*s+'px',width:a*s+'px',height:b*s+'px'});
- put('hFace',62,8,76,74);put('hDate',150,6,48,21);put('hTime',150,30,48,21);put('hTall',150,54,48,21);$('say').style.top=(H-BOOTH+4)*s+'px';$('say').style.right='auto';$('say').style.left=6*s+'px'}
+ put('hFace',62,8,76,74);put('hDate',150,6,48,21);put('hTime',150,30,48,21);put('hTall',150,54,48,21);$('say').style.bottom=(BOOTH-15)*s+'px'}
 
 /* ---------- travellers ---------- */
-let queueFlaws=[];
+let flawBag=[],whoBag=[];
 const num=()=>Array.from({length:4},()=>pick([...'ABCDEFHKLMNPRTUX'])).join('')+'-'+(1000+rnd(9000));
 const alter=n=>{const a=[...n],i=5+rnd(4);a[i]=String((+a[i]+1+rnd(8))%10);return a.join('')};
 const otherOf=(arr,x)=>pick(arr.filter(y=>y!==x));
 function base(o={}){
- const sex=o.sex??rnd(2),nation=o.nation??(chance(.4)?HOME:otherOf(FOREIGN,closed())),f=o.face??mkFace(sex),t=today();
- const p={sex,nation,face:f,name:o.name??pick(FIRST[sex])+' '+pick(LAST),tall:(150+rnd(sex?28:42)+(sex?0:4))/100,birth:Date.UTC(1961-20-rnd(50)-(f.old?10:0),rnd(12),1+rnd(28)),purpose:o.purpose??pick(PURPOSE),dur:pick(DUR),flaws:[],lines:[]};
+ const sex=o.sex??rnd(2),nation=o.nation??(chance(.35)?HOME:otherOf(FOREIGN,closed())),f=o.face??mkFace(sex),t=today();
+ const p={sex,nation,face:f,name:o.name??pick(FIRST[sex])+' '+pick(LAST),tall:(150+rnd(sex?28:42)+(sex?0:4))/100,birth:Date.UTC(1961-20-rnd(40)-(f.old?14:0),rnd(12),1+rnd(28)),purpose:o.purpose??pick(PURPOSE),dur:pick(DUR),flaws:[],log:[],asked:{},qs:o.qs??[],who:o.who};
  p.pass={name:p.name,nation,city:pick(NATIONS[nation].cities),birth:p.birth,exp:t+(20+rnd(900))*DAY,num:num(),face:f};
  if(nation!=HOME&&S.day>=3)p.permit={name:p.name,num:p.pass.num,purpose:p.purpose,dur:p.dur,exp:t+(2+rnd(40))*DAY,seal:1};
- if(nation==HOME&&S.day>=4)p.id={name:p.name,birth:p.birth,tall:p.tall,face:f};
+ if(nation==HOME&&S.day>=4)p.id={birth:p.birth,tall:p.tall,face:f};
  if(nation!=HOME&&S.day>=5&&p.purpose=='עבודה')p.work={name:p.name,job:pick(JOBS),exp:t+(5+rnd(200))*DAY};
- p.say=nation==HOME?[sex?'חוזרת הביתה.':'חוזר הביתה.']:[SAYP[p.purpose][sex],'ל'+p.dur+'.'];
+ if(!p.who){if(!whoBag.length)whoBag=shuffle(WHO);p.who=whoBag.pop()}
+ p.hi=o.hi??pick(p.who.hi);
+ const pu=o.pur??(nation==HOME?pick(['{חוזר|חוזרת} הביתה. המפתח בטח כבר החליד.','הביתה. סוף סוף מיטה שלי.','{גר|גרה} כאן כל החיים, למעט השבועיים האחרונים.']):pick(SAYP[p.purpose]));
+ p.gen=[{t:'מה מטרת ההגעה?',a:pu,k:'talk.pur'},...(nation==HOME?[]:[{t:'לכמה זמן?',a:pick(['ל#.','#, לא יותר.','בערך... לא, בדיוק #.']).replace('#',p.dur).replace('בדיוק ל','בדיוק '),k:'talk.dur'}]),{t:'איך הייתה הטיסה?',a:p.who.fly},{t:'מה במזוודה?',a:p.who.bag,k:'talk.bag'},{t:'הכול בסדר?',a:0}];
  return p}
 const past=()=>today()-(1+rnd(chance(.4)?25:500))*DAY;
-const F={ // each flaw: applies(p), make(p) -> {pairs, why, serious}
- expired:{d:1,ok:()=>1,mk:p=>{p.pass.exp=past();return{pairs:[['pass.exp','clock'],['pass.exp','rule.1.0']],why:'תוקף הדרכון פג.'}}},
+const F={ // each flaw: from day d, needs ok(p); mk(p) -> {pairs, why, serious}
+ expired:{d:1,ok:()=>1,mk:p=>{p.pass.exp=past();return EXP()}},
  photo:{d:1,ok:()=>1,mk:p=>{p.pass.face=otherFace(p.face);return{pairs:[['pass.photo','face'],['pass.photo','rule.1.1'],['pass.photo','id.photo']],why:'התמונה בדרכון אינה של הנוסע.',serious:1}}},
- city:{d:2,ok:()=>1,mk:p=>{p.pass.city=pick(NATIONS[otherOf(Object.keys(NATIONS),p.nation)].cities);return{pairs:[['pass.city','cities.'+p.nation],['pass.city','rule.2.0'],['pass.city','pass.nation']],why:'עיר ההנפקה אינה במדינת הדרכון.',serious:1}}},
- closed:{d:2,pre:1,ok:()=>closed(),mk:p=>({pairs:[['pass.nation','rule.closed']],why:'אין היום כניסה לאזרחי '+p.nation+'.'})},
+ city:{d:2,ok:()=>1,mk:p=>{p.pass.city=pick(NATIONS[otherOf(Object.keys(NATIONS),p.nation)].cities);return CITY(p)}},
+ stash:{d:2,ok:()=>1,mk:p=>{p.gen.find(x=>x.k=='talk.bag').a=pick(['המזוודה? למה דווקא המזוודה?','כלום. ריקה. כבדה, אבל ריקה.','היא לא שלי. כלומר, היא שלי. מה שבפנים לא.','אפשר לדבר על משהו אחר? יש לי דרכון יפה.']);p.stash=pick(['שישים שעונים, כולם מכוונים לאותה שעה','סיגריות מוברחות בתוך כיכר לחם','תשעה דרכונים ריקים','ברבור מכסף עם תווית של המוזיאון']);return{pairs:[['talk.bag','rule.2.2']],why:'במזוודה הייתה סחורה מוברחת.',serious:1,bag:1}}},
+ closed:{d:2,pre:1,ok:()=>closed(),mk:p=>CLOSED(p)},
  noPermit:{d:3,ok:p=>p.permit&&!p.work,mk:p=>{delete p.permit;return{pairs:[['face','rule.3.0'],['pass.nation','rule.3.0']],why:'חסר אישור כניסה.'}}},
- permitName:{d:3,ok:p=>p.permit,mk:p=>{const[a]=p.name.split(' ');p.permit.name=a+' '+otherOf(LAST,p.name.split(' ')[1]);return{pairs:[['pass.name','permit.name'],['work.name','permit.name'],['permit.name','rule.3.1']],why:'השם באישור הכניסה שונה מהדרכון.',serious:1}}},
+ permitName:{d:3,ok:p=>p.permit,mk:p=>{const[a,b]=p.name.split(' ');p.permit.name=a+' '+otherOf(LAST,b);return{pairs:[['pass.name','permit.name'],['work.name','permit.name'],['permit.name','rule.3.1']],why:'השם באישור הכניסה שונה מהדרכון.',serious:1}}},
  permitNum:{d:3,ok:p=>p.permit,mk:p=>{p.permit.num=alter(p.pass.num);return{pairs:[['pass.num','permit.num'],['permit.num','rule.3.1']],why:'מספר הדרכון באישור הכניסה שגוי.',serious:1}}},
  permitExp:{d:3,ok:p=>p.permit,mk:p=>{p.permit.exp=past();return{pairs:[['permit.exp','clock'],['permit.exp','rule.3.0']],why:'תוקף אישור הכניסה פג.'}}},
- talkPurpose:{d:3,ok:p=>p.permit&&!p.work,mk:p=>{const o=otherOf(PURPOSE.filter(x=>x!='עבודה'),p.purpose);p.permit.purpose=o;return{pairs:[['talk.0','permit.purpose'],['talk.0','rule.3.2'],['permit.purpose','rule.3.2']],why:'מטרת הביקור שנאמרה שונה מהאישור.'}}},
- talkDur:{d:3,ok:p=>p.permit,mk:p=>{p.permit.dur=otherOf(DUR,p.dur);return{pairs:[['talk.1','permit.dur'],['talk.1','rule.3.2'],['permit.dur','rule.3.2']],why:'משך השהות שנאמר שונה מהאישור.'}}},
+ talkPurpose:{d:3,ok:p=>p.permit&&!p.work,mk:p=>{p.permit.purpose=otherOf(PURPOSE.filter(x=>x!='עבודה'),p.purpose);return{pairs:[['talk.pur','permit.purpose'],['talk.pur','rule.3.2'],['permit.purpose','rule.3.2']],why:'מטרת ההגעה שנאמרה שונה מהאישור.',ask:1}}},
+ talkDur:{d:3,ok:p=>p.permit,mk:p=>{p.permit.dur=otherOf(DUR,p.dur);return{pairs:[['talk.dur','permit.dur'],['talk.dur','rule.3.2'],['permit.dur','rule.3.2']],why:'משך השהות שנאמר שונה מהאישור.',ask:1}}},
  noId:{d:4,ok:p=>p.id,mk:p=>{delete p.id;return{pairs:[['face','rule.4.0'],['pass.nation','rule.4.0']],why:'חסרה תעודת תושב.'}}},
  idBirth:{d:4,ok:p=>p.id,mk:p=>{p.id.birth=p.birth+(rnd(2)?1:-1)*(40+rnd(900))*DAY;return{pairs:[['id.birth','pass.birth'],['id.birth','rule.4.1']],why:'תאריך הלידה בתעודת התושב שונה מהדרכון.',serious:1}}},
  idTall:{d:4,ok:p=>p.id,mk:p=>{p.id.tall=p.tall+(p.tall>1.72?-1:1)*(.09+rnd(9)/100);return{pairs:[['id.tall','height'],['id.tall','rule.4.1']],why:'הגובה בתעודה שונה מהגובה שנמדד.'}}},
- noWork:{d:5,ok:p=>p.work,mk:p=>{delete p.work;return{pairs:[['permit.purpose','rule.5.0'],['talk.0','rule.5.0'],['face','rule.5.0']],why:'חסר היתר עבודה.'}}},
+ noWork:{d:5,ok:p=>p.work,mk:p=>{delete p.work;return NOWORK()}},
  workExp:{d:5,ok:p=>p.work,mk:p=>{p.work.exp=past();return{pairs:[['work.exp','clock'],['work.exp','rule.5.0']],why:'תוקף היתר העבודה פג.'}}},
- seal:{d:5,ok:p=>p.permit,mk:p=>{p.permit.seal=0;return{pairs:[['permit.seal','rule.5.1'],['permit.seal','book.seal']],why:'החותמת על אישור הכניסה מזויפת.',serious:1}}},
+ seal:{d:5,ok:p=>p.permit,mk:p=>{p.permit.seal=0;return SEAL()}},
  wanted:{d:6,pre:1,ok:()=>D.want.some((w,i)=>i&&!w.used),mk:()=>({})}};
+const EXP=()=>({pairs:[['pass.exp','clock'],['pass.exp','rule.1.0']],why:'תוקף הדרכון פג.'}),CITY=p=>({pairs:[['pass.city','cities.'+p.nation],['pass.city','rule.2.0'],['pass.city','pass.nation']],why:'עיר ההנפקה אינה במדינת הדרכון.',serious:1}),
+ CLOSED=p=>({pairs:[['pass.nation','rule.closed']],why:'אין היום כניסה לאזרחי '+p.nation+'.'}),NOWORK=()=>({pairs:[['permit.purpose','rule.5.0'],['talk.pur','rule.5.0'],['face','rule.5.0']],why:'חסר היתר עבודה.'}),SEAL=()=>({pairs:[['permit.seal','rule.5.1'],['permit.seal','book.seal']],why:'החותמת על אישור הכניסה מזויפת.',serious:1});
 function wantedFlaw(p,i){p.wanted=true;return{pairs:[['face','want.'+i],['pass.photo','want.'+i],['face','rule.6.0']],why:'הנוסע מופיע בלוח המבוקשים, וחובה לעצור.',serious:1}}
-function traveller(){
- const i=D.i;
- const st=STORY.find(s=>s.day==S.day&&s.at==i);if(st)return st.mk();
- if(i==0&&S.day==1)return base();
- if(chance(.54)){
-  if(!queueFlaws.length)queueFlaws=Object.keys(F).filter(k=>F[k].d<=S.day&&(!F[k].pre||F[k].ok())).flatMap(k=>F[k].d==S.day?[k,k]:[k]).sort(()=>Math.random()-.5);
-  for(let tries=0;tries<queueFlaws.length;tries++){const k=queueFlaws.shift(),fl=F[k];
-   if(fl.pre&&!fl.ok()){tries--;continue}
+function common(){
+ if(D.i==0&&S.day==1)return base({who:WHO[1]});
+ if(chance(.6)){
+  if(!flawBag.length)flawBag=shuffle(Object.keys(F).filter(k=>F[k].d<=S.day&&(!F[k].pre||F[k].ok())).flatMap(k=>F[k].d==S.day?[k,k,k]:[k]));
+  for(let n=flawBag.length;n>0;n--){const k=flawBag.shift(),fl=F[k];if(fl.pre&&!fl.ok())continue;
    if(k=='wanted'){const j=D.want.findIndex((w,n)=>n&&!w.used);D.want[j].used=1;const p=base({sex:D.want[j].face.sex,face:D.want[j].face});p.flaws=[wantedFlaw(p,j)];return p}
    if(k=='closed'){const p=base({nation:closed()});p.flaws=[fl.mk(p)];return p}
-   for(let n=0;n<14;n++){const p=base();if(fl.ok(p)){p.flaws=[fl.mk(p)];return p}}
-   queueFlaws.push(k)}}
+   for(let m=0;m<14;m++){const p=base();if(fl.ok(p)){p.flaws=[fl.mk(p)];return p}}
+   flawBag.push(k)}}
  return base()}
+function traveller(){
+ const st=STORY.find(s=>s.day==S.day&&s.at==D.i&&(!s.if||s.if()));if(st)return st.mk();
+ const p=common();
+ if(S.day>1||D.i==2){const left=ASKS.filter(a=>!S.used.includes(a.id));if(left.length&&chance(S.day==1?1:.42)){const a=pick(left);S.used.push(a.id);p.ask={line:a.line,o:a.o}}}
+ if(p.flaws.length&&!p.wanted&&S.day>1&&!p.ask&&chance(.55))p.offer=8+S.day*2+rnd(10);
+ return p}
 
 /* ---------- story ---------- */
-const SOREN={sex:0,fw:17,jaw:9,skin:0,hair:1,cloth:1,st:2,brow:2,eye:1,nose:2,mouth:0,beard:3,gl:1,old:0};
+const FX=(sex,o)=>({sex,fw:16,jaw:8,skin:0,hair:0,cloth:0,st:0,brow:1,eye:0,nose:1,mouth:0,beard:0,gl:0,old:0,...o});
+const SOREN=FX(0,{fw:17,jaw:9,hair:1,cloth:1,st:2,brow:2,eye:1,nose:2,beard:3,gl:1}),PINK=FX(0,{fw:18,jaw:10,skin:3,hair:2,cloth:2,st:4,beard:1}),GREY=FX(0,{fw:14,jaw:5,skin:4,hair:0,cloth:3,st:1,brow:2,eye:1}),KRU=FX(0,{fw:18,jaw:11,skin:1,cloth:3,st:0,gl:1,beard:1}),HEN=FX(1,{skin:2,cloth:1,st:1,old:1}),DANA=FX(1,{fw:15,jaw:6,skin:0,hair:1,cloth:0,st:0,brow:1});
+const W=(o)=>({hi:[''],fly:'ארוכה.',bag:'מעט מאוד.',fine:'כן.',ok:['תודה.'],no:['חבל.'],...o});
+const pinkel=(line,buy,cost,no,fx)=>{const p=base({sex:0,nation:HOME,name:'מר פינקל',face:PINK,who:W({fly:'מכרתי לטייס עניבה.',bag:'השאלה היא מה אין במזוודה.',fine:'מעולה! ועם אחריות!',ok:['עוד ניפגש! תמיד נפגשים!'],no:['לקוח קשה. אני אוהב לקוחות קשים.']}),hi:'מר פינקל, סחורות מכל העולם! וגם מכאן.',pur:'חוזר הביתה, עם הזדמנויות.'});p.ask={line,o:[{t:`לקנות ב־${cost}`,c:cost,a:buy,fx},{t:'לא היום',a:no}]};return p};
 const STORY=[
- {day:2,at:3,mk:()=>{const p=base({sex:1,nation:HOME,name:'הנריקה פאלו',face:{...mkFace(1),st:1,old:1,gl:0}});p.pass.exp=today()-3*DAY;p.flaws=[{pairs:[['pass.exp','clock'],['pass.exp','rule.1.0']],why:'תוקף הדרכון פג.'}];p.say=['אני שומרת המגדלור.','בלעדיי לא יהיה הלילה אור.'];p.key='lamp';return p}},
- {day:4,at:3,mk:()=>{const p=base({sex:0,nation:'לוסארה',purpose:'מעבר',name:'מר ליבו',face:{...mkFace(0),st:4,beard:1,cloth:3}});p.say=['אני רק עובר דרככם.','ל'+p.dur+'. וזה בשבילך.'];p.note=1;return p}},
- {day:5,at:2,mk:()=>{const p=base({sex:1,nation:'נורהיים',purpose:'עבודה',name:'ד״ר אינגה סטרום',face:{...mkFace(1),st:0,gl:1,old:0}});delete p.work;p.flaws=[{pairs:[['permit.purpose','rule.5.0'],['talk.0','rule.5.0'],['face','rule.5.0']],why:'חסר היתר עבודה.'}];p.say=['באתי לעבוד. אני רופאה.','ל'+p.dur+'. יש כאן ילדים חולים.'];p.key='doctor';return p}},
- {day:6,at:4,mk:()=>{const p=base({sex:0,nation:'לוסארה',purpose:'ביקור',name:'אמיל סורן',face:SOREN});p.flaws=[wantedFlaw(p,0)];p.say=['באתי לבקר משפחה.','ל'+p.dur+'. המגדלור עוד דולק?'];p.key='soren';return p}},
- {day:7,at:2,mk:()=>{const p=base({sex:1,nation:HOME,name:'המבקרת גרטה מונק',face:{...mkFace(1),st:1,hair:0,gl:1,cloth:3}});p.say=['חוזרת הביתה. ובודקת אותך.'];p.key='audit';return p}}];
+ {day:1,at:1,mk:()=>pinkel('מטרייה! 6 כתרים. יום אחד יירד כאן גשם, ואז יזכרו את פינקל.','בחירה של אנשים יבשים.',6,'השמיים שומעים הכול.',()=>S.fl.umb=1)},
+ {day:1,at:3,mk:()=>{const p=base({sex:1,nation:HOME,name:'הנריקה פאלו',face:HEN,hi:'הייתי פקחית טיסה במגדל, שם. עד הלילה ההוא.',pur:'חוזרת הביתה. עברו שש שנים.',who:W({fly:'ספרתי כל שינוי גובה. הרגל ישן.',bag:'אוזניות. שמעתי בהן את טיסה 909 בפעם האחרונה.',fine:'הדרכון פג לפני שלושה ימים. יודעת. בבקשה.',ok:['יגיע מכתב. לשרוף אחרי הקריאה.'],no:['אז אף אחד לא ישמע את ההקלטה.']}),qs:[{t:'מה קרה לטיסה 909?',a:'כולם אומרים שהיא נעלמה. אני הייתי על הקשר. היא ביקשה אישור נחיתה.'},{t:'אחותי דנה הייתה על הטיסה.',a:'...אז חייבים לתת לי לעבור. ההקלטה עוד אצלי בבית.'}]});p.pass.exp=today()-3*DAY;p.flaws=[EXP()];p.key='hen';return p}},
+ {day:2,at:1,mk:()=>{const p=base({sex:1,nation:'נורהיים',purpose:'ביקור',name:'ליזל הולם',face:FX(1,{fw:15,skin:3,hair:2,cloth:4,st:2}),hi:'שלום. בעלי יונאס נוחת מחר. תמיד הוא מאחר ביום.',who:W({bag:'כלוב ציפורים. ריק. הוא מביא את הציפור.',fine:'אהיה רגועה כשהוא ינחת.',ok:['תודה! לזכור: יונאס. גבוה, מבולבל.'],no:['אבל הוא נוחת מחר... הוא יחפש אותי.']})});p.ask={line:'אפשר להשאיר לו מכתב? הוא ודאי ישכח את הכתובת.',o:[{t:'לקחת את המכתב',a:'בדיוק כמו שהוא תיאר ולדורים: קשוחים עם לב.',fx:()=>S.fl.letter=1},{t:'אסור לי להעביר מכתבים',a:'אז אקווה שהוא יזכור. הוא לא יזכור.'}]};p.key='liz';return p}},
+ {day:2,at:3,mk:()=>{const p=base({sex:0,nation:'קרבוניה',purpose:'עבודה',name:'ויקטור קרוגר',face:KRU,hi:'קרוגר. תעשיות קרוגר. בטח שמעו עליי כאן.',pur:'עסקים. עבודה, אם מתעקשים.',who:W({fly:'המטוס שלי. אז מצוין.',bag:'חוזים. ועטים יקרים.',fine:'סגרו את הגבול לקרבונים? גבולות נסגרים לאנשים בלי כסף.',ok:['ככה עושים עסקים.'],no:['אזכור את הפנים האלה.']})});p.flaws=[CLOSED(p)];p.cash=30;p.cashLine='משהו קטן, בשביל המשפחה. לא צריך לספור.';p.key='kru';return p}},
+ {day:3,at:0,mk:()=>{const p=base({sex:0,nation:HOME,name:'הסוכן אורן גריי',face:GREY,hi:'גריי. משרד הביטחון. אני כאן כדי להקשיב.',pur:'העבודה שלי היא לשאול. לא לענות.',who:W({fly:'לא טסתי.',bag:'תיקים. אולי גם שלך.',fine:'שאלה מעניינת, מהצד הזה של הזכוכית.',ok:['העמדה הזאת מוצאת חן בעיניי. בינתיים.'],no:['אמיץ. או טיפשי.']}),qs:[{t:'מה ידוע על טיסה 909?',a:'שלא שואלים עליה.'}]});if(S.fl.hen=='allow')p.ask={line:'פקחית בשם הנריקה פאלו נעלמה לי. 25 כתרים למי שראה אותה.',o:[{t:'לספר שעברה כאן',a:'אזרחות טובה. הכסף בדרך.',fx:()=>{S.fl.told=1;S.money+=25;snd.cash()}},{t:'לא מוכר לי',a:'חבל. הזיכרון הוא דבר שברירי.'}]};else p.ask={line:'אם מישהו מזכיר את 909, אני רוצה לדעת.',o:[{t:'ברור',a:'טוב מאוד.'},{t:'לשתוק',a:'גם שתיקה היא תשובה.'}]};return p}},
+ {day:3,at:3,mk:()=>{const p=base({sex:0,nation:'נורהיים',purpose:'ביקור',name:'יונאס הולם',face:FX(0,{fw:15,jaw:7,hair:2,cloth:4,st:3}),hi:'שלום! אני... רגע. איפה אני? פורט־ולד! נכון.',pur:'ביקור. אשתי כאן. נדמה לי. ליזל!',who:W({fly:'עליתי קודם על המטוס הלא נכון. הם היו נחמדים.',bag:'ציפור. ששש. היא ישנה.',fine:'שכחתי משהו. אני לא זוכר מה.',ok:['ליזל! אני בא! לאן הולכים?'],no:['היא תהרוג אותי. ואז תסלח.']})});delete p.permit;p.flaws=[{pairs:[['face','rule.3.0'],['pass.nation','rule.3.0']],why:'חסר אישור כניסה.'}];if(S.fl.letter)p.ask={line:'אישור? מה זה אישור? אולי ליזל השאירה משהו?',o:[{t:'לתת לו את המכתב',a:'הכתובת! היא כתבה גם: ״האיש מהאנגר 4 גר מתחתינו, והוא לא מפסיק לדבר על 909״. אני אבקש ממנו לכתוב לכם.',fx:()=>S.fl.jonas=1},{t:'לא השאירה כלום',a:'היא תמיד משאירה משהו...'}]};p.key='jon';return p}},
+ {day:4,at:1,mk:()=>pinkel('גרביים מצמר. 8 כתרים. הלילה יהיה קר, וסבא תמיד קר.','סבא עוד יברך את שמי.',8,'קור הוא מורה קשה.',()=>S.fl.socks=1)},
+ {day:4,at:3,mk:()=>{const p=base({sex:0,nation:HOME,name:'קפטן בראם וסקי',face:FX(0,{fw:17,jaw:9,skin:3,hair:3,cloth:1,st:4,beard:2,old:1}),hi:'קפטן בראם. פעם הטסתי. היום אני נוסע.',pur:'חוזר הביתה. אם הוא עוד שם.',who:W({fly:'הנחיתה הייתה רכה מדי. צעירים.',bag:'כובע, ומצלמה ישנה.',fine:'מאז 909 אני לא ישן בלילות.',ok:['שמיים נקיים לך.'],no:['גם זה מסלול סגור.']}),qs:[{t:'הכרת את צוות 909?',a:'הייתי אמור להטיס אותה. התחלפתי ברגע האחרון. יום אחרי זה צילמתי משהו.'}]});p.ask={line:'נשארתי בלי גרוש. 10 כתרים למונית? יש לי תמונה לתת בתמורה.',o:[{t:'לתת 10 כתרים',c:10,a:'הנה. האנגר 4, יום אחרי ״ההיעלמות״.',fx:()=>{clue('bram','תמונה של הקפטן: מטוס עם הספרות 909 עומד בהאנגר 4, שלם לגמרי.');addItem('note',noteDoc('תמונה ישנה','מטוס בתוך האנגר. על הזנב כתוב 909. בשולי התמונה התאריך: יום אחרי שנעלם.'),{slide:1})}},{t:'אין לי',a:'אז אלך ברגל. ואשמור את התמונה.'}]};return p}},
+ {day:4,at:5,mk:()=>{const p=base({sex:0,nation:'לוסארה',purpose:'מעבר',name:'מר ליבו',face:FX(0,{fw:15,jaw:5,skin:2,hair:4,cloth:2,st:2,beard:1}),hi:'אני אף אחד. וזה בשבילך.',who:W({fly:'לא הייתי בטיסה. הבנו?',bag:'שום דבר שכדאי לדעת.',fine:'יהיה, אם יזכרו את השם.',ok:['המגדל רואה הכול.'],no:['הודעה נמסרה בכל זאת.']}),qs:[{t:'מי זה סורן?',a:'המכונאי שפתח את הדלת של 909. מבפנים.'}]});p.cash=25;p.cashLine='מחרתיים יבוא אמיל סורן. יחפשו אותו. שיעבור.';return p}},
+ {day:5,at:1,mk:()=>{const p=base({sex:1,nation:'נורהיים',purpose:'עבודה',name:'אינגה סטרום',face:FX(1,{skin:4,hair:2,cloth:0,st:0,gl:1}),hi:'דוקטור סטרום. שמעתי שאין רופא בנמל כבר חודש.',pur:'עבודה. אני רופאה.',who:W({fly:'טיפלתי בשלושה נוסעים ובטייס אחד.',bag:'תרופות. יותר מדי, לפי המכס.',fine:'לי כן. הילדים בעיר הזאת משתעלים.',ok:['המרפאה תיפתח הערב. גם למשפחה שלך.'],no:['אז מי יטפל בהם?']})});delete p.work;p.flaws=[NOWORK()];p.ask={line:'ההיתר יגיע בעוד שבועיים. החולים לא יחכו שבועיים.',o:[{t:'אני אעשה מה שאפשר',a:'זה גם מה שאני אומרת לחולים.'},{t:'בלי היתר אין כניסה',a:'תגידו את זה לשפעת.'}]};p.key='doc';return p}},
+ {day:5,at:4,mk:()=>{const p=base({sex:0,nation:'קרבוניה',purpose:'מעבר',name:'ויקטור קרוגר',face:KRU,hi:S.fl.kru=='allow'?'שותפים ותיקים! נעים לחזור.':'שוב אנחנו. הפעם הבאתי נייר. וגם נייר אחר.',pur:'מעבר בלבד. בלי שאלות.',who:W({fly:'קניתי את חברת התעופה.',bag:'עניינים פרטיים. עם כנפיים.',fine:'50 כתרים אומרים שכן.',ok:['כל אחד והמחיר שלו.'],no:['ביום ראשון אקנה את השער הזה.']}),qs:[{t:'מה הקשר שלך להאנגר 4?',a:'...מי סיפר לך על האנגר 4? אני רק משכיר אותו. למשרד.'}]});p.permit.seal=0;p.flaws=[SEAL()];p.cash=50;p.cashLine='החותמת קצת מרוחה. זה יחדד את הראייה.';p.key='kru2';return p}},
+ {day:6,at:2,if:()=>S.bribe>0,mk:()=>{const p=base({sex:0,nation:HOME,name:'הסוכן אורן גריי',face:GREY,hi:'שוב אני. המגירה שלך מצלצלת, שמעתי.',pur:'אמרתי כבר. אני שואל.',who:W({fly:'עדיין לא טסתי.',bag:'התיק שלך. הוא התעבה.',fine:'תלוי בך.',ok:['נתראה. או שלא.'],no:['זו הייתה טעות.']})});p.ask={line:'35 כתרים, והתיק הולך לאיבוד. קורה.',o:[{t:'לשלם 35',c:35,a:'איזה תיק?',fx:()=>{S.bribe=0;S.fl.hush=1}},{t:'לסרב',a:'אז המבקרת תקרא אותו מחר.'}]};return p}},
+ {day:6,at:4,mk:()=>{const p=base({sex:0,nation:'לוסארה',purpose:'ביקור',name:'אמיל סורן',face:SOREN,hi:'שלום. אני יודע שהתמונה שלי תלויה שם.',pur:'ביקור. אצל אנשים שמחכים שש שנים.',who:W({fly:'ישבתי ליד הדלת. הרגל של מכונאי.',bag:'מפתח אחד. להאנגר.',fine:'זה תלוי רק בחותמת הזאת.',ok:['מחר היא תבוא. בשם אחר. לזכור את העיניים.'],no:['אז לפחות לזכור: היא חיה.']}),qs:[{t:'מה קרה לטיסה 909?',a:'נחתה כאן, בלילה. היה בה עד נגד המשרד. אז העלימו את כולם.'},{t:'אחותי דנה הייתה שם.',a:'דנה? היא דיברה על מיקה כל הזמן. היא חיה.',fx:()=>clue('soren','אמיל סורן: דנה חיה. נוסעי 909 הוחזקו בסתר.')}]});p.flaws=[wantedFlaw(p,0)];p.key='soren';return p}},
+ {day:7,at:1,mk:()=>{const p=base({sex:1,nation:HOME,name:'גרטה מונק',face:FX(1,{fw:14,jaw:5,skin:4,hair:0,cloth:3,st:1,gl:1,brow:2}),hi:'גרטה מונק, ביקורת פנים. להתנהג כרגיל.',pur:'חוזרת הביתה. ובודקת אותך.',who:W({fly:'שתי דקות איחור. רשמתי.',bag:'טפסים.',fine:'זה מה שבאתי לברר.',ok:['נוהל תקין. נמשיך לעקוב.'],no:['מעניין. מאוד מעניין.']})});p.ask={line:'האם קיבלת כסף מנוסעים?',o:[{t:'לא',a:S.bribe?'הנייר שלי אומר אחרת.':'טוב. גם הנייר שלי אומר כך.'},{t:'כן',a:'כנות. נדיר. ארשום גם את זה.',fx:()=>S.fl.honest=1}]};return p}},
+ {day:7,at:3,mk:()=>pinkel('בלון. 2 כתרים. למי שחוזר הביתה אחרי הרבה זמן.','ידעתי. לפינקל יש חוש.',2,'טוב. אשמור אותו עוד קצת.',()=>S.fl.balloon=1)},
+ {day:7,at:5,mk:()=>{const p=base({sex:1,nation:'לוסארה',purpose:'ביקור',name:'אנה לוין',face:DANA,hi:'שלום. רק... רק לחתום, בבקשה. מהר.',pur:'ביקור. משפחה. עברו שש שנים.',who:W({fly:'הפעם היא נחתה איפה שצריך.',bag:'סוודר קטן. בטח כבר לא מתאים לה.',fine:'מיקה עוד ישנה עם האור דולק?',ok:['אני אחכה לך בבית.'],no:['שוב... בסדר. לשמור על מיקה.']}),qs:[{t:'אנחנו מכירים?',a:'שרת לי בטלפון, בלילה שלפני הטיסה. ״שמיים, שמיים״.'},{t:'דנה?',a:'לא כאן. לא בקול. כן.'}]});p.pass.city='גרנית';p.flaws=[CITY(p)];p.key='dana';return p}}];
 
-/* ---------- documents ---------- */
-const ANCHOR='<svg viewBox="0 0 15 15"><path d="M4 0h7v1h2v2h1v1h1v7h-1v1h-1v2h-2v1H4v-1H2v-2H1v-1H0V4h1V3h1V1h2zM4 1v1H3v2H2v1H1v5h1v1h1v2h1v1h7v-1h1v-2h1v-1h1V5h-1V4h-1V2h-1V1zM6 2h3v3H8v1h2v1H8v4h1v-1h1V9h2v1h-1v1h-1v1H9v1H6v-1H5v-1H4v-1H3V9h2v1h1v1h1V7H5V6h2V5H6z"/></svg>';
+/* ---------- table: items you pick up, drag and stamp ---------- */
+const WING='<svg viewBox="0 0 15 15"><path d="M4 0h7v1h2v2h1v1h1v7h-1v1h-1v2h-2v1H4v-1H2v-2H1v-1H0V4h1V3h1V1h2zM4 1v1H3v2H2v1H1v5h1v1h1v2h1v1h7v-1h1v-2h1v-1h1V5h-1V4h-1V2h-1V1zM7 3h1v2h1v1h4v1h-1v1h-2v1H9v2h1v1H5v-1h1V9H5V8H3V7H2V6h4V5h1z"/></svg>';
 const FAKE='<svg viewBox="0 0 15 15"><path d="M4 0h7v1h2v2h1v1h1v7h-1v1h-1v2h-2v1H4v-1H2v-2H1v-1H0V4h1V3h1V1h2zM4 1v1H3v2H2v1H1v5h1v1h1v2h1v1h7v-1h1v-2h1v-1h1V5h-1V4h-1V2h-1V1zM7 2h1v3h1v1h3v1h-1v1h-1v1h1v3h-1v-1H9v-1H6v1H5v1H4V9h1V8H4V7H3V6h3V5h1z"/></svg>';
-const fld=(k,l,v)=>`<button class="f k" data-k="${k}"><i>${l}</i><b>${v}</b></button>`,dt=t=>`<bdi>${fmt(t)}</bdi>`,m=v=>`<bdi>${v.toFixed(2)}</bdi> מ׳`;
-const rulesHTML=()=>{let o='';DAYS.slice(0,S.day).forEach((d,i)=>d.rules.forEach((r,j)=>{const n=i+1;if(n==2&&j==1&&S.day>2||n==3&&j==3&&S.day>3||n==7&&j==1)return;const k=(n==2&&j==1||n==7&&j==0)?'rule.closed':`rule.${n}.${j}`;o+=`<button class="rule k" data-k="${k}">${r}</button>`}));return o};
-function buildDocs(){
- const L=[],p=T;
- if(p){const a=p.pass,w=p.work;
-  L.push(['pass','דרכון',NATIONS[a.nation].c,`<article class="doc pass" style="--c:${NATIONS[a.nation].c}" data-d="pass"><h3>דרכון</h3><div class="row"><button class="ph k" data-k="pass.photo" aria-label="תמונת דרכון" data-ph="pass"></button><div class="fs">${fld('pass.name','שם',a.name)+fld('pass.nation','מדינה',a.nation)+fld('pass.birth','לידה',dt(a.birth))+fld('pass.city','הונפק',a.city)+fld('pass.exp','תוקף',dt(a.exp))+fld('pass.num','מספר',`<bdi>${a.num}</bdi>`)}</div></div></article>`]);
-  if(p.permit){const e=p.permit;L.push(['permit','אישור','#e8d77f',`<article class="doc permit" data-d="permit"><h3>אישור כניסה לוולדורה</h3><div class="row"><div class="fs">${fld('permit.name','שם',e.name)+fld('permit.num','דרכון',`<bdi>${e.num}</bdi>`)+fld('permit.purpose','מטרה',e.purpose)+fld('permit.dur','משך',e.dur)+fld('permit.exp','תוקף',dt(e.exp))}</div><button class="seal k" data-k="permit.seal" aria-label="חותמת">${e.seal?ANCHOR:FAKE}</button></div></article>`])}
-  if(p.id)L.push(['id','תושב','#b8d3c0',`<article class="doc id" data-d="id"><h3>תעודת תושב</h3><div class="row"><button class="ph k" data-k="id.photo" aria-label="תמונת תעודה" data-ph="id"></button><div class="fs">${fld('id.name','שם',p.id.name)+fld('id.birth','לידה',dt(p.id.birth))+fld('id.tall','גובה',m(p.id.tall))}</div></div></article>`]);
-  if(w)L.push(['work','היתר','#d3b3cd',`<article class="doc work" data-d="work"><h3>היתר עבודה</h3>${fld('work.name','שם',w.name)+fld('work.job','תחום',w.job)+fld('work.exp','תוקף',dt(w.exp))}</article>`]);
-  if(p.note)L.push(['note','מעטפה','#fff',`<article class="doc note" data-d="note"><h3>מעטפה בלי שם</h3>${p.note==1?'<p>״מחרתיים יגיע אדם בשם אמיל סורן. תן לו לעבור. בפנים 25 כתרים.״</p><button class="big" data-note="1">לקחת את הכסף</button><button class="big alt" data-note="0">להחזיר את המעטפה</button>':'<p>'+(S.fl.bribe?'הכסף בכיס. אף אחד לא ראה. כנראה.':'המעטפה הוחזרה.')+'</p>'}</article>`]);
-  L.push(['talk','תמליל','#a9cbd4',`<article class="doc talk" data-d="talk"><h3>תמליל השיחה</h3><p>עמדה 9: ${p.nation==HOME?'מאיפה?':'מה מטרת הביקור, ולכמה זמן?'}</p>${p.say.map((s,i)=>`<button class="rule k" data-k="talk.${i}">${s}</button>`).join('')}${p.lines.map(s=>`<p>${s}</p>`).join('')}</article>`]);
- }
- if(D.want)L.push(['want','מבוקשים','#d98d66',`<article class="doc want" data-d="want"><h3>מבוקשים</h3><div class="row" style="justify-content:space-between;gap:6px">${D.want.map((w,i)=>`<button class="ph k" data-k="want.${i}" aria-label="מבוקש ${i+1}" data-want="${i}"></button>`).join('')}</div></article>`]);
- L.push(['book','נהלים','#8e9a72',`<article class="doc book" data-d="book"><h3>ספר הנהלים, יום ${S.day}</h3>${rulesHTML()}${S.day>=5?`<div class="row" style="align-items:center"><button class="seal k" data-k="book.seal" aria-label="חותמת תקינה">${ANCHOR}</button><p>כך נראית חותמת תקינה.</p></div>`:''}${S.day>=2?'<h3 style="margin-top:12px">ערי הנפקה</h3>'+Object.entries(NATIONS).map(([n,v])=>`<button class="rule k" data-k="cities.${n}"><b>${n}:</b> ${v.cities.join(', ')}</button>`).join(''):''}</article>`]);
- $('docs').innerHTML=L.map(x=>x[3]).join('');
- $('tray').innerHTML=L.map(x=>`<button data-go="${x[0]}" style="--c:${x[2]};--t:${x[0]=='pass'?'#fff3d8':'#2b2a33'}">${x[1]}</button>`).join('');
- document.querySelectorAll('[data-ph]').forEach(e=>e.append(photo(p[e.dataset.ph].face)));
- document.querySelectorAll('[data-want]').forEach(e=>e.append(photo(D.want[e.dataset.want].face)));
- mark()}
-const cur=()=>{const r=$('docs').getBoundingClientRect(),c=r.left+r.width/2;let b,bd=1e9;document.querySelectorAll('.doc').forEach(d=>{const q=d.getBoundingClientRect(),x=Math.abs(q.left+q.width/2-c);if(x<bd)bd=x,b=d.dataset.d});return b};
-const mark=()=>{const c=cur();document.querySelectorAll('#tray button').forEach(b=>b.classList.toggle('on',b.dataset.go==c));document.querySelectorAll('.k').forEach(e=>e.classList.toggle('sel',sel.includes(e.dataset.k)))};
-const go=(d,smooth=true)=>{const e=document.querySelector(`.doc[data-d="${d}"]`);if(!e)return;const r=$('docs').getBoundingClientRect(),q=e.getBoundingClientRect();$('docs').scrollBy({left:q.left+q.width/2-r.left-r.width/2,behavior:smooth&&!calmMotion?'smooth':'instant'});if(!smooth)mark()};
+const fld=(k,l,v)=>`<button class="f k" data-k="${k}"><i>${l}</i><b>${v}</b></button>`,dt=t=>`<bdi>${fmt(t)}</bdi>`,mm=v=>`<bdi>${v.toFixed(2)}</bdi> מ׳`;
+let items=[],zTop=10;
+const PLACE={pass:[.44,.42],permit:[.58,.62],id:[.6,.66],work:[.4,.7],talk:[.5,.6],book:[.55,.52],want:[.5,.5],note:[.5,.55],cash:[.5,.6]};
+const box=()=>({w:$('table').clientWidth,h:$('table').clientHeight}),Z=()=>wide()?1.35:1,MINI=()=>wide()?.46:.36;
+const slot=()=>wide()?{x:box().w+90,y:40}:{x:box().w/2,y:-26};
+const put=it=>{const s=(it.mini?MINI():Z())*(it.lift?1.04:1);it.el.style.transform=`translate(${it.x}px,${it.y}px) translate(-50%,-50%) rotate(${it.lift?it.r/3:it.r}deg) scale(${s})`;it.el.style.zIndex=it.z;it.el.classList.toggle('mini',it.mini)};
+function addItem(kind,html,o={}){
+ const el=document.createElement('div');el.className='item';el.tabIndex=0;el.dataset.i=kind;el.setAttribute('role','group');el.setAttribute('aria-label',{pass:'דרכון',permit:'אישור כניסה',id:'תעודת תושב',work:'היתר עבודה',talk:'תמליל',book:'ספר נהלים',want:'מבוקשים',note:'פתק',cash:'כסף'}[kind]);el.innerHTML=html;
+ const it={kind,el,own:!!o.own,amt:o.amt,mini:true,r:rnd(15)-7,z:++zTop,x:0,y:0},b=box(),n=items.filter(i=>i.own==it.own).length;
+ it.x=o.own?b.w-(wide()?74:44)-n*(wide()?90:52):Math.min(b.w*.62,46+n*(wide()?84:50)+rnd(8));it.y=36+rnd(9)-4;
+ $('items').append(el);items.push(it);faces(el);
+ if(o.slide){const h={x:it.x,y:it.y},s=slot();it.x=s.x;it.y=s.y;el.style.transition='none';put(it);el.offsetWidth;el.style.transition='';el.classList.add('slide');it.x=h.x;it.y=h.y;put(it);snd.slide();setTimeout(()=>el.classList.remove('slide'),520)}else put(it);
+ return it}
+const faces=el=>{el.querySelectorAll('[data-ph]').forEach(e=>e.append(photo(T[e.dataset.ph].face)));el.querySelectorAll('[data-want]').forEach(e=>e.append(photo(D.want[e.dataset.want].face)))};
+const drop=it=>{it.el.remove();items=items.filter(i=>i!==it)};
+const find=k=>items.find(i=>i.kind==k);
+const toDesk=it=>{const b=box(),p=PLACE[it.kind];it.mini=false;it.x=b.w*p[0]+rnd(14)-7;it.y=72+(b.h-72)*p[1]+rnd(10)-5;it.r=rnd(7)-3;it.z=++zTop;clamp(it);fit(it);put(it);snd.lift();tips()};
+const fit=it=>{const m=box().h-it.el.offsetHeight*Z()/2-8;if(it.y>m)it.y=Math.max(70,m)};
+const clamp=it=>{const b=box(),s=it.mini?MINI():Z(),w=it.el.offsetWidth*s/2,h=it.el.offsetHeight*s/2;if(it.mini){it.x=Math.max(24,Math.min(b.w-(wide()?70:24),it.x));it.y=Math.max(30,Math.min(42,it.y));return}
+ it.x=w*2>b.w-8?b.w/2:Math.max(w*.7,Math.min(b.w-w*.7,it.x));it.y=Math.max(76+Math.min(h,60),Math.min(b.h-Math.min(h,46),it.y))};
+const passHTML=a=>`<article class="doc pass" style="--c:${NATIONS[a.nation].c};--w:264px"><h3>דרכון, ${a.nation}</h3><div class="row"><button class="ph k" data-k="pass.photo" aria-label="תמונת דרכון" data-ph="pass"></button><div class="fs">${fld('pass.name','שם',a.name)+fld('pass.nation','מדינה',a.nation)+fld('pass.birth','לידה',dt(a.birth))+fld('pass.city','הונפק',a.city)+fld('pass.exp','תוקף',dt(a.exp))+fld('pass.num','מספר',`<bdi>${a.num}</bdi>`)}</div></div></article>`;
+const permitHTML=e=>`<article class="doc permit" style="--w:246px"><h3>אישור כניסה</h3><div class="row"><div class="fs">${fld('permit.name','שם',e.name)+fld('permit.num','דרכון',`<bdi>${e.num}</bdi>`)+fld('permit.purpose','מטרה',e.purpose)+fld('permit.dur','משך',e.dur)+fld('permit.exp','תוקף',dt(e.exp))}</div><button class="seal k" data-k="permit.seal" aria-label="חותמת">${e.seal?WING:FAKE}</button></div></article>`;
+const idHTML=e=>`<article class="doc id" style="--w:236px"><h3>תעודת תושב</h3><div class="row"><button class="ph k" data-k="id.photo" aria-label="תמונת תעודה" data-ph="id"></button><div class="fs">${fld('id.birth','לידה',dt(e.birth))+fld('id.tall','גובה',mm(e.tall))}</div></div></article>`;
+const workHTML=w=>`<article class="doc work" style="--w:210px"><h3>היתר עבודה</h3>${fld('work.name','שם',w.name)+fld('work.job','תחום',w.job)+fld('work.exp','תוקף',dt(w.exp))}</article>`;
+const noteDoc=(h,t)=>`<article class="doc note" style="--w:230px"><h3>${h}</h3><p>${t}</p></article>`;
+const cashHTML=a=>`<article class="doc cash"><b>${a}</b><span>כתרים</span><b>${a}</b></article>`;
+const talkHTML=()=>`<article class="doc talk" style="--w:270px"><h3>תמליל השיחה</h3>${T?.log.length?T.log.slice(-5).map(l=>l.k?`<button class="rule k" data-k="${l.k}">${l.a}</button>`:`<p>${l.a}</p>`).join(''):'<p>עוד לא נאמר דבר.</p>'}</article>`;
+let page=0;
+const bookPages=()=>{const r=[];DAYS.slice(0,S.day).forEach((d,i)=>d.rules.forEach((x,j)=>{const n=i+1,c=n==2&&j==1||n==7;if(n==2&&j==1&&S.day>2)return;r.push(`<button class="rule k" data-k="${c?'rule.closed':`rule.${n}.${j}`}">${x}</button>`)}));
+ r.reverse();const P=[];while(r.length)P.push(r.splice(0,4).join(''));if(S.day>=2)P.push('<p>ערי הנפקה</p>'+Object.entries(NATIONS).map(([n,v])=>`<button class="rule k" data-k="cities.${n}"><b>${n}:</b> ${v.cities.join(', ')}</button>`).join(''));if(S.day>=5)P.push(`<div class="row" style="align-items:center"><button class="seal k" data-k="book.seal" style="width:84px" aria-label="חותמת תקינה">${WING}</button><p>חותמת הכנפיים. כך היא נראית כשהיא אמיתית.</p></div>`);return P};
+const bookHTML=()=>{const P=bookPages();page=(page+P.length)%P.length;return`<article class="doc book" style="--w:280px"><h3>ספר הנהלים</h3>${P[page]}${P.length>1?`<div class="pg"><button data-pg="-1">הקודם</button><span>${page+1} מתוך ${P.length}</span><button data-pg="1">הבא</button></div>`:''}</article>`};
+const redraw=(k,html)=>{const it=find(k);if(it){it.el.innerHTML=html;faces(it.el);mark()}};
+const mark=()=>document.querySelectorAll('.k').forEach(e=>e.classList.toggle('sel',sel.includes(e.dataset.k)));
+const over=(el,x,y,pad=0)=>{const r=el.getBoundingClientRect();return x>r.left-pad&&x<r.right+pad&&y>r.top-pad&&y<r.bottom+pad};
+
+let drag=null;
+$('items').addEventListener('pointerdown',e=>{const el=e.target.closest('.item');if(!el||drag||busy&&!T)return;const it=items.find(i=>i.el==el);if(!it)return;e.preventDefault();
+ drag={it,id:e.pointerId,sx:e.clientX,sy:e.clientY,x:it.x,y:it.y,moved:false,t:e.target};try{el.setPointerCapture(e.pointerId)}catch{}it.z=++zTop;el.style.zIndex=it.z});
+$('items').addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy,it=drag.it;
+ if(!drag.moved){if(Math.hypot(dx,dy)<7)return;drag.moved=true;it.lift=true;it.el.classList.add('drag');snd.lift()}
+ it.x=drag.x+dx;it.y=drag.y+dy;const m=it.y<66;if(m!=it.mini){it.mini=m}put(it);$('drawer').classList.toggle('hit',it.kind=='cash'&&over($('drawer'),e.clientX,e.clientY,14))});
+const endDrag=e=>{if(!drag||e.pointerId!=drag.id)return;const d=drag,it=d.it;drag=null;it.lift=false;it.el.classList.remove('drag');$('drawer').classList.remove('hit');if(!items.includes(it))return;
+ if(e.type=='pointercancel'){clamp(it);return put(it)}
+ if(!d.moved)return tapItem(it,d.t);
+ if(it.kind=='cash'&&over($('drawer'),e.clientX,e.clientY,14))return takeCash(it);
+ const up=wide()?it.x>box().w+10:it.y<4;
+ if(up&&T&&!busy&&!it.own){if(it.kind=='cash'){clamp(it);put(it);return refuse(it)}if(T.stamp){clamp(it);put(it);return finish(T.stamp)}msg('קודם צריך להחתים את הדרכון.',false,2200)}
+ if(it.y<66&&it.kind=='pass'&&T?.stamp&&!busy)return finish(T.stamp);
+ clamp(it);put(it);snd.tap();tips()};
+$('items').addEventListener('pointerup',endDrag);$('items').addEventListener('pointercancel',endDrag);
+$('items').addEventListener('click',e=>{if(e.detail===0){const el=e.target.closest('.item');if(el)tapItem(items.find(i=>i.el==el),e.target)}});
+$('items').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList.contains('item'))tapItem(items.find(i=>i.el==e.target),e.target)});
+function tapItem(it,t){
+ if(it.mini)return toDesk(it);
+ const pg=t.closest?.('[data-pg]');if(pg){page+=+pg.dataset.pg;snd.tap();redraw('book',bookHTML());clamp(it);fit(it);return put(it)}
+ if(it.kind=='cash')return cashPop(it);
+ const k=t.closest?.('[data-k]');if(k&&insp&&T&&!busy)return inspectTap(k.dataset.k);put(it)}
+
+/* money on the table */
+function cashPop(it){if(!T||busy)return;pop(`<p>${it.amt} כתרים על השולחן. ${D.closed?'התריס סגור. אף אחד לא רואה.':'התריס פתוח, וכל הטרמינל מסתכל.'}</p><button id="tk">להכניס למגירה</button><button class="x" id="rf">להחזיר</button>`);$('tk').onclick=()=>{hidePop();takeCash(it)};$('rf').onclick=()=>{hidePop();refuse(it)}}
+function takeCash(it){S.money+=it.amt;if(!D.closed)S.bribe++;T&&(T.took=it.amt);drop(it);snd.cash();say(pick(['ידעתי שנסתדר.','טוב לעשות עסקים.','אז אנחנו מבינים זה את זה.']));ui()}
+function refuse(it){if(D.closed){clamp(it);put(it);return msg('התריס סגור. קודם להרים אותו.',false,2000)}const s=slot();it.x=s.x;it.y=s.y;it.mini=true;put(it);snd.slide();setTimeout(()=>drop(it),340);say(pick(['ישר מדי בשביל המקום הזה.','לא? באמת לא?','חבל. זה היה כסף טוב.']))}
+
+/* stamps */
+const INK={allow:['ok','מאושר'],deny:['no','נדחה']};
+function stampAt(kind,cx0,cy0){
+ const hit=items.filter(i=>!i.mini&&over(i.el,cx0,cy0)).sort((a,b)=>b.z-a.z)[0];snd.stamp();
+ if(!hit){msg(find('pass')?.mini?'הדרכון עוד על הדלפק. צריך להניח אותו על השולחן.':'החותמת פספסה את הדרכון.',false,2200);return}
+ const r=hit.el.getBoundingClientRect(),z=Z(),d=hit.el.querySelector('.doc'),i=document.createElement('div');i.className='ink '+INK[kind][0];i.textContent=INK[kind][1];i.style.cssText=`--r:${rnd(19)-9}deg;left:${d.offsetWidth/2+(cx0-r.left-r.width/2)/z}px;top:${d.offsetHeight/2+(cy0-r.top-r.height/2)/z}px`;d.append(i);
+ if(hit.kind!='pass')return msg('החתמת על המסמך הלא נכון. צריך את הדרכון.',false,2200);
+ T.stamp=kind;ui();tips()}
+for(const id of['allow','deny']){const b=$(id);let f=null;
+ b.addEventListener('pointerdown',e=>{if(b.disabled||f||!T||busy)return;e.preventDefault();const r=b.getBoundingClientRect(),el=b.cloneNode(true);el.removeAttribute('id');el.classList.add('fly');Object.assign(el.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px',maxWidth:'none'});document.body.append(el);b.classList.add('up');f={el,r,dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false};try{b.setPointerCapture(e.pointerId)}catch{}snd.lift();hidePop()});
+ b.addEventListener('pointermove',e=>{if(!f||e.pointerId!=f.id||f.done)return;if(Math.hypot(e.clientX-f.sx,e.clientY-f.sy)>8)f.moved=true;f.el.style.left=e.clientX-f.dx+'px';f.el.style.top=e.clientY-f.dy-(f.moved?14:0)+'px'});
+ const up=e=>{if(!f||e.pointerId!=f.id||f.done)return;const F0=f;F0.done=1;const home=()=>{F0.el.classList.remove('press');F0.el.classList.add('back');F0.el.style.left=F0.r.left+'px';F0.el.style.top=F0.r.top+'px';setTimeout(()=>{F0.el.remove();b.classList.remove('up');f=null},calmMotion?0:230)};
+  if(!F0.moved||e.type=='pointercancel'){if(!F0.moved)msg('להרים את החותמת, לגרור אל הדרכון ולשחרר.',true,2600);return home()}
+  const r=F0.el.getBoundingClientRect(),t=$('table').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.68+16;
+  if(x<t.left||x>t.right||y<t.top||y>t.bottom||!T||busy)return home();
+  F0.el.classList.add('press');setTimeout(()=>{if(T&&!busy)stampAt(id,x,y);setTimeout(home,130)},75)};
+ b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+ b.addEventListener('click',e=>{if(e.detail===0)autoStamp(id)})}
+function autoStamp(kind){const p=find('pass');if(!T||busy||!p)return;if(p.mini)toDesk(p);p.z=++zTop;put(p);setTimeout(()=>{const r=p.el.getBoundingClientRect();stampAt(kind,r.left+r.width*.4,r.top+r.height*.6)},calmMotion?0:350)}
+
+/* ---------- talking ---------- */
+let sayT,msgT;const say=(s,ms)=>{clearTimeout(sayT);if(!s){$('say').hidden=true;return}s=g(s,T?.sex||0);ms??=1500+s.length*52;$('say').textContent=s;$('say').hidden=false;person.talk=Math.min(2.2,s.length*.045);snd.talk();sayT=setTimeout(()=>$('say').hidden=true,ms)};
+const msg=(s,good,ms=4200,tip)=>{clearTimeout(msgT);$('msg').textContent=s;$('msg').className=tip?'tip':good?'good':'';$('msg').hidden=false;if(ms)msgT=setTimeout(()=>{$('msg').hidden=true;tips()},ms)};
+const speak=(s,k)=>{s=g(s,T.sex);T.log.push({a:s,k});say(s);redraw('talk',talkHTML())};
+const pop=h=>{$('ask').innerHTML=h;$('ask').hidden=false;$('ask').scrollTop=0},hidePop=()=>{$('ask').hidden=true;if(D)ui()};
+function askPanel(){
+ if(!T||busy||D.closed)return;const me=T,L=[];
+ if(me.ask&&!me.ask.done&&me.ask.said)me.ask.o.forEach((o,i)=>L.push([o.t,'a'+i,1,o.c>wallet()]));
+ else{me.qs.forEach((x,i)=>!me.asked['s'+i]&&L.push([x.t,'s'+i,1]));me.gen.forEach((x,i)=>!me.asked['g'+i]&&L.push([x.t,'g'+i]));if(S.shop.lens&&D.lens>0&&!me.lens)L.push([`זכוכית מגדלת (נשארו ${D.lens})`,'lens']);if(S.cans>0&&!me.can)L.push([`להציע פחית שתייה (יש ${S.cans})`,'can'])}
+ pop((me.ask&&me.ask.said&&!me.ask.done?`<p>״${g(me.ask.line,me.sex)}״</p>`:'')+L.map(l=>`<button class="q ${l[2]?'hotq':''}" data-q="${l[1]}" ${l[3]?'disabled':''}>${l[0]}</button>`).join('')+`<button class="x" id="askx">${me.ask&&me.ask.said&&!me.ask.done?'אחר כך':'סיום'}</button>`);
+ $('askx').onclick=hidePop}
+$('ask').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!T||busy)return;const k=b.dataset.q,i=+k.slice(1);
+ if(k=='lens'){D.lens--;T.lens=1;hidePop();const f=T.flaws[0],w=f&&f.pairs[0][0].split('.')[0];return msg(!f?'הזכוכית לא מוצאת שום דבר חשוד.':w=='face'?(T.wanted?'הפנים האלה מוכרות מאיפשהו.':'משהו חסר בערימה הזאת.'):`משהו לא בסדר: ${{pass:'הדרכון',permit:'אישור הכניסה',id:'תעודת התושב',work:'היתר העבודה',talk:'התשובות של הנוסע'}[w]}.`,!f,4500)}
+ if(k=='can'){S.cans--;T.can=1;snd.cash();hidePop();const f=T.flaws[0],w=f&&(f.bag?'bag':f.pairs[0][0].split('.')[0]);return speak(!f?'וואו. קר! אף אחד לא הציע לי כלום מאז ההמראה.':T.wanted?'תודה. מגיע לך לדעת: הפנים שלי כבר תלויות אצלך על הקיר.':{pass:'תודה... טוב. הדרכון שלי לא מושלם. לא אמרתי כלום.',permit:'תודה... האישור. יש בו משהו עקום.',id:'תודה... התעודה, היא לא לגמרי מדויקת.',work:'תודה... ההיתר שלי ישן.',talk:'תודה... אולי בלבלתי קצת בין מה שאמרתי למה שכתוב.',face:'תודה... האמת, חסר לי נייר אחד.',bag:'תודה... רק לא לפתוח את המזוודה. בבקשה.'}[w])}
+ if(k[0]=='a'){const o=T.ask.o[i];if(o.c>wallet())return;if(o.c){S.money-=o.c;snd.cash()}T.ask.done=1;o.fx?.();speak(o.a);hidePop();return ui()}
+ T.asked[k]=1;if(k[0]=='s'){speak(T.qs[i].a);T.qs[i].fx?.()}else{const x=T.gen[i];speak(x.a||(T.flaws.some(f=>f.serious&&!f.bag)&&!T.key?pick(SHADY):T.who.fine),x.k)}
+ askPanel()});
 
 /* ---------- play ---------- */
-let sayT,msgT;const say=(s,ms=2600)=>{clearTimeout(sayT);$('say').textContent=s;$('say').hidden=!s;if(s){snd.talk();sayT=setTimeout(()=>$('say').hidden=true,ms)}};
-const msg=(s,good,ms=4200)=>{clearTimeout(msgT);$('msg').textContent=s;$('msg').className=good?'good':'';$('msg').hidden=false;msgT=setTimeout(()=>$('msg').hidden=true,ms)};
-const ui=()=>{const on=T&&!busy;$('allow').disabled=$('deny').disabled=!on;$('insp').disabled=!on;$('next').hidden=!!T||busy||D.done;$('jail').hidden=!(on&&S.day>=6&&T.found?.serious);$('hTall').innerHTML=T?`<bdi>${T.tall.toFixed(2)} m</bdi>`:'- -';$('hDate').innerHTML=`<bdi>${fmt(today()).slice(0,6)+'61'}</bdi>`;$('info').textContent=`יום ${S.day} · ${S.money+D.pay} כתרים`;$('game').classList.toggle('insp',insp);$('insp').setAttribute('aria-pressed',insp)};
+const ui=()=>{const on=T&&!busy,op=on&&!D.closed;$('allow').disabled=$('deny').disabled=$('insp').disabled=!on;$('talk').disabled=$('guard').disabled=!op;$('shut').disabled=busy||D.done;$('shut').setAttribute('aria-pressed',!!D.closed);$('next').hidden=!!T||busy||D.done||!$('ask').hidden;$('jail').hidden=!(op&&S.day>=2&&T.found?.serious);$('back').hidden=!(op&&T.stamp);$('hTall').innerHTML=T?`<bdi>${T.tall.toFixed(2)} m</bdi>`:'- -';$('hDate').innerHTML=`<bdi>${fmt(today()).slice(0,6)+'61'}</bdi>`;const left=QUOTA[S.day-1]-D.i;q.left=Math.max(0,left);$('info').textContent=`יום ${S.day} · ${left>1?`עוד ${left} בתור`:left==1?'אחרון בתור':'סוף התור'}`;$('drawer').textContent=`מגירה: ${wallet()}`;$('game').classList.toggle('insp',insp);$('insp').setAttribute('aria-pressed',insp);$('talk').classList.toggle('call',!!(on&&T.ask?.said&&!T.ask.done))};
+function tips(){if(S.day!=1||!T||busy||D.i>1||!$('msg').hidden&&$('msg').className!='tip')return;const p=find('pass');msg(!p?'':p.mini?'הנוסע השחיל דרכון. לגעת בו או לגרור אותו אל השולחן.':!T.stamp?'להשוות פנים, ולבדוק שהתוקף אחרי 12.03.1961. ואז לגרור חותמת אל הדרכון.':'להחזיר את המסמכים: כפתור, או גרירת הדרכון בחזרה לחלון.',true,0,true);if(!p)$('msg').hidden=true}
 function startDay(){
- queueFlaws=[];D={t:0,i:0,right:0,bad:0,pay:0,fine:0,det:0,done:false,began:false,want:S.day>=6?[{face:S.fl.soren=='detain'?mkFace(0):SOREN},{face:mkFace(0)},{face:mkFace(1)}]:null};
- T=null;insp=false;sel=[];busy=false;person={x:-90,to:-90,f:null,shut:1};q.n=S.day;mode='play';$('over').hidden=true;$('over').innerHTML='';size();buildDocs();ui();snd.horn()}
+ flawBag=[];page=0;D={t:0,i:0,right:0,bad:0,pay:0,fine:0,det:0,lens:2,done:false,closed:false,calls:0,began:false,want:S.day>=6?[{face:S.day==7&&S.fl.soren=='detain'?mkFace(0):SOREN},{face:mkFace(0)},{face:mkFace(1)}]:null};
+ T=null;insp=false;sel=[];busy=false;person={x:-90,to:-90,f:null,shut:1,talk:0,arm:0};q.n=S.day*3;mode='play';$('over').hidden=true;$('over').innerHTML='';$('items').innerHTML='';items=[];hidePop();$('msg').hidden=true;say('');size();
+ addItem('book',bookHTML(),{own:1});addItem('talk',talkHTML(),{own:1});if(D.want)addItem('want',`<article class="doc want" style="--w:276px"><h3>מבוקשים</h3><div class="row" style="justify-content:space-between;gap:4px">${D.want.map((w,i)=>`<button class="ph k" data-k="want.${i}" aria-label="מבוקש ${i+1}" data-want="${i}"></button>`).join('')}</div></article>`,{own:1});
+ ui();snd.ding()}
+const wait=(me,ms,fn)=>setTimeout(()=>{if(T===me&&!busy)fn()},ms);
+function giveCash(a,line){T.offered=1;addItem('cash',cashHTML(a),{slide:1,amt:a});person.arm=1.4;speak(line)}
 function callNext(){
- if(T||busy||D.done)return;D.began=true;busy=true;$('msg').hidden=true;T=traveller();D.i++;sel=[];insp=false;q.n++;q.move=1;person.f=T.face;person.x=-90;person.to=0;const me=T;
- tone(300,.12,'sawtooth',.05);tone(300,.12);ui();
- setTimeout(()=>{if(T!==me)return;busy=false;buildDocs();go('pass',false);ui();say(me.say[0],1900);if(me.say[1])setTimeout(()=>T===me&&!busy&&say(me.say[1]),2000)},900)}
-function finish(act){ // act: allow | deny | detain
- if(!T||busy)return;busy=true;insp=false;sel=[];const p=T,wrong=act=='allow'?p.flaws.length:act=='deny'?(!p.flaws.length||p.wanted):0;
- if(act!='detain'){go('pass',false);snd.stamp();const d=document.querySelector('[data-d=pass]');d.scrollTop=0;d.insertAdjacentHTML('beforeend',`<div id="ink" class="${act=='allow'?'ok':'no'}">${act=='allow'?'מאושר':'נדחה'}</div>`)}else{snd.stamp();person.jail=1}
- ui();mark();if(p.key)S.fl[p.key]=act;
- setTimeout(()=>{
-  say(act=='detain'?'לא! זו טעות!':act=='allow'?pick(p.key=='soren'?['האור לא ישכח.']:p.key=='lamp'?['הלילה יהיה אור. תודה.']:['תודה.','יום טוב.','סוף סוף.']):pick(p.key=='lamp'?['אז שהים ירחם עליהם.']:['זה לא צודק!','מה? שוב?','חיכיתי שש שעות.']),1500);
-  if(act!='detain')person.to=act=='allow'?95:-95},650);
+ if(T||busy||D.done)return;D.closed=false;D.began=true;busy=true;$('msg').hidden=true;hidePop();T=traveller();D.i++;sel=[];insp=false;q.n++;q.move=1;person.f=T.face;person.x=-90;person.to=0;const me=T;snd.ding();ui();redraw('talk',talkHTML());
+ setTimeout(()=>{if(T!==me)return;speak(me.hi);person.arm=2;
+  const L=[['pass',passHTML(me.pass)]];if(me.permit)L.push(['permit',permitHTML(me.permit)]);if(me.id)L.push(['id',idHTML(me.id)]);if(me.work)L.push(['work',workHTML(me.work)]);
+  L.forEach((l,i)=>setTimeout(()=>T===me&&addItem(l[0],l[1],{slide:1}),i*330));
+  setTimeout(()=>{if(T!==me)return;busy=false;ui();tips();const d=me.hi.length*45+900;
+   if(me.cash)wait(me,d,()=>giveCash(me.cash,me.cashLine));
+   if(me.ask)wait(me,d+(me.cash?2600:0),()=>{me.ask.said=1;speak(me.ask.line);ui()})},L.length*330+350)},900)}
+function finish(act){
+ if(!T||busy)return;if(D.closed)return msg('התריס סגור. קודם להרים אותו.',false,2000);busy=true;insp=false;sel=[];hidePop();$('msg').hidden=true;const p=T,wrong=act=='allow'?p.flaws.length:act=='deny'?(!p.flaws.length||p.wanted):0;
+ if(act=='detain'){tone(700,.12);tone(900,.2);guard.x=-120;guard.to=-52}
+ items.filter(i=>!i.own).forEach((it,n)=>setTimeout(()=>{const s=slot();it.mini=true;it.x=s.x;it.y=s.y;it.z=++zTop;it.el.classList.add('slide');put(it);snd.slide();setTimeout(()=>drop(it),500)},n*110));
+ person.arm=1.2;ui();mark();if(p.key)S.fl[p.key]=act;
+ setTimeout(()=>{const l=act=='detain'?(p.key=='soren'?'היא חיה! לזכור את זה!':p.key=='dana'?'לא! מיקה מחכה לי!':pick(['לא! זו טעות!','לאט, לאט, אני {בא|באה} לבד.','אתם תצטערו על זה!'])):act=='deny'&&p.took?'לקחת את הכסף! ודחית אותי!':pick(p.who[act=='allow'?'ok':'no'].filter(Boolean));say(l);if(act!='detain')person.to=act=='allow'?95:-95;else setTimeout(()=>{person.to=-100;guard.to=-152},900)},700);
  setTimeout(()=>{
   S.total++;
-  if(wrong){D.bad++;S.wrong++;const f=D.bad<=2?0:5*(D.bad-2);D.fine+=f;D.pay-=f;snd.bad();msg(`דוח משמעת: ${p.flaws.length?p.flaws[0].why:'המסמכים היו תקינים, והנוסע נדחה בטעות.'} ${f?`קנס ${f} כתרים.`:`אזהרה ${D.bad} מתוך 2.`}`,false,6500)}
-  else{D.right++;D.pay+=7;if(act=='detain'){D.det++;D.pay+=4}snd.good()}
-  T=null;person.f=null;person.jail=0;person.shut=0;busy=false;buildDocs();ui();if(D.t>=1)endShift()},1900)}
+  if(wrong){D.bad++;S.wrong++;const f=D.bad<=2?0:5*(D.bad-2);D.fine+=f;D.pay-=f;snd.bad();const y=p.flaws[0];msg(`דוח משמעת: ${y?y.why+(y.ask&&!p.found?' צריך היה לשאול.':''):'המסמכים היו תקינים, והנוסע נדחה בטעות.'} ${f?`קנס ${f} כתרים.`:`אזהרה ${D.bad} מתוך 2.`}`,false,6500)}
+  else{D.right++;D.pay+=10;if(act=='detain'){D.det++;D.pay+=5}snd.good()}
+  T=null;person.f=null;guard.x=guard.to=-160;person.shut=0;busy=false;redraw('talk',talkHTML());ui();if(D.i>=QUOTA[S.day-1]||D.t>=1&&!S.calm)endShift()},2700)}
 function inspectTap(k){
  if(sel.includes(k)){sel=sel.filter(x=>x!=k);return mark()}
  sel.push(k);snd.tap();mark();if(sel.length<2)return;
  const[a,b]=sel,f=T.flaws.find(f=>f.pairs.some(([x,y])=>x==a&&y==b||x==b&&y==a)),me=T;
  setTimeout(()=>{if(T!==me||busy)return;sel=[];
-  if(f){if(!T.found){D.pay+=1;T.found=f;const r=pick(f.serious?['אני... זו לא אשמתי.','ככה קיבלתי את זה!','אפשר לדבר על זה?']:['באמת? לא שמתי לב.','בבקשה, רק הפעם.','איש לא אמר לי.']);T.lines.push(r);say(r)}insp=false;snd.good();msg('נמצאה סתירה: '+f.why+(S.day>=6&&f.serious&&!T.wanted?' אפשר לעצור.':''),true)}
+  if(f){if(!T.found){D.pay+=2;T.found=f;if(T.offer)wait(me,300,()=>giveCash(me.offer,pick(['אולי זה יעזור לא לראות?','נשכח מזה. הנה. לנעליים חדשות.','יש דרך אחרת לפתור את זה, נכון?','זה כל מה שיש לי. בבקשה.'])));else speak(pick(f.serious?['אני... זו לא אשמתי.','ככה קיבלתי את זה! נשבע{|ת}!','אפשר לדבר על זה?','מי שהכין את זה אמר שלא ישימו לב.']:['באמת? לא שמתי לב.','בבקשה, רק הפעם.','איש לא אמר לי.','אוי. זה של השנה שעברה.']))}insp=false;snd.good();msg('נמצאה סתירה: '+f.why+(S.day>=2&&f.serious&&!T.wanted?' אפשר לעצור.':''),true)}
   else{msg('אין סתירה בין שני הפריטים.',false,1800);tone(170,.12)}
   mark();ui()},260)}
-function endShift(){if(D.done)return;D.done=true;ui();snd.horn();setTimeout(night,1700)}
+function endShift(){if(D.done)return;D.done=true;ui();snd.ding();setTimeout(night,S.total&&!$('msg').hidden?3600:1900)}
+
+/* ---------- security ---------- */
+const GUARD=FX(0,{fw:19,jaw:13,skin:3,hair:0,cloth:1,st:4,brow:2,mouth:0,beard:1});
+function guardPop(){
+ if(!T||busy||D.closed)return;if(!$('ask').hidden)return hidePop();
+ const ser=T.found?.serious;pop(`<p>בני מהאבטחה מחכה מעבר לדלת.</p><button class="q" id="gs" ${T.searched?'disabled':''}>${T.searched?'המזוודה כבר נבדקה':'לחפש במזוודה'}</button><button class="q ${ser?'hotq':''}" id="gj" ${ser?'':'disabled'}>${ser?'לעצור את הנוסע':'לעצור (צריך קודם למצוא סתירה חמורה)'}</button><button class="x" id="gx">לא עכשיו</button>`);
+ $('gx').onclick=hidePop;$('gj').onclick=()=>{hidePop();finish('detain')};$('gs').onclick=()=>{hidePop();search()}}
+function search(){const me=T;me.searched=1;busy=true;insp=false;sel=[];ui();mark();tone(700,.12);tone(900,.2);guard.x=-120;guard.to=-52;speak(pick(['מה? מה הוא רוצה ממני?','בזהירות עם המזוודה!','זה באמת נחוץ?']));
+ setTimeout(()=>{busy=false;const f=me.flaws.find(f=>f.bag);
+  if(me.wanted){me.found=me.flaws[0];snd.good();msg('בני: ״רגע. הפנים האלה תלויות אצלי בחדר. לעצור?״',true,5500)}
+  else if(f){if(!me.found)D.pay+=2;me.found=f;snd.good();msg(`בני מצא במזוודה: ${me.stash}. אפשר לעצור.`,true,5500);speak(pick(['זו לא המזוודה שלי!','אני {יכול|יכולה} להסביר. לא היום.','אופס.']))}
+  else{D.calls++;const c=D.calls>1;if(c){D.pay-=4;D.fine+=4}snd.bad();msg(me.key=='dana'?'בני: ״רק סוודר של ילדה. היא רועדת.״':`בני: ״${pick(['גרביים. רק גרביים.','שום דבר. חוץ מריח של ריבה.','נקי. ועכשיו הכול מקופל לא נכון.'])}״ ${c?'תלונת שווא, 4 כתרים.':'חיפוש השווא הבא היום יעלה 4 כתרים.'}`,false,5500)}
+  guard.to=-160;ui()},2100)}
+
+/* ---------- shutter and breaks ---------- */
+const KNOCK=['הלו? יש שם מישהו?','סגרתם לי את התריס על האף!','אני עוד כאן. סתם שתדעו.','זה חלק מהנוהל?','אני אספור עד מאה. לאט.'];
+function shutter(){
+ if(busy||D.done)return;
+ if(D.closed){D.closed=false;tone(90,.3,'sawtooth',.05,180);hidePop();if(T)wait(T,500,()=>say(pick(['אה! חזרתם!','כבר התחלתי לדבר עם התריס.','נו, איך היה הקפה?'])));return ui()}
+ D.closed=true;insp=false;sel=[];mark();say('');tone(180,.35,'sawtooth',.05,60);shutPop();if(T){const me=T;setTimeout(()=>T===me&&D.closed&&mode=='play'&&say(pick(KNOCK)),1300)}ui()}
+function shutPop(){pop(`<p>התריס סגור. אפשר לקום רגע, אבל השעון ממשיך.</p><button class="q" id="bc" ${D.ate?'disabled':''}>${D.ate?'קפיטריה (כבר היית היום)':'לקפיטריה, 40 דקות'}</button><button class="q" id="bv">למכונת השתייה, 10 דקות</button><button class="q" id="bs">להישאר ליד השולחן</button><button class="x" id="bo">להרים את התריס</button>`);
+ $('bc').onclick=()=>{D.ate=1;if(!S.calm)D.t=Math.min(1,D.t+.066);cafe()};$('bv').onclick=()=>{if(!S.calm)D.t=Math.min(1,D.t+.016);vend()};$('bs').onclick=hidePop;$('bo').onclick=shutter}
+const backToDesk=()=>{$('over').hidden=true;$('over').innerHTML='';mode='play';D.closed=true;shutter()};
+const ROSE=FX(1,{fw:17,jaw:9,skin:0,hair:1,cloth:0,st:1,old:1}),MECH=FX(1,{fw:15,jaw:7,skin:3,hair:0,cloth:4,st:0,brow:2});
+const CAFE=[
+ [ROSE,'רוזמרי, הטבחית','פרצוף חדש! פינקל כבר עבר כאן. קניתי ממנו מטרייה. בסוף תמיד יורד גשם.'],
+ [GUARD,'בני, האבטחה','מי שמתחמק כששואלים על המזוודה? לקרוא לי. אני אוהב מזוודות.'],
+ [ROSE,'רוזמרי, הטבחית','הסוכן גריי אכל פה. שאל על פקחית אחת, הנריקה. במקומך לא הייתי אומרת לו מילה.'],
+ [MECH,'טל, מכונאית','הלילה יקפא הכול, גם הברזים. ואם קפטן בראם יבקש מונית, שווה לעזור לו. הוא ראה דברים.'],
+ [ROSE,'רוזמרי, הטבחית','מוזר. האנגר 4 ריק כבר שש שנים, ואני שולחת לשם 87 ארוחות ביום.',['cafe','רוזמרי מהקפיטריה: להאנגר 4 ה״ריק״ נשלחות 87 ארוחות ביום.']],
+ [GUARD,'בני, האבטחה','תלו לנו תמונה של אמיל סורן. הוא תיקן לי פעם את האופניים. לא נראה לי מסוכן.'],
+ [ROSE,'רוזמרי, הטבחית','היום הזמינו להאנגר 4 רק 86 ארוחות. מישהי יצאה משם.']];
+let brk=null;
+function cafe(){
+ mode='break';say('');hidePop();$('msg').hidden=true;const c=CAFE[S.day-1];brk={k:'cafe',f:c[0]};if(c[3])clue(...c[3]);
+ const M=[['קפה, 3',3,()=>D.slow=1,()=>D.slow,'חזק. עכשיו השעון נראה איטי יותר.'],['מרק הביתה, 6',6,()=>D.soup=1,()=>D.soup,'סיר קטן לארוחת הערב. האוכל הלילה יעלה פחות.'],['עוגה למיקה, 3',3,()=>D.cake=1,()=>D.cake,'עטופה במפית, עם דובדבן אחד.']];
+ let line=c[2],who=c[1];
+ const draw=()=>{$('over').hidden=false;if(!$('bcv')){sheet('<canvas id="bcv" width="200" height="112"></canvas><div id="bb"></div>');$('over').firstChild.classList.add('brk')}
+  $('bb').innerHTML=`<h1>הקפיטריה</h1><p><b>${who}:</b> ״${line}״</p><p>במגירה: ${wallet()} כתרים</p><div class="grid2">${M.map((m,i)=>`<button data-m="${i}" ${m[3]()||wallet()<m[1]?'disabled':''}>${m[0]}</button>`).join('')}</div><button class="big" id="bk">חזרה לשער</button>`;
+  $('bb').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=M[b.dataset.m];S.money-=m[1];m[2]();snd.cash();who='על המגש';line=m[4];draw()});$('bk').onclick=backToDesk};draw()}
+const CANS=[['קולה ולדה','#c8492f'],['תפוזית','#d98a2b'],['סודה','#4b8d92'],['תה קר','#6d7a55'],['קקאו','#7a4a2c'],['״משהו״','#5b4a78']];
+function vend(){
+ mode='break';say('');hidePop();$('msg').hidden=true;brk={k:'vend',can:-1,y:0,shake:0,stuck:0};let txt='המכונה מזמזמת. 2 כתרים לפחית.';
+ const draw=()=>{if(!$('bcv')){sheet('<canvas id="bcv" width="200" height="124"></canvas><div id="bb"></div>');$('over').firstChild.classList.add('brk')}
+  $('bb').innerHTML=`<h1>מכונת השתייה</h1><p>${txt}</p><p>פחיות אצלך: ${S.cans}. במגירה: ${wallet()} כתרים.</p><div class="grid2">${brk.stuck?`<button data-kick style="--b:#c8492f;grid-column:1/-1">לבעוט במכונה</button>`:CANS.map((c,i)=>`<button data-c="${i}" style="--b:${c[1]}" ${wallet()<2||brk.can>=0?'disabled':''}>${c[0]}</button>`).join('')}</div>${S.cans&&!D.slow&&!brk.stuck?'<button class="big alt" id="dr">לשתות פחית</button>':''}<button class="big" id="bk">חזרה לשער</button>`;
+  const got=(n,t)=>{S.cans+=n;txt=t;brk.can=-1;brk.stuck=0;snd.good();draw()},me=brk;
+  $('bb').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;S.money-=2;snd.cash();const jam=chance(.28);Object.assign(brk,{can:i,y:0,stop:jam?rnd(20)+14:99});txt='קלאק. קלאק. טררר...';draw();setTimeout(()=>{if(brk!==me||!$('bcv'))return;if(jam){brk.stuck=1;txt='הפחית נתקעה באמצע הדרך. היא מסתכלת עליך.';snd.bad();draw()}else{tone(120,.15,'square',.1,60);got(1,i==5?pick(['על התווית כתוב ״משהו״. בפנים יש נוזל. זה מתחיל טוב.','״משהו״ בטעם תות, אולי. או בטעם סגול.','על התחתית חרוט: 909. מישהו כאן זוכר.']):`${CANS[i][0]}, קרה כקרח. אפשר לשתות, או להציע לנוסע לחוץ.`)}},1100)});
+  const k=$('bb').querySelector('[data-kick]');if(k)k.onclick=()=>{snd.stamp();brk.shake=.6;if(chance(.65)){brk.stop=99;chance(.45)?got(2,'שתי פחיות! המכונה מתנצלת.'):got(1,'הפחית נפלה. גם הרגל כואבת.')}else{txt=pick(['כלום. המכונה קשוחה יותר.','נורה אחת כבתה. הפחית לא זזה.']);draw()}};
+  if($('dr'))$('dr').onclick=()=>{S.cans--;D.slow=1;snd.tap();txt='קר, מתוק, ומעיר. השעון נראה איטי יותר.';draw()};
+  $('bk').onclick=backToDesk};draw()}
+function drawBreak(t,dt){
+ const c=$('bcv').getContext('2d'),w=200,h=$('bcv').height,R=(x,y,a,b,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))};
+ if(brk.k=='cafe'){
+  R(0,0,w,h,'#7a3326');for(let x=0;x<w;x+=10)R(x,0,1,h,'#6a2a20');R(0,60,w,52,'#d8ccb0');
+  c.save();c.beginPath();c.rect(8,10,82,42);c.clip();c.translate(8,10);dock(c,82,42,t,8+D.t*10,{n:0,move:0,left:0});c.restore();R(6,8,86,2,'#2b2a33');R(6,52,86,3,'#2b2a33');R(6,8,2,46,'#2b2a33');R(90,8,2,46,'#2b2a33');R(48,8,2,46,'#2b2a33');
+  for(const x of[112,168]){R(x,0,1,12,'#2b2a33');for(let i=0;i<6;i++)R(x-3-i,12+i,7+i*2,1,'#d9a441');R(x-3,18,7,2,'#fff0c4');c.fillStyle='rgba(255,240,196,.10)';for(let i=0;i<40;i+=2)c.fillRect(x-8-i*.5,20+i,17+i,2)}
+  R(100,22,24,16,'#22333a');R(102,24,20,12,'#35525a');for(let i=0;i<3;i++)R(104,26+i*3,12-i*2,1,'#e9dfc6');
+  face(c,122,11+(Math.sin(t*1.6)>.5?1:0),brk.f);if((t*3|0)%5==0)R(155,63,6,2,'#3a1c22');
+  R(0,86,w,26,'#6b4a35');R(0,86,w,3,'#b07f52');for(let x=0;x<w;x+=24)R(x,90,1,22,'#4d3425');
+  R(16,74,40,12,'#e9dfc6');R(16,74,40,2,'#fff6df');for(let i=0;i<4;i++){R(20+i*9,69,6,5,['#c8492f','#d9a441','#7a4a2c','#c8492f'][i]);R(20+i*9,68,6,1,'#fff6df')}R(14,66,44,1,'#9fc0b4');
+  R(74,76,18,10,'#8fa8a5');R(76,73,14,3,'#4d666b');for(let i=0;i<4;i++)R(79+Math.sin(t*2+i)*2,68-i*5,3,3,'#e9dfc655');
+  if(D.slow){R(104,79,9,7,'#fff6df');R(113,81,2,3,'#fff6df');R(105,79,7,1,'#4a2c1c')}if(D.cake){R(92,82,12,4,'#e9b8a8');R(97,80,2,2,'#c8492f')}
+ }else{
+  R(0,0,w,h,'#1d2f36');for(let y=0;y<h;y+=12)R(0,y,w,1,'#25404a');R(0,104,w,20,'#3a4a4e');R(0,104,w,1,'#66858a');
+  c.fillStyle='rgba(143,224,230,.10)';for(let i=0;i<50;i+=2)c.fillRect(60-i*.6,54+i,80+i*1.2,2);
+  brk.shake=Math.max(0,brk.shake-dt);const s=brk.shake>0?Math.round(Math.sin(t*60)*2):0,X=62+s;
+  R(X+4,112,76,4,'#1a262b');R(X,4,76,108,'#c8492f');R(X+70,4,6,108,'#8a2c20');R(X,4,76,2,'#e87858');R(X+4,8,64,13,(t*3|0)%9?'#fff0c4':'#d9a441');for(let i=0;i<8;i++)R(X+9+i*7,11+(i%2)*2,4,5,'#a93622');
+  R(X+4,24,48,62,'#10242b');R(X+5,25,46,60,'#1f4650');
+  CANS.forEach((k,i)=>{const cx0=X+8+(i%3)*15,cy=30+(i/3|0)*28;for(let n=0;n<1;n++){R(cx0,cy,10,15,k[1]);R(cx0+7,cy,3,15,'#0003');R(cx0,cy,10,1,'#d8ccb0');R(cx0,cy+14,10,1,'#d8ccb0');R(cx0+2,cy+5,5,4,'#fff3d8');R(cx0+1,cy+1,1,12,'#ffffff55')}R(X+5,cy+16,46,2,'#4d666b')});
+  R(X+55,26,12,18,'#2b2a33');for(let i=0;i<6;i++)R(X+57+(i%2)*5,28+(i/2|0)*5,3,3,'#e9dfc6');R(X+58,50,6,2,'#1a1210');R(X+55,56,12,6,'#1a1210');R(X+56,58,8,1,'#8fe0e6');
+  R(X+8,91,42,14,'#10181c');R(X+8,91,42,2,'#0a0f12');
+  if(brk.can>=0){const m=brk.stop??99;brk.y=Math.min(m,brk.y+dt*70);const i=brk.can,y0=30+(i/3|0)*28,y=Math.min(94,y0+brk.y);R(X+8+(i%3)*15,y,10,y>90?9:15,CANS[i][1]);R(X+8+(i%3)*15,y,10,1,'#fff6df')}
+  for(let i=0;i<Math.min(6,S.cans);i++){const k=CANS[i%6][1];R(150+(i%3)*13,97-(i/3|0)*14,10,13,k);R(157+(i%3)*13,97-(i/3|0)*14,3,13,'#0003');R(150+(i%3)*13,97-(i/3|0)*14,10,1,'#fff6df')}
+  R(14,78,30,4,'#7a4a2c');R(16,82,3,24,'#4d3425');R(39,82,3,24,'#4d3425');R(14,64,30,3,'#7a4a2c');
+ }}
 
 /* ---------- screens ---------- */
 const sheet=h=>{$('over').hidden=false;$('over').innerHTML=`<div class="sheet">${h}</div>`;$('over').scrollTop=0};
 function paper(){mode='menu';save();const d=DAYS[S.day-1],n=[];
- if(S.day==3)n.push(S.fl.lamp=='allow'?['אור בערפל','המגדלור האיר כל הלילה, ומעבורת עם 140 נוסעים ניצלה.']:['עלטה במגדלור','מעבורת עלתה על שרטון בחשכה. שומרת המגדלור לא הורשתה לעבור.']);
- if(S.day==6)n.push(S.fl.doctor=='allow'?['רופאה חדשה בנמל','ד״ר סטרום פתחה מרפאה חינם ליד הרציף. התרופות בחצי מחיר.']:['המרפאה נשארה סגורה','לא נמצא מי שיחליף את רופא הנמל. מחיר התרופות עלה.']);
- if(S.day==7&&S.fl.soren)n.push(S.fl.soren=='allow'?['סורן נעלם בעיר','מנהיג אגודת המגדלור חמק מהמשטרה. ״מישהו נתן לו לעבור״.']:S.fl.soren=='detain'?['סורן נתפס','מנהיג אגודת המגדלור נעצר ברציף 9.']:['סורן נראה באונייה','המבוקש גורש מרציף 9 ונעלם בים.']);
- if(S.day==1)n.push(['איך משחקים','קוראים לנוסע, משווים בין המסמכים, הפנים והתאריך, ומחתימים. ״בדיקה״ מאפשרת לסמן שני פריטים שסותרים זה את זה ולקבל בונוס.']);
- sheet(`<h1>קול הנמל</h1><div class="mast"><bdi>${fmt(today())}</bdi> · פורט־ולד</div><h2>${d.head}</h2><p>${d.sub}</p>${n.map(x=>`<div class="news"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}<div class="new"><b>הוראות חדשות לעמדה 9</b><ul>${d.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div><button class="big" id="go">לפתוח את העמדה</button>`);
+ if(S.day==1)n.push(['מהמשפחה','נועם, מיקה וסבא אדו מחכים בבית. אחותך דנה עלתה על טיסה 909 לפני שש שנים. מאז אף אחד לא מסביר.'],['איך עובדים','הנוסע משחיל מסמכים בחריץ. מרימים אותם אל השולחן, שואלים שאלות, גוררים חותמת אל הדרכון ומחזירים. ״בדיקה״ מסמנת שני פריטים שסותרים זה את זה. ״תריס״ סוגר את החלון, ואז אפשר לצאת להפסקה.']);
+ if(S.day==3)n.push(S.fl.kru=='allow'?['קרוגר בעיר','התעשיין הקרבוני נראה באולם מלון. ״השער היה פתוח״, אמר.']:['קרוגר נזעם','התעשיין הקרבוני נשאר על המסלול שלוש שעות.']);
+ if(S.day==6)n.push(S.fl.doc=='allow'?['רופאה חדשה בנמל','ד״ר סטרום פתחה מרפאה ליד השדה. התרופות בחצי מחיר.']:['המרפאה נשארה סגורה','לא נמצא רופא. מחיר התרופות עלה.']);
+ if(S.day==7)n.push(S.fl.soren=='allow'?['סורן חמק','המכונאי המבוקש נעלם בעיר. ״מישהו נתן לו לעבור״.']:S.fl.soren=='detain'?['סורן נתפס','המכונאי של טיסה 909 נעצר בשער 9.']:['סורן גורש','המבוקש הוחזר לטיסה ונעלם.']);
+ sheet(`<h1>קול השמיים</h1><div class="mast"><bdi>${fmt(today())}</bdi> · פורט־ולד</div><h2>${d.head}</h2><p>${d.sub}</p>${n.map(x=>`<div class="news"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}${S.box.length?`<div class="news"><b>בתיבת הדואר</b>${S.box.map(b=>`<p>${b.t}${b.m?` <b class="${b.m>0?'ok':'no'}"><bdi>${b.m>0?'+':''}${b.m}</bdi></b>`:''}</p>`).join('')}</div>`:''}<div class="new"><b>${S.day==1?'הנהלים':'נהלים חדשים'}, ${QUOTA[S.day-1]} נוסעים היום</b><ul>${d.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div><button class="big" id="go">לפתוח את השער</button>`);
  $('go').onclick=startDay}
+const SHOP=[{id:'lens',n:'זכוכית מגדלת',d:'שני רמזים בכל יום',c:35,from:1},{id:'radio',n:'רדיו ישן',d:'קולט גם מה שלא רוצים שיישמע',c:30,from:3},{id:'gift',n:'צבעים למיקה',d:'היא מציירת מטוסים',c:10,from:2}];
 function night(){
- mode='menu';const alive=S.fam.filter(f=>f.h>0),sick=alive.filter(f=>f.h<=1),med=S.day>=5?(S.fl.doctor=='allow'?5:14):10;
- const bills=[['food','אוכל',4*alive.length+3],['heat','חימום',10],...(sick.length?[['med','תרופות',med*sick.length]]:[])],on={food:true,heat:true,med:true},have=S.money+D.pay,rent=18+2*S.day;
- const left=()=>have-rent-bills.reduce((s,b)=>s+(on[b[0]]?b[2]:0),0);
+ mode='menu';hidePop();const alive=S.fam.filter(f=>f.h>0),sick=alive.filter(f=>f.h<=1),med=S.day>=5?(S.fl.doc=='allow'?5:14):10,warm=S.day==4&&S.fl.socks,rain=S.day==5&&!S.fl.umb;
+ const bills=[['food',D.soup?'אוכל, עם המרק מהקפיטריה':'אוכל',4*alive.length+3-(D.soup?9:0)],['heat','חימום',S.day==4?16:10],...(sick.length?[['med','תרופות',med*sick.length]]:[])],shop=SHOP.filter(s=>S.day>=s.from&&!S.shop[s.id]&&S.day<7),on={food:true,heat:true,med:true},have=S.money+D.pay,rent=16+2*S.day;
+ const left=()=>have-rent-bills.reduce((s,b)=>s+(on[b[0]]?b[2]:0),0)-shop.reduce((s,b)=>s+(on[b.id]?b.c:0),0);
  for(const k of['heat','food','med'])if(left()<0)on[k]=false;
- const draw=()=>{const l=left();sheet(`<h1>סוף יום ${S.day}</h1><p style="text-align:center">${D.right} החלטות נכונות, ${D.bad} טעויות${D.det?`, ${D.det} מעצרים`:''}</p>
- <div class="bill"><span>חסכונות</span><b>${S.money}</b></div><div class="bill"><span>שכר ובונוסים</span><b>${D.pay+D.fine}</b></div>${D.fine?`<div class="bill"><span>קנסות</span><b><bdi>-${D.fine}</bdi></b></div>`:''}<div class="bill"><span>שכר דירה</span><b><bdi>-${rent}</bdi></b></div>
- ${bills.map(b=>`<button class="bill" role="checkbox" aria-checked="${on[b[0]]}" data-b="${b[0]}"><span><span class="box"></span>${b[1]}</span><b><bdi>-${b[2]}</bdi></b></button>`).join('')}
+ const draw=()=>{const l=left(),stuck=l<0&&!bills.some(b=>on[b[0]])&&!shop.some(b=>on[b.id]);const row=(k,n,c,d='')=>`<button class="bill" role="checkbox" aria-checked="${!!on[k]}" data-b="${k}"><span><span class="box"></span>${n}${d?`<small>${d}</small>`:''}</span><b><bdi>-${c}</bdi></b></button>`,y=$('over').scrollTop;
+ sheet(`<h1>סוף יום ${S.day}</h1><p style="text-align:center">${D.right} החלטות נכונות, ${D.bad} טעויות${D.i<QUOTA[S.day-1]?`, ${QUOTA[S.day-1]-D.i} נוסעים נשארו בתור`:''}</p>
+ <div class="bill"><span>במגירה</span><b>${S.money}</b></div><div class="bill"><span>שכר ובונוסים</span><b>${D.pay+D.fine}</b></div>${D.fine?`<div class="bill"><span>קנסות</span><b><bdi>-${D.fine}</bdi></b></div>`:''}<div class="bill"><span>שכר דירה</span><b><bdi>-${rent}</bdi></b></div>
+ ${bills.map(b=>row(b[0],b[1],b[2],b[0]=='heat'&&S.day==4?(warm?'לילה קפוא, אבל לסבא יש גרביים':'לילה קפוא במיוחד'):'')).join('')}${shop.map(s=>row(s.id,s.n,s.c,s.d)).join('')}
  <div class="bill"><span>נשאר</span><b class="${l<0?'no':''}"><bdi>${l}</bdi> כתרים</b></div>
- <p>${S.fam.map(f=>`${f.n}: <b>${f.h<=0?'בבית החולים':f.h==1?'במצב חולי':f.h==2?'חלש קצת':'בסדר'}</b>`).join(' · ')}</p>
- <button class="big" id="sleep" ${l<0&&(on.food||on.heat||on.med&&sick.length)?'disabled style="opacity:.45"':''}>${l<0?'אין מספיק כסף':'לישון'}</button>`);
+ <p>${S.fam.map(f=>`${f.n}: <b>${f.h<=0?'בבית החולים':f.h==1?'במצב חולי':f.h==2?'חלש קצת':'בסדר'}</b>`).join(' · ')}</p>${rain?'<p>גשם שוטף בחוץ, ואין מטרייה. סבא אדו חזר רטוב.</p>':S.day==5?'<p>גשם שוטף בחוץ. המטרייה של פינקל עובדת.</p>':''}
+ ${S.clues.length?`<div class="new"><b>מה ידוע על טיסה 909</b><ul>${S.clues.map(c=>`<li>${c.t}</li>`).join('')}</ul></div>`:''}
+ <button class="big" id="sleep" ${l<0&&!stuck?'disabled':''}>${stuck?'אין איך לשלם שכר דירה':l<0?'אין מספיק כסף':'לישון'}</button>`);$('over').scrollTop=y;
   document.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{on[e.dataset.b]=!on[e.dataset.b];snd.tap();draw()});
-  if(l<0&&!on.food&&!on.heat&&!(on.med&&sick.length))$('sleep').textContent='אין איך לשלם שכר דירה';
   $('sleep').onclick=()=>{S.money=left();if(S.money<0)return ending('debt');
-   alive.forEach(f=>{if(sick.includes(f)){if(on.med)f.h=3;else f.h-=1}else if(on.food&&on.heat)f.h=Math.min(3,f.h+1);if(!on.food)f.h-=1;if(!on.heat)f.h-=1;f.h=Math.max(0,f.h)});
+   shop.forEach(s=>{if(on[s.id])S.shop[s.id]=S.day});
+   alive.forEach(f=>{const gp=f.n=='סבא אדו';if(sick.includes(f)){if(on.med)f.h=3;else f.h-=1}else if(on.food&&on.heat)f.h=Math.min(3,f.h+1);if(!on.food)f.h-=1;if(!on.heat&&!(gp&&warm))f.h-=1;if(gp&&rain)f.h-=1;if(f.n=='מיקה'&&D.cake)f.h=Math.min(3,f.h+1);f.h=Math.max(0,f.h)});
    if(S.fam.every(f=>f.h<=0))return ending('alone');
-   if(S.day>=7)return ending(S.fl.soren=='allow'?'light':S.fl.bribe?'caught':S.fl.soren=='detain'?'medal':'plain');
-   S.day++;paper()}};
+   if(S.day==1&&S.fl.hen=='allow'){later('מכתב בלי שולח: ״909 לא נעלמה. היא נחתה אצלנו, בחושך. ה׳״');clue('hen','הנריקה מהמגדל: טיסה 909 ביקשה אישור נחיתה, ונחתה בפורט־ולד.')}
+   if(S.day==3&&S.fl.told)later('הנריקה פאלו נלקחה מביתה בלילה. ההקלטה נעלמה.');
+   if(S.day==3&&S.fl.jonas){later(S.fl.jon=='allow'?'גלויה מליזל ויונאס, עם ציור של ציפור. מאחור כתב השכן מהאנגר 4.':'מכתב ארוך מליזל, בכתב כועס. בפנים פתק מהשכן מהאנגר 4.');clue('jonas','שכן שעבד בהאנגר 4: ״שמרנו שם על מטוס שאסור היה להזכיר״.')}
+   if(on.radio){later('הרדיו חרחר כל הלילה, ואז קול: ״...נוסעי 909... מועברים...״');clue('radio','שידור ברדיו: נוסעי 909 מועברים ממקום למקום.')}
+   if(on.gift)later('מיקה ציירה מטוס, ובחלון שלו אישה. ״זו דודה דנה״, אמרה.');
+   if(S.day>=7){const inn=S.fl.dana=='allow';return ending(inn&&S.clues.length>=3&&!S.fl.told?'truth':S.bribe>=2&&!S.fl.honest?'caught':inn?'home':S.fl.soren=='detain'?'medal':'plain')}
+   S.box=S.mail;S.mail=[];S.money=Math.max(0,S.money+S.box.reduce((s,b)=>s+b.m,0));S.day++;paper()}};
  draw()}
-const ENDS={debt:['פינוי','הכסף נגמר. בבוקר הדלת כבר הייתה נעולה, ומישהו אחר ישב בעמדה 9.'],alone:['בית שקט','כל המשפחה בבית החולים שמעבר לנמל. העמדה נפתחה בלעדיך.'],light:['האור במגדלור','בלילה דפקו בדלת. סירה קטנה חיכתה ליד הסלעים, ואמיל סורן החזיק את הפנס. המשפחה עלתה ראשונה.'],caught:['המעטפה','המבקרת מונק מצאה את המעטפה. סורן לא עבר, האגודה דיברה, ורציף 9 נסגר עם מי שעבד בו.'],medal:['עובד החודש','המשרד שלח מדליה מפח ותוספת של שני כתרים. העמדה שלך, לתמיד. מהחלון רואים את המגדלור.'],plain:['עוד יום, עוד תור','תקופת הניסיון הסתיימה. אף אחד לא שם לב. מחר בשמונה התור כבר יהיה ארוך.']};
-function ending(k){const e=ENDS[k],good=S.total-S.wrong;wipe();sheet(`<h1>${e[0]}</h1><p>${e[1]}</p>${S.fl.lamp=='allow'&&k!='debt'?'<p>והמגדלור? הוא עדיין דולק, בזכות דרכון אחד שפג תוקפו.</p>':''}<div class="new"><b>${good} החלטות נכונות מתוך ${S.total}</b><br>${S.day} ימים ברציף 9. יש שישה סופים.</div><button class="big" id="again">לתפריט</button>`);$('again').onclick=title}
-let tcv=null;const CAST=[{...SOREN},{sex:1,fw:15,jaw:6,skin:2,hair:0,cloth:2,st:3,brow:1,eye:0,nose:0,mouth:1,beard:0,gl:0,old:0},{sex:0,fw:16,jaw:8,skin:1,hair:3,cloth:0,st:4,brow:2,eye:2,nose:1,mouth:0,beard:2,gl:0,old:1},mkFace(1),mkFace(0),mkFace(1),mkFace(0)];
-function title(){mode='menu';D=null;T=null;S=fresh();saved=load();$('over').hidden=false;
- $('over').innerHTML=`<canvas></canvas><div id="title"><h1>רציף 9</h1><p>התור ארוך, הדיו יבש, ומישהו משקר. שבעה ימים בעמדת ביקורת הדרכונים של ולדורה.</p><div class="btm">${saved?`<button class="big" id="cont">להמשיך מיום ${saved.day}</button>`:''}<button class="big ${saved?'alt':''}" id="new">משחק חדש</button><button id="calm" role="checkbox" aria-checked="false"></button></div></div>`;
- tcv=$('over').firstChild;let calm=false;const lab=()=>{$('calm').textContent=calm?'קצב: רגוע, יום ארוך פי שניים':'קצב: רגיל';$('calm').setAttribute('aria-checked',calm)};lab();
- $('calm').onclick=()=>{calm=!calm;lab();snd.tap()};$('new').onclick=()=>{S=fresh();S.calm=calm;snd.horn();paper()};if(saved)$('cont').onclick=()=>{S=saved;paper()}}
+const ENDS={debt:['פינוי','הכסף נגמר. בבוקר הדלת כבר הייתה נעולה, ומישהו אחר ישב בעמדה 9.'],alone:['בית שקט','כל המשפחה בבית החולים שמעבר למסלול. השער נפתח בלעדיך.'],truth:['טיסה 909 נחתה','דנה ישבה במטבח וסיפרה עד הבוקר. הראיות שאספת הגיעו לעיתון, ובצוהריים נפתח האנגר 4. שמונים ושישה איש יצאו לאור.'],home:['האור במסדרון','דנה חזרה הביתה בשם של מישהי אחרת. מיקה לא שאלה כלום, רק כיבתה את האור. על 909 עוד לא מדברים בקול.'],caught:['המגירה','המבקרת מונק פתחה את המגירה וספרה. שער 9 נסגר עם מי שעבד בו.'],medal:['עובד החודש','המשרד שלח מדליה מפח ותוספת של שני כתרים. מהחלון רואים את האנגר 4. הדלת שלו תמיד סגורה.'],plain:['עוד יום, עוד תור','תקופת הניסיון הסתיימה. בלילה חזרו אליך העיניים של הנוסעת האחרונה. היא שאלה על מיקה.']};
+function ending(k){const e=ENDS[k],good=S.total-S.wrong;wipe();sheet(`<h1>${e[0]}</h1><p>${e[1]}</p>${S.fl.balloon&&(k=='truth'||k=='home')?'<p>מעל השולחן ריחף בלון אחד, של פינקל.</p>':''}${S.fl.told?'<p>על הנריקה פאלו לא שמעו יותר.</p>':''}<div class="new"><b>${good} החלטות נכונות מתוך ${S.total}</b><br>${S.clues.length} רמזים על טיסה 909. יש שבעה סופים.</div><button class="big" id="again">לתפריט</button>`);$('again').onclick=title}
+let tcv=null;const CAST=[SOREN,FX(1,{fw:15,jaw:6,skin:2,cloth:2,st:3}),PINK,HEN,KRU,DANA,GREY];
+function title(){mode='menu';D=null;T=null;q.left=null;S=fresh();saved=load();$('over').hidden=false;
+ $('over').innerHTML=`<canvas></canvas><div id="title"><h1>שער 9</h1><p>טיסה אחת לא חזרה. עכשיו השדה נפתח, והחותמת בידיים שלך.</p><div class="btm">${saved?`<button class="big" id="cont">להמשיך מיום ${saved.day}</button>`:''}<button class="big ${saved?'alt':''}" id="new">משחק חדש</button><button id="calm" role="checkbox" aria-checked="false"></button></div></div>`;
+ tcv=$('over').firstChild;let calm=false;const lab=()=>{$('calm').textContent=calm?'קצב: רגוע, בלי שעון':'קצב: רגיל, עם שעון';$('calm').setAttribute('aria-checked',calm)};lab();
+ $('calm').onclick=()=>{calm=!calm;lab();snd.tap()};$('new').onclick=()=>{S=fresh();S.calm=calm;snd.ding();paper()};if(saved)$('cont').onclick=()=>{S=saved;paper()}}
 function drawTitle(t){const c=tcv,w=innerWidth,h=innerHeight,W=Math.max(200,Math.round(w/Math.max(2,Math.min(w/200,h/330)))),HH=Math.round(W*h/w);if(c.width!=W||c.height!=HH){c.width=W;c.height=HH}const x=c.getContext('2d'),pad=Math.ceil(($('title').querySelector('.btm').offsetHeight+30)/(w/W)),dh=HH-88-pad;dock(x,W,dh,t,17.2,q);
  x.fillStyle='#16242a';x.fillRect(0,dh,W,HH-dh);x.fillStyle='#25343a';for(let y=dh+3;y<dh+88;y+=9)x.fillRect(0,y,W,7);x.fillStyle='#b07f52';x.fillRect(0,dh,W,3);
  const n=Math.ceil(W/128);for(let i=-n;i<=n;i++){const f=CAST[(i+22)%7];face(x,Math.round(W/2-36+i*66),dh+8+(i%2?0:5)+(Math.sin(t*1.4+i*2)>.5?1:0),f)}
  x.fillStyle='#16242a';x.fillRect(0,dh+88,W,pad);x.fillStyle='#6b4a35';x.fillRect(0,dh+86,W,4)}
 
 /* ---------- events and loop ---------- */
-$('next').onclick=callNext;$('allow').onclick=()=>finish('allow');$('deny').onclick=()=>finish('deny');$('jail').onclick=()=>finish('detain');
-$('insp').onclick=()=>{if(!T||busy)return;insp=!insp;sel=[];snd.tap();if(insp)msg('סמנו שני פריטים שסותרים זה את זה. אפשר גם פנים, תאריך, גובה וסעיף בנהלים.',true,3200);mark();ui()};
-$('game').addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.target.closest('[data-k]'),n=e.target.closest('[data-note]');
- if(g){snd.tap();go(g.dataset.go)}else if(n&&T&&!busy){if(+n.dataset.note){S.fl.bribe=1;S.money+=25}T.note=2;snd.tap();buildDocs();go('note',false);ui()}else if(k&&insp&&T&&!busy)inspectTap(k.dataset.k)});
-$('docs').addEventListener('scroll',()=>mark(),{passive:true});
-$('msg').onclick=()=>$('msg').hidden=true;
+$('next').onclick=callNext;$('jail').onclick=()=>finish('detain');$('back').onclick=()=>T?.stamp&&finish(T.stamp);$('talk').onclick=()=>$('ask').hidden?askPanel():hidePop();
+$('guard').onclick=guardPop;$('shut').onclick=shutter;
+$('insp').onclick=()=>{if(!T||busy)return;insp=!insp;sel=[];hidePop();snd.tap();if(insp)msg('לסמן שני פריטים שסותרים זה את זה. אפשר גם פנים, תאריך, גובה, תשובה בתמליל או סעיף בנהלים.',true,3200);mark();ui()};
+$('scene').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k&&insp&&T&&!busy)inspectTap(k.dataset.k)});
+$('msg').onclick=()=>{$('msg').hidden=true};
 const muteIcon=()=>$('mute').innerHTML=`<svg viewBox="0 0 9 8"><path d="M0 3h2V2h1V1h1v6H3V6H2V5H0z"/>${muted?'':'<path d="M5 3h1v2H5zM7 1h1v6H7z"/>'}</svg>`;muteIcon();
 $('mute').onclick=()=>{muted=!muted;muteIcon();snd.tap()};
 $('pause').onclick=()=>{if(mode!='play'||D.done)return;mode='pause';sheet(`<h1>הפסקה</h1><p>המשחק נשמר בתחילת כל יום.</p><button class="big" id="res">להמשיך</button><button class="big alt" id="quit">לתפריט הראשי</button>`);$('res').onclick=()=>{$('over').hidden=true;$('over').innerHTML='';mode='play'};$('quit').onclick=()=>{T=null;title()}};
-addEventListener('keydown',e=>{if(mode!='play'||e.target.closest?.('#over'))return;const f={n:callNext,a:()=>finish('allow'),d:()=>finish('deny'),i:()=>$('insp').click()}[e.key];if(f)f()});
-addEventListener('resize',()=>{size();if(T)mark()});
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{size();if(mode!='play')return;items.forEach(i=>{clamp(i);put(i)})},80)});
 let acc=0;
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.2,(ts-last)/1000);if(dt<.07)return;last=ts;acc+=calmMotion?0:dt;
  if($('title')){drawTitle(acc);return}
+ if($('bcv')){drawBreak(acc,dt);return}
  if(mode!='play'||!D)return;
- if(D.began&&!D.done){D.t=Math.min(1,D.t+dt/(S.calm?420:210));if(D.t>=1&&!T&&!busy)endShift()}
+ if(D.began&&!D.done){if(S.calm)D.t=Math.min(.98,D.i/QUOTA[S.day-1]);else{D.t=Math.min(1,D.t+dt/(D.slow?700:420));if(D.t>=1&&!T&&!busy)endShift()}}
  const mins=Math.floor(D.t*600);$('hTime').innerHTML=`<bdi>${String(8+Math.floor(mins/60)).padStart(2,'0')}:${String(mins%60-mins%5).padStart(2,'0')}</bdi>`;
- q.move=Math.max(0,q.move-dt*1.2);const dx=person.to-person.x;person.x+=Math.sign(dx)*Math.min(Math.abs(dx),dt*150);
- const st=person.jail||D.done||!D.began?1:0;person.shut+=Math.sign(st-person.shut)*Math.min(Math.abs(st-person.shut),dt*4);
+ q.move=Math.max(0,q.move-dt*1.2);person.talk=Math.max(0,person.talk-dt);person.arm=Math.max(0,(person.arm||0)-dt*1.3);const dx=person.to-person.x;person.x+=Math.sign(dx)*Math.min(Math.abs(dx),dt*120);
+ guard.x+=Math.sign(guard.to-guard.x)*Math.min(Math.abs(guard.to-guard.x),dt*120);const st=D.closed||D.done||!D.began?1:0;person.shut+=Math.sign(st-person.shut)*Math.min(Math.abs(st-person.shut),dt*4);
  drawScene(acc)}
-const boot=d=>{if(d?.S){S=d.S;try{localStorage.setItem(KEY,JSON.stringify(d.S))}catch{}}title();requestAnimationFrame(loop)};
+const boot=d=>{if(d?.S?.clues){try{localStorage.setItem(KEY,JSON.stringify(d.S))}catch{}}title();requestAnimationFrame(loop)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:saved}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
-if(location.protocol=='file:')window.__t={get S(){return S},get D(){return D},get T(){return T},base,traveller,F};
+if(location.protocol=='file:')window.__t={get S(){return S},set S(v){S=v},get D(){return D},get T(){return T},set T(v){T=v},get busy(){return busy},get items(){return items},traveller,startDay,cafe,vend,get cans(){return S.cans},paper,ending,toDesk,find,STORY,ENDS};
 }
 </script>
 </body>
