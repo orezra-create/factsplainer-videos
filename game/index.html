@@ -64,15 +64,16 @@ bdi{direction:ltr;unicode-bidi:isolate}
 #drawer svg{width:26px;height:22px}
 #box{background:#4d3425;border:3px solid #2a1c17;box-shadow:inset 0 5px 0 #6b4a35}
 #drawer.hit,#box.hit{background:var(--brass);color:#231a0c}
-.purse{background:#6b4028;border:3px solid #3a2114;padding:8px 10px 10px;position:relative;box-shadow:inset 0 0 0 3px #6b4028,inset 0 0 0 5px #a8744a}
-.phd{display:flex;justify-content:space-between;font-size:19px;color:#ffe3bd;padding:0 4px 4px}
-.bills,.coins{display:flex;align-items:center}.bills{height:66px;background:#4a2a19;box-shadow:inset 0 5px 0 #2e180d;padding:7px 8px 0;overflow:hidden}
-.coins{height:50px;gap:3px;margin-top:6px;background:#573220;box-shadow:inset 0 4px 0 #3a2114;padding:4px 8px 0;justify-content:center}
-.purse i{font-style:normal;color:#d0a57c;font-size:17px;margin:auto}
+.purse{position:relative;height:196px;width:100%;max-width:430px;margin:0 auto;isolation:isolate}
+.purse>canvas{position:absolute;left:0;width:100%;pointer-events:none}.pbk{top:8px;height:188px;z-index:0}.pfr{top:56px;height:140px;z-index:2}
+.bills{position:absolute;inset:0 7% auto;height:66px;padding-top:6px;display:flex;align-items:flex-start;z-index:1}
+.coins{position:absolute;left:52.5%;right:4.5%;top:91px;height:92px;display:flex;flex-wrap:wrap;gap:0 1px;align-content:center;justify-content:center;z-index:3}
+.phd{position:absolute;left:25%;width:21%;top:137px;z-index:3;text-align:center;color:#2b2a33;line-height:1;pointer-events:none}.phd b{display:block;font-size:24px;line-height:20px;font-weight:900}.phd span{display:block;font-size:15px;line-height:14px}
+.purse i{font-style:normal;color:#e6b98a;font-size:17px;margin:auto}
 .money{touch-action:none;cursor:grab;flex:0 1 134px;min-width:20px;height:60px;transition:transform .12s}.money:hover{transform:translateY(-5px)}
-.money canvas{width:124px;height:60px;box-shadow:-3px 2px 0 #0005}.money.cn{flex:none;width:44px;height:44px}.money.cn canvas{width:43px;height:44px;box-shadow:none}
+.money canvas{width:124px;height:60px;box-shadow:-3px 2px 0 #0005}.money.cn{flex:none;width:40px;height:43px}.money.cn canvas{width:41px;height:42px;box-shadow:none}
 .mfly{position:fixed;z-index:5000;pointer-events:none;filter:drop-shadow(8px 12px 0 #0005)}.mfly.home{transition:left .18s,top .18s}.mfly.go{transition:all .22s;transform:scale(.3);opacity:.6}
-#purse{position:absolute;inset:auto 0 0;z-index:995}#purse .x{width:100%;height:44px;background:#3a2114;font-weight:700}
+#purse{position:absolute;inset:auto 0 0;z-index:995;animation:pup .22s steps(5)}@keyframes pup{from{transform:translateY(100%)}}#purse .x{display:block;margin:auto;width:100%;max-width:430px;height:44px;background:#3a2114;font-weight:700}
 .hitz{outline:4px solid var(--brass);outline-offset:-4px}
 .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.shelf button{height:74px!important;padding:5px!important;background:#2a1c17!important;box-shadow:inset 0 4px 0 #0006!important;display:grid;place-items:center}.shelf canvas{max-width:100%;max-height:62px;object-fit:contain}
 #exam{position:absolute;inset:0;z-index:2500;background:#142026;display:flex;flex-direction:column}
@@ -83,9 +84,9 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .paper{background:#fbf5e3 repeating-linear-gradient(#0000 0 37px,#a9c3cf 37px 38px);color:#26305e;font:400 23px/38px "Playpen Sans Hebrew",Handjet,cursive;padding:8px 26px 30px;border-right:3px solid #e39a8a;width:min(340px,100%);min-height:210px;box-shadow:10px 12px 0 #0005;transform:rotate(-1.5deg)}.paper p{margin:0}
 .info{background:#101a1f;padding:12px 14px 14px;border-top:4px solid var(--steel)}.info h2{margin:0;font-size:28px;line-height:1.1}.info p{margin:5px 0 10px;min-height:50px;line-height:1.2}
 .btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{flex:1 1 auto;height:48px;padding:0 14px;background:#2b4249;font-weight:700;box-shadow:inset 0 -5px 0 #0004}.btns .hotb{background:var(--brass);color:#231a0c}#ec{background:var(--rust)!important}
-.place{width:min(520px,100%);min-height:100%;display:flex;flex-direction:column;background:#16110f}.place .big{margin:0;flex:none;position:sticky;bottom:0;z-index:3}.place .purse{position:sticky;bottom:54px;z-index:2}
+.place{width:min(520px,100%);min-height:100%;display:flex;flex-direction:column;background:#16110f}.place .big{margin:0;flex:none;position:sticky;bottom:0;z-index:3}.place .purse{position:sticky;flex:none;bottom:54px;z-index:2}
 .stage{position:relative;margin:0 auto;flex:none;overflow:hidden}.stage canvas{width:100%;height:auto}
-.cafe .stage{width:min(100%,max(250px,calc((100dvh - 452px)*1.43)))}.vendp{background:#1b323a}.vendp .stage{width:min(100%,max(230px,calc((100dvh - 304px)*.798)))}
+.cafe .stage{width:min(100%,max(250px,calc((100dvh - 478px)*1.43)))}.vendp{background:#1b323a}.vendp .stage{width:min(100%,max(230px,calc((100dvh - 330px)*.798)))}
 .zone{position:absolute;pointer-events:none}.vb{position:absolute}.vb:active{background:#fff3}
 .kick{position:absolute;left:18%;top:42%;width:42%;height:50px;background:var(--brass);color:#231a0c;font-weight:900;font-size:27px;box-shadow:inset 0 -6px 0 #0003,4px 4px 0 #0008}
 .neon{position:absolute;left:10.5%;top:4.4%;width:70%;text-align:center;font-weight:900;font-size:clamp(20px,6.6vmin,33px);line-height:1.1;color:#b63d28;pointer-events:none}
@@ -419,8 +420,22 @@ function coinArt(k,v){const{R,E,L,T}=k,[s,m,h,d]=COIN[v],r={1:12,2:14,5:16}[v],x
 const moneyArt=v=>v>=10?art(120,58,noteArt,v):art(35,36,coinArt,v);
 const greedy=(m,set=[50,20,10,5,2,1])=>{const o=[];for(const v of set)while(m>=v){o.push(v);m-=v}return o};
 const split=m=>{m=Math.max(0,m);if(m<10)return greedy(m);const c=10+m%10;return[...greedy(m-c),...greedy(c-5),2,2,1]};
-const purse=()=>{const a=split(S.money),mk=v=>`<button class="money ${v>=10?'bl':'cn'}" data-v="${v}" aria-label="${v} כתרים"></button>`;return`<div class="purse" data-purse><div class="phd"><b>הארנק</b><span>${S.money} כתרים</span></div><div class="bills">${a.filter(v=>v>=10).map(mk).join('')||'<i>אין שטרות</i>'}</div><div class="coins">${a.filter(v=>v<10).map(mk).join('')||'<i>אין מטבעות</i>'}</div></div>`};
-const fillMoney=el=>el.querySelectorAll('[data-v]:empty,[data-money]:empty').forEach(b=>b.append(moneyArt(+(b.dataset.v||b.dataset.money))));
+const purse=()=>{const a=split(S.money),mk=v=>`<button class="money ${v>=10?'bl':'cn'}" data-v="${v}" aria-label="${v} כתרים"></button>`;return`<div class="purse" data-purse aria-label="הארנק, ${S.money} כתרים"><canvas class="pbk" width="190" height="94"></canvas><canvas class="pfr" width="190" height="70"></canvas><div class="bills">${a.filter(v=>v>=10).map(mk).join('')||'<i>אין שטרות</i>'}</div><div class="coins">${a.filter(v=>v<10).map(mk).join('')||'<i>אין מטבעות</i>'}</div><div class="phd"><b>${S.money}</b><span>כתרים</span></div></div>`};
+/* an open leather wallet: back and lining, then the front with cards, photo and coin pouch */
+const round=(k,x,y,w,h,r,f)=>{for(let j=0;j<h;j++){const e=Math.min(j,h-1-j),c=e<r?Math.round(r-Math.sqrt(r*r-(r-e-.5)**2)):0;k.R(x+c,y+j,w-c*2,1,f)}};
+const grain=(k,x,y,w,h,a,b)=>{for(let i=0;i<w*h/11;i++){const u=(i*53+(i*i)%37)%w,v=(i*29+(i*i)%23)%h;k.R(x+u,y+v,1+i%2,1,i%3?a:b)}};
+function walletBack(k){round(k,1,0,188,94,7,'#2a140b');round(k,2,1,186,92,6,'#7a4425');round(k,5,4,180,60,4,'#3a1d10');k.D(6,6,178,56,'#4a2716',3);k.R(94,4,2,58,'#241009');for(let x=9;x<182;x+=5)k.R(x,2,3,1,'#e6b98a')}
+function walletFront(k){const{R,E,L,H,T,D}=k;
+ round(k,1,-8,188,78,7,'#2a140b');for(const[x,w]of[[2,92],[96,92]]){round(k,x,0,w,69,5,'#8a4f2c');R(x+2,0,w-4,1,'#c98a5a');R(x,5,1,58,'#a8653a');grain(k,x+3,3,w-6,63,'#7a4425','#9c5e36');R(x+w-3,5,2,59,'#6b3a1e');R(x+4,66,w-8,2,'#6b3a1e');for(let i=x+5;i<x+w-6;i+=5){R(i,3,3,1,'#f0cc9c');R(i,64,3,1,'#f0cc9c')}for(let i=6;i<62;i+=5){R(x+3,i,1,3,'#f0cc9c');R(x+w-5,i,1,3,'#f0cc9c')}}
+ R(93,0,4,69,'#4a2716');R(94,0,1,69,'#9c5e36');for(let y=4;y<66;y+=6)R(93,y,4,1,'#2a140b');
+ // photo window
+ R(9,10,34,48,'#3a1d10');R(10,11,32,46,'#d9b98a');R(11,12,30,44,'#a9cbd4');R(11,44,30,12,'#6fa86a');const t=document.createElement('canvas');t.width=72;t.height=80;face(t.getContext('2d'),0,0,{sex:1,fw:17,jaw:9,skin:0,hair:1,cloth:2,st:0,brow:0,eye:0,nose:0,mouth:1,beard:0,gl:0,old:0});k.c.imageSmoothingEnabled=false;k.c.save();k.c.beginPath();k.c.rect(11,12,30,44);k.c.clip();k.c.drawImage(t,8,16,36,40);k.c.restore();for(let i=0;i<16;i++)R(12+i,30-i,3,1,'#ffffff55');
+ // cards in slots
+ [['#4b8d92','#2f6670'],['#c8492f','#8a2c20']].forEach(([a,b],i)=>{const y=8+i*11;round(k,47,y,42,16,2,b);round(k,47,y,41,15,2,a);R(50,y+3,7,4,'#ffe08a');H(62,y+3,22,2,'#fff3d8',3);R(45,y+10,46,1,'#4a2716');R(45,y+11,46,9,'#94562f');R(45,y+11,46,1,'#d29a68');for(let x=47;x<89;x+=5)R(x,y+13,3,1,'#f0cc9c')});
+ round(k,47,37,42,24,2,'#a99d86');round(k,47,37,41,23,2,'#fff6df');R(47,37,41,3,'#2f5a70');
+ // coin pouch with flap and snap
+ round(k,99,9,84,54,6,'#3a1d10');round(k,101,14,80,47,5,'#5a3018');grain(k,103,16,76,42,'#4a2716','#6b3a1e');round(k,99,7,84,10,4,'#a8653a');R(102,7,78,1,'#e0a878');R(100,16,82,1,'#2a140b');for(let x=103;x<179;x+=5)R(x,14,3,1,'#f0cc9c');E(141,12,4,4,'#6b4710');E(141,11,3,3,'#d9a441');R(140,9,2,1,'#fff0b4')}
+const fillMoney=el=>{el.querySelectorAll('.pbk').forEach(c=>walletBack(kit(c.getContext('2d'))));el.querySelectorAll('.pfr').forEach(c=>walletFront(kit(c.getContext('2d'))));el.querySelectorAll('[data-v]:empty,[data-money]:empty').forEach(b=>b.append(moneyArt(+(b.dataset.v||b.dataset.money))))};
 
 /* ---------- objects you receive ---------- */
 const DRINK=[['קולה ולדה',2,'can','#c8492f','מתוקה, שחורה, ומגרדת בגרון.'],['תפוזית',2,'can','#e08a2b','הכתום הזה לא קיים בטבע.'],['סודה',1,'can','#4b9aa3','בועות. רק בועות.'],['לימונדה',3,'bottle','#e3c84a','יש בפנים חרצן. סימן טוב.'],['תה קר',2,'bottle','#9a5a2c','סבתא של מישהו מצולמת על התווית.'],['חלב קקאו',3,'bottle','#7a4a2c','לנער לפני השתייה. ואחריה.'],['מים',1,'bottle','#7fb6cf','מהברז, לפי הטעם.'],['״משהו״',2,'can','#6a5490','על התווית כתוב ״משהו״. בטעם סגול.'],['טוניק 909',4,'can','#2f5a70','סדרת זיכרון שנגנזה. בתחתית חרוט: ״הם לא נעלמו״.']];
