@@ -44,4 +44,7 @@ const pickLang=()=>{const ok=l=>TEXT[l]&&l,h=ok(location.hash.slice(1));if(h)ret
 return()=>run(pickLang())})();
 `;
 const out=html.slice(0,m.index)+`<script>${loader}</script>\n<script>\nfunction GAME(LANG,L$,FIRST_RUN,setLang,atBye,requestAnimationFrame,setTimeout,setInterval,addEventListener,onDoc)${code.trim()}\nstartGame();\n</script>`+html.slice(m.index+m[0].length);
-fs.writeFileSync(at('index.html'),out);console.log('built',LANGS.map(x=>x[0]).join(),units.length,'texts',(out.length/1024|0)+' KB',bad?bad+' problems':'ok');
+fs.writeFileSync(at('index.html'),out);
+// the demo is the same game, stopped after day 2
+if(out.split('const DEMO=false').length!=2)throw Error('DEMO flag not found');fs.mkdirSync(at('demo'),{recursive:true});fs.writeFileSync(at('demo/index.html'),out.replace('const DEMO=false','const DEMO=true'));
+console.log('built',LANGS.map(x=>x[0]).join(),units.length,'texts',(out.length/1024|0)+' KB',bad?bad+' problems':'ok');

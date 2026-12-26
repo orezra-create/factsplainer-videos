@@ -2396,5 +2396,8 @@
  "אבטחה": "Seguridad",
  "תריס": "Persiana",
  "חותמת נדחה": "Sello de denegado",
- "שער 9": "Puerta 9"
+ "שער 9": "Puerta 9",
+ "<div id=\"eart\"></div><h1>סוף הדמו</h1><p>היום השלישי עוד לא התחיל. בלילה נדלק אור בהאנגר 4, ומישהו נעל את הדלת מבחוץ.</p>$0$<div class=\"new\"><b>$1$ החלטות נכונות מתוך $2$</b><br>הוכחות על טיסה 909: $3$</div><h2>במשחק המלא</h2><ul><li>עוד חמישה ימים, עם מסמכים, זיופים ודמויות חדשים.</li><li>האנגר 4 מבפנים, וכל מה שקרה לטיסה 909.</li><li>$4$ סופים, לפי הבחירות שלך.</li></ul><p>תודה ששיחקת!</p><button class=\"big\" id=\"again\">לתפריט</button>": "<div id=\"eart\"></div><h1>Fin de la demo</h1><p>El tercer día aún no ha empezado. Por la noche se encendió una luz en el hangar 4, y alguien cerró la puerta por fuera.</p>$0$<div class=\"new\"><b>$1$ decisiones correctas de $2$</b><br>Pruebas sobre el vuelo 909: $3$</div><h2>En el juego completo</h2><ul><li>Cinco días más, con nuevos documentos, falsificaciones y personajes.</li><li>El hangar 4 por dentro, y todo lo que pasó con el vuelo 909.</li><li>$4$ finales, según tus decisiones.</li></ul><p>¡Gracias por jugar!</p><button class=\"big\" id=\"again\">Al menú</button>",
+ "<div class=\"new\"><b>הבחירות שלך עד עכשיו</b><ul>$0$</ul></div>": "<div class=\"new\"><b>Tus decisiones hasta ahora</b><ul>$0$</ul></div>",
+ "<p>דמו: שני הימים הראשונים</p>": "<p>Demo: los dos primeros días</p>"
 }

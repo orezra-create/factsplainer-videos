@@ -2396,5 +2396,8 @@
  "אבטחה": "Security",
  "תריס": "Shutter",
  "חותמת נדחה": "Denied stamp",
- "שער 9": "Gate 9"
+ "שער 9": "Gate 9",
+ "<div id=\"eart\"></div><h1>סוף הדמו</h1><p>היום השלישי עוד לא התחיל. בלילה נדלק אור בהאנגר 4, ומישהו נעל את הדלת מבחוץ.</p>$0$<div class=\"new\"><b>$1$ החלטות נכונות מתוך $2$</b><br>הוכחות על טיסה 909: $3$</div><h2>במשחק המלא</h2><ul><li>עוד חמישה ימים, עם מסמכים, זיופים ודמויות חדשים.</li><li>האנגר 4 מבפנים, וכל מה שקרה לטיסה 909.</li><li>$4$ סופים, לפי הבחירות שלך.</li></ul><p>תודה ששיחקת!</p><button class=\"big\" id=\"again\">לתפריט</button>": "<div id=\"eart\"></div><h1>End of the demo</h1><p>Day three has not begun yet. During the night a light came on in Hangar 4, and someone locked the door from the outside.</p>$0$<div class=\"new\"><b>$1$ correct decisions out of $2$</b><br>Evidence about Flight 909: $3$</div><h2>In the full game</h2><ul><li>Five more days, with new documents, forgeries and characters.</li><li>Inside Hangar 4, and everything that happened to Flight 909.</li><li>$4$ endings, shaped by your choices.</li></ul><p>Thank you for playing!</p><button class=\"big\" id=\"again\">To the menu</button>",
+ "<div class=\"new\"><b>הבחירות שלך עד עכשיו</b><ul>$0$</ul></div>": "<div class=\"new\"><b>Your choices so far</b><ul>$0$</ul></div>",
+ "<p>דמו: שני הימים הראשונים</p>": "<p>Demo: the first two days</p>"
 }

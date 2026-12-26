@@ -328,12 +328,13 @@ const DAYS=[
 const closed=()=>S.day==2?'קרבוניה':S.day==7?'טאלמק':null;
 
 /* ---------- state ---------- */
-const KEY='gate9-save'+(LANG=='he'?'':'-'+LANG),RTL=LANG=='he';
+const DEMO=false,LASTD=DEMO?2:7; // build.js sets DEMO=true for demo/index.html
+const KEY=(DEMO?'gate9-demo':'gate9-save')+(LANG=='he'?'':'-'+LANG),RTL=LANG=='he';
 const fresh=()=>({day:1,money:30,fam:[{n:'נועם',h:3},{n:'מיקה',h:3},{n:'סבא אדו',h:3}],fl:{},clues:[],mail:[],box:[],used:[],shop:{},bribe:0,drinks:[],things:[],v:2,calm:false,total:0,wrong:0,sup:0,met:[],noteN:0,past:[],love:{},art:[],kind:0});
 let S=fresh(),saved=null,muted=false;
 let D=null,T=null,mode='menu',insp=false,sel=[],busy=false,last=0;
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
-const save=()=>{saved=JSON.parse(JSON.stringify(S));try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{if(S.day>LASTD)return;saved=JSON.parse(JSON.stringify(S));try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const wipe=()=>{saved=null;try{localStorage.removeItem(KEY)}catch{}};
 const wallet=()=>S.money;
 const norm=s=>{s.sup??=0;s.met??=[];s.past??=[];s.love??={};s.art??=[];s.kind??=0;if(s.v!=2){s.drinks=Array(s.cans||0).fill(0);s.things=[];s.box?.forEach(b=>{if(b.m>0)b.m=0});s.v=2}return s};
@@ -1559,7 +1560,7 @@ function recap(){const f=S.fl,r=[],a=(c,t)=>c&&r.push(t);
 
 /* ---------- screens ---------- */
 const sheet=h=>{$('over').hidden=false;$('over').innerHTML=`<div class="sheet">${h}</div>`;$('over').scrollTop=0};
-function paper(){mode='menu';music('paper');save();const d=DAYS[S.day-1],n=[];
+function paper(){if(S.day>LASTD)return demoEnd();mode='menu';music('paper');save();const d=DAYS[S.day-1],n=[];
  if(S.day==1)n.push(['מהמשפחה','נועם, מיקה וסבא אדו מחכים בבית. הם יודעים למה ביקשת דווקא את עמדה 9.'],['איך עובדים','הנוסע משחיל מסמכים בחריץ. מרימים אותם אל השולחן, שואלים שאלות, גוררים חותמת אל הדרכון ומחזירים. ״בדיקה״ מסמנת שני פריטים שסותרים זה את זה. ״תריס״ סוגר את החלון, ואז אפשר לצאת להפסקה. כסף וחפצים גוררים ביד: אל הארנק, אל המגירה או אל הנוסע.']);
  if(S.day==3)n.push(S.fl.kru=='allow'?['קרוגר בעיר','התעשיין הקרבוני נראה באולם מלון. ״השער היה פתוח״, אמר.']:['קרוגר נזעם','התעשיין הקרבוני נשאר על המסלול שלוש שעות.']);
  if(S.day==4)n.push(S.fl.petition?['המשפחות מתאחדות','מאות חתמו על עצומה לפתוח מחדש את חקירת טיסה 909. גם עובדי שדה חתמו.']:['השר: ״התיק סגור״','משפחות הנוסעים ביקשו לפתוח מחדש את חקירת טיסה 909, ונדחו.']);
@@ -1572,7 +1573,7 @@ function paper(){mode='menu';music('paper');save();const d=DAYS[S.day-1],n=[];
 const SHOP=[{id:'lens',n:'זכוכית מגדלת',d:'שני רמזים בכל יום',c:35,from:1},{id:'radio',n:'רדיו ישן',d:'אולי נשמע בו משהו על 909',c:30,from:3},{id:'gift',n:'צבעים למיקה',d:'מיקה אוהבת לצייר',c:10,from:2}];
 function night(){
  mode='menu';music('night');const alive=S.fam.filter(f=>f.h>0),eat=['מיקה','נועם','סבא אדו'].filter(n=>alive.some(f=>f.n==n)),have0=portions(),fed=n=>eat.indexOf(n)<Math.floor(have0/2),rotten=D.food.filter(x=>x.bad),wish=WISH[S.day-1],granted=D.food.some(x=>x.i==wish[1]&&!x.bad),warm=S.day==4&&S.fl.socks,rain=S.day==5&&!S.fl.umb;
- const bills=[['heat','חימום',heatNow()]],shop=SHOP.filter(s=>S.day>=s.from&&!S.shop[s.id]&&S.day<7),on={heat:true},have=S.money,rent=rentNow();
+ const bills=[['heat','חימום',heatNow()]],shop=SHOP.filter(s=>S.day>=s.from&&!S.shop[s.id]&&S.day<LASTD),on={heat:true},have=S.money,rent=rentNow();
  const fq=FAMQ[S.day-1]&&famAlive(FAMQ[S.day-1][0])?FAMQ[S.day-1]:null;
  const left=()=>have-rent-bills.reduce((s,b)=>s+(on[b[0]]?b[2]:0),0)-shop.reduce((s,b)=>s+(on[b.id]?b.c:0),0);
  for(const k of['heat'])if(left()<0)on[k]=false;
@@ -1611,11 +1612,14 @@ const ENDN=Object.keys(ENDS).length;
 function ending(k){const good=['truth','late','paper','rescue','home','flee'].includes(k);music(good?'good':'sad');const e=ENDS[k],ok=S.total-S.wrong,seen=[...new Set([...endsSeen(),k])],rc=recap(),ep=epilogue(k),[bg,fs]=ENDART[k];try{localStorage.setItem(EKEY,JSON.stringify(seen))}catch{}wipe();
  sheet(`<div id="eart"></div><h1>${e[0]}</h1><p>${e[1]}</p>${ep.length?`<h2>מה קרה להם</h2>${ep.map(x=>`<p>${x}</p>`).join('')}`:''}${rc.length?`<div class="new"><b>הבחירות שלך</b><ul>${rc.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}<div class="new"><b>${ok} החלטות נכונות מתוך ${S.total}</b><br>${S.clues.length} רמזים על טיסה 909.</div><div class="new"><b>מצאת ${seen.length} מתוך ${ENDN} סופים</b><div class="ends">${Object.keys(ENDS).map(x=>`<span class="${x==k?'on':''}">${seen.includes(x)?ENDS[x][0]:'???'}</span>`).join('')}</div></div><button class="big" id="again">לתפריט</button>`);
  $('eart').append(art(240,88,q=>{const{c,R}=q;for(let y=0;y<88;y++)R(0,y,240,1,mix(bg,'#16242a',y/130));for(let i=0;i<26;i++)R((i*47)%240,(i*19)%60,good?2:1,good?2:1,good?'#fff0c0':'#8d98a8');R(0,60,240,28,shade(bg,-.6));if(!fs.length){R(96,24,48,64,'#22222a');R(100,28,40,60,'#3a2a22');R(132,58,3,3,'#d9a441')}fs.forEach((f,i)=>face(c,Math.round(120-36+(i-(fs.length-1)/2)*74),10,f))}));$('again').onclick=title}
+function demoEnd(){music('tense');const ok=S.total-S.wrong,rc=recap(),n=S.clues.length;wipe();
+ sheet(`<div id="eart"></div><h1>סוף הדמו</h1><p>היום השלישי עוד לא התחיל. בלילה נדלק אור בהאנגר 4, ומישהו נעל את הדלת מבחוץ.</p>${rc.length?`<div class="new"><b>הבחירות שלך עד עכשיו</b><ul>${rc.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}<div class="new"><b>${ok} החלטות נכונות מתוך ${S.total}</b><br>הוכחות על טיסה 909: ${n}</div><h2>במשחק המלא</h2><ul><li>עוד חמישה ימים, עם מסמכים, זיופים ודמויות חדשים.</li><li>האנגר 4 מבפנים, וכל מה שקרה לטיסה 909.</li><li>${ENDN} סופים, לפי הבחירות שלך.</li></ul><p>תודה ששיחקת!</p><button class="big" id="again">לתפריט</button>`);
+ $('eart').append(art(240,88,q=>{const{c,R}=q;for(let y=0;y<88;y++)R(0,y,240,1,mix('#141d33','#5a4258',y/88));for(let i=0;i<30;i++)R((i*47)%240,(i*19)%50,1,1,'#cfd8e8');for(let x=0;x<92;x++){const h=Math.round(Math.sqrt(1-((x-46)/47)**2)*18);R(74+x,46-h,1,h+42,x%7?'#26334a':'#1e293d')}R(94,44,52,44,'#101827');R(118,44,4,44,'#ffe08a');R(110,86,20,2,'#ffe08a');R(80,36,8,4,'#ffd98a');R(0,86,240,2,'#0f1624');face(c,2,10,GREY);face(c,166,10,HEN)}));$('again').onclick=title}
 let tcv=null;const CAST=[SOREN,FX(1,{fw:15,jaw:6,skin:2,cloth:2,st:3}),PINK,HEN,KRU,DANA,GREY];
 function title(){mode='menu';music('title');D=null;T=null;q.left=null;S=fresh();saved=load();$('over').hidden=false;
  $('over').innerHTML=`<canvas></canvas><div id="title"><h1>שער 9</h1><p>טיסה אחת לא חזרה. עכשיו השדה נפתח, והחותמת בידיים שלך.</p><div class="btm">${saved?`<button class="big" id="cont">להמשיך מיום ${saved.day}</button>`:''}<button class="big ${saved?'alt':''}" id="new">משחק חדש</button><button id="calm" role="checkbox" aria-checked="false"></button></div></div>`;
  tcv=$('over').firstChild;let calm=false;const lab=()=>{$('calm').textContent=calm?'קצב: רגוע, בלי שעון':'קצב: רגיל, עם שעון';$('calm').setAttribute('aria-checked',calm)};lab();
- $('calm').onclick=()=>{calm=!calm;lab();snd.tap()};$('new').onclick=()=>{S=fresh();S.calm=calm;snd.ding();prologue()};$('title').querySelector('.btm').insertAdjacentHTML('beforeend',`<div class="lang" role="group" aria-label="Language">${LANGS.map(([k,n])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k==LANG}">${n}</button>`).join('')}</div>`);$('over').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l!=LANG)setLang(b.dataset.l)});if(saved)$('cont').onclick=()=>{S=norm(saved);paper()}}
+ $('calm').onclick=()=>{calm=!calm;lab();snd.tap()};$('new').onclick=()=>{S=fresh();S.calm=calm;snd.ding();prologue()};$('title').querySelector('.btm').insertAdjacentHTML('beforeend',`<div class="lang" role="group" aria-label="Language">${LANGS.map(([k,n])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k==LANG}">${n}</button>`).join('')}</div>`);if(DEMO)$('title').querySelector('p').insertAdjacentHTML('afterend','<p>דמו: שני הימים הראשונים</p>');$('over').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l!=LANG)setLang(b.dataset.l)});if(saved)$('cont').onclick=()=>{S=norm(saved);paper()}}
 function drawTitle(t){const c=tcv,w=innerWidth,h=innerHeight,W=Math.max(200,Math.round(w/Math.max(2,Math.min(w/200,h/330)))),HH=Math.round(W*h/w);if(c.width!=W||c.height!=HH){c.width=W;c.height=HH}const x=c.getContext('2d'),pad=Math.ceil(($('title').querySelector('.btm').offsetHeight+30)/(w/W)),dh=HH-88-pad;dock(x,W,dh,t,17.2,q);
  x.fillStyle='#16242a';x.fillRect(0,dh,W,HH-dh);x.fillStyle='#25343a';for(let y=dh+3;y<dh+88;y+=9)x.fillRect(0,y,W,7);x.fillStyle='#b07f52';x.fillRect(0,dh,W,3);
  const n=Math.ceil(W/128);for(let i=-n;i<=n;i++){const f=CAST[(i+22)%7];face(x,Math.round(W/2-36+i*66),dh+8+(i%2?0:5)+(Math.sin(t*1.4+i*2)>.5?1:0),f)}
